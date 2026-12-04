@@ -18,6 +18,8 @@ Repository **Settings → Pages → Build and deployment → Source: Deploy from
 | Area | What you can try |
 |---|---|
 | Calls | Call in through the IVR (with the POPIA recording notice), smart routing, screen pop, live call with recording, wrap-up and outcome |
+| In-call tools | Dialpad for any number, hold, add a teammate, transfer to a person, team or outside number, full customer profile without leaving the call |
+| Queue | Waiting now, average wait, % answered within 20 seconds, average wrap-up time |
 | Missed calls | Automatic WhatsApp, callback added to the auto-dialer |
 | Auto-dialer | Power or predictive mode, automatic retry after 2 hours (max 3 tries) |
 | WhatsApp | Menu-driven customer journey, booking a course, hand-over to an agent, STOP / START opt-out |
