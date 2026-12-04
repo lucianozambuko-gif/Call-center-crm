@@ -493,7 +493,7 @@ const stT=s=>`<span class="tag ${s==='Approved'?'ok':s==='Rejected'?'red':s==='P
 function vTemplates(){
   const t=S.tpls.find(x=>x.id+x.lang===S.selTpl)||S.tpls[0];const ed=S.role==='admin';
   const outs=S.contacts.filter(c=>c.optout);
-  return `<div><h1>Templates and opt-outs</h1><p class="sub">WhatsApp only allows free replies within 24 hours of the customer's last message. Everything else, like reminders and follow-ups, must use a template Meta has approved.</p></div>
+  return `<div><h1>Templates and opt-outs</h1><p class="sub">WhatsApp only allows typed, free-form replies within 24 hours of the customer's last message. Everything else, like reminders and follow-ups, must use a template Meta has approved.</p></div>
    <div class="card scroll"><div class="row"><h2 style="margin:0">Templates (${S.tpls.length})</h2><span class="sp"></span>${ed?'<button class="btn s p" data-act="newtpl">New template</button>':''}</div>
     <table class="stack"><thead><tr><th>Name</th><th>Category</th><th>Language</th><th>Status</th><th>Used by</th></tr></thead><tbody>
     ${S.tpls.map(x=>`<tr data-act="tpl" data-id="${esc(x.id+x.lang)}" style="cursor:pointer;${x===t?'background:var(--teal2)':''}"><td><code>${esc(x.id)}</code></td><td>${x.cat}</td><td>${x.lang}</td><td>${stT(x.st)}</td><td class="small">${esc(x.used)}</td></tr>`).join('')}</tbody></table></div>
