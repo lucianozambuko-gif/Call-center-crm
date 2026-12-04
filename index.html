@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOSA Contact Centre Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 /* VOICE: calm, operational, a shipped product a supervisor trusts at a glance.
@@ -19,11 +19,18 @@
 --amber:light-dark(#a35a00,#f0b25c);--amber2:light-dark(#fff2de,#3a2a12);--ok:light-dark(#1c7a46,#5fd193);--ok2:light-dark(#e2f5ea,#123222);--wa:#075e54;--wab:light-dark(#e5ddd5,#0b141a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* MODERN THEME — neutral zinc, one teal accent, Geist; overrides earlier rules */
+:root{--bg:light-dark(#fafafa,#09090b);--panel:light-dark(#ffffff,#111113);--ink:light-dark(#09090b,#fafafa);--muted:light-dark(#71717a,#a1a1aa);
+--line:light-dark(#e4e4e7,#27272a);--line2:light-dark(#f4f4f5,#18181b);--teal:#0d9488;--acc:light-dark(#0f766e,#5eead4);--teal2:light-dark(#f0fdfa,#042f2e);
+--claret:#e11d48;--claret2:light-dark(#fff1f2,#2a0a12);--amber:light-dark(#b45309,#fbbf24);--amber2:light-dark(#fffbeb,#261a06);
+--ok:light-dark(#15803d,#4ade80);--ok2:light-dark(#f0fdf4,#052e16);--side:#18181b;--shadow:light-dark(0 1px 2px #0000000a,0 1px 2px #00000066);--ring:0 0 0 1px var(--line)}
 </style>
 </head>
 <body>
@@ -67,9 +74,6 @@ h2{font-size:16px;margin:0 0 12px;font-weight:700}
 .kpi .d{font-size:12px;color:var(--muted)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--teal2);color:var(--teal);white-space:nowrap}
 .tag.red{background:var(--claret2);color:var(--claret)}.tag.amb{background:var(--amber2);color:var(--amber)}.tag.ok{background:var(--ok2);color:var(--ok)}.tag.gr{background:var(--line);color:var(--muted)}
-:root:not([data-theme=light]) .tag.red{color:light-dark(var(--claret),#ff8fb1)}
-:root:not([data-theme=light]) .tag{color:light-dark(var(--teal),#7fd3da)}
-:root:not([data-theme=light]) .tag.ok{color:var(--ok)}:root:not([data-theme=light]) .tag.amb{color:var(--amber)}:root:not([data-theme=light]) .tag.gr{color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
@@ -120,27 +124,39 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
 <div class="demo">Demo prepared by Cloud Uko for NOSA. All calls, people and messages are simulated sample data. No real calls or messages are made.</div>
 <div class="app">
   <aside class="side">
-    <div class="brand"><span class="lg"><i class="ti ti-headset"></i></span><span>NOSA Contact Centre<small>CRM demo · by Cloud Uko</small></span></div>
-    <div class="me"><label for="rolesel" style="font-size:12px;color:#8fa1ad">Demo: view as</label>
-      <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
-      <div id="whoami" style="margin-top:8px"></div>
-      <select id="mystatus" aria-label="My status"><option value="available">Available</option><option value="break">On break</option></select>
-    </div>
+    <div class="brand"><span class="lg"><i class="ti ti-headset"></i></span><span>NOSA<small>Contact centre</small></span></div>
+    <p class="navlab">Workspace</p>
     <nav class="nav" id="nav"></nav>
-  </aside>
-  <main class="main">
-    <div class="bar" id="demobar">
-      <b>Try it</b>
-      <button class="btn p" id="b-call"><i class="ti ti-phone-incoming"></i>Call in as customer</button>
-      <button class="btn" id="b-rand"><i class="ti ti-arrows-shuffle"></i>Random call</button>
-      <button class="btn" id="b-wa"><i class="ti ti-brand-whatsapp"></i>Customer WhatsApps</button>
-      <span class="sp"></span>
-      <button class="btn" id="b-guide"><i class="ti ti-list-check"></i>Guide <span class="tag" id="gprog">0/7</span></button>
-      <button class="btn g" id="b-reset" title="Reset demo"><i class="ti ti-refresh"></i>Reset</button>
+    <div class="me">
+      <div class="mehead"><span class="avt" id="avt">TM</span><div id="whoami"></div></div>
+      <label for="rolesel" class="melab">View demo as</label>
+      <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
+      <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
+    <p class="by">Built by Cloud Uko</p>
+  </aside>
+  <div class="col">
+  <header class="top">
+    <div class="crumb" id="crumb"></div>
+    <span class="sp"></span>
+    <label class="search" id="searchbox"><i class="ti ti-search"></i><input id="gsearch" placeholder="Search customers" autocomplete="off" aria-label="Search customers"><kbd>/</kbd></label>
+    <span class="live"><i></i>Live</span>
+  </header>
+  <main class="main">
     <div id="callbox"></div>
     <div id="view"></div>
   </main>
+  </div>
+  <div class="bar" id="demobar" role="toolbar" aria-label="Demo controls">
+    <b>Demo</b>
+    <button class="btn p" id="b-call"><i class="ti ti-phone-incoming"></i>Call in as customer</button>
+    <button class="btn" id="b-rand"><i class="ti ti-arrows-shuffle"></i>Random call</button>
+    <button class="btn" id="b-wa"><i class="ti ti-brand-whatsapp"></i>Customer WhatsApps</button>
+    <span class="dsep"></span>
+    <button class="btn" id="b-phone" data-act="phopen"><i class="ti ti-device-mobile"></i>Phone <span class="bdg" id="phnew" hidden></span></button>
+    <button class="btn" id="b-guide"><i class="ti ti-list-check"></i>Guide <span class="gp" id="gprog">0/7</span></button>
+    <button class="btn" id="b-reset" title="Reset demo" aria-label="Reset demo"><i class="ti ti-refresh"></i></button>
+  </div>
   <style>
   .phonewrap{position:fixed;right:16px;bottom:16px;z-index:40;transform:translateX(calc(100% + 24px));transition:transform .25s ease;visibility:hidden}
   body.phone-open .phonewrap{transform:none;visibility:visible}
@@ -185,7 +201,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
     <div class="phtop"><p class="phlab"><i class="ti ti-device-mobile"></i> Customer's phone · 074 092 6666</p><button class="phx" data-act="phclose" aria-label="Hide customer phone"><i class="ti ti-x"></i></button></div>
     <div class="phone"><div class="scr" id="scr"></div></div>
   </aside>
-  <button class="phbtn" data-act="phopen"><i class="ti ti-brand-whatsapp"></i> Customer phone <span class="bdg" id="phnew" hidden></span></button>
+
 </div>
 
 <style>
@@ -213,6 +229,114 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
 </style>
 <div id="modal"></div>
 <div class="toast" id="toast"></div>
+<style>
+.demo{background:var(--line2);color:var(--muted);border-bottom:1px solid var(--line);font-size:12px;padding:6px 16px}
+.app{grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 30px)}
+.col{min-width:0;display:flex;flex-direction:column}
+h1{font-size:22px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+h2{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+.sub{font-size:13.5px;margin-top:4px}
+b,strong{font-weight:600}
+/* sidebar */
+.side{background:var(--bg);color:var(--ink);border-right:1px solid var(--line);padding:14px 12px 12px;gap:1px}
+.brand{color:var(--ink);font-size:14px;font-weight:600;padding:4px 6px 14px;gap:10px}
+.brand .lg{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:16px}
+.brand small{color:var(--muted);font-weight:400;font-size:12px}
+.navlab{font-size:11.5px;color:var(--muted);margin:6px 8px 6px;font-weight:500}
+.nav button{color:var(--muted);font-size:13.5px;font-weight:500;padding:6px 10px;min-height:34px;border-radius:8px;margin:1px 0}
+.nav button:hover{background:var(--line2);color:var(--ink)}
+.nav button.on{background:var(--panel);color:var(--ink);box-shadow:var(--ring),var(--shadow)}
+.nav button.on i{color:var(--acc)}
+.nav i{font-size:17px}
+.nav .bdg{background:var(--line2);color:var(--ink);font-weight:600;font-size:11px;padding:0 6px;border-radius:6px;box-shadow:var(--ring)}
+.me{margin:auto 0 6px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.mehead{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.avt{width:32px;height:32px;border-radius:50%;background:var(--teal2);color:var(--acc);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+#whoami{line-height:1.3;font-size:13px}#whoami b{display:block;font-weight:600}#whoami span{color:var(--muted);font-size:12px}
+.melab{font-size:11.5px;color:var(--muted);font-weight:500}
+.me select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:32px;margin:0;font-size:13px;padding:4px 8px}
+.me select option{color:initial}
+.by{font-size:11.5px;color:var(--muted);margin:4px 8px 0}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 clamp(14px,2.4vw,32px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.crumb{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);white-space:nowrap}.crumb b{color:var(--ink);font-weight:500}.crumb i{font-size:14px;opacity:.6}
+.search{display:flex;align-items:center;gap:8px;width:min(300px,34vw);height:34px;border:1px solid var(--line);border-radius:8px;padding:0 6px 0 10px;background:var(--panel);color:var(--muted);box-shadow:var(--shadow)}
+.search input{border:0;background:none;outline:0;flex:1;font-size:13.5px;color:var(--ink);min-width:0}
+.search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent);border-color:var(--teal)}
+kbd{font:500 11px "Geist Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--muted);background:var(--bg)}
+.live{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e33;animation:blink 2s infinite}
+.main{padding:24px clamp(14px,2.4vw,32px) 120px;gap:20px;max-width:1280px}
+/* controls */
+.btn{min-height:34px;height:auto;padding:6px 12px;border-radius:8px;font-weight:500;font-size:13.5px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);gap:6px;color:var(--ink)}
+.btn:hover:not(:disabled){background:var(--line2);border-color:var(--line)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover:not(:disabled){background:var(--ink);filter:none;opacity:.88}
+.btn.r{background:var(--claret);border-color:var(--claret);color:#fff}
+.btn.s{min-height:30px;padding:4px 10px;font-size:13px}
+.btn i{font-size:16px}
+.btn.g{box-shadow:none}
+.field input,.field select,.field textarea,input.in,select.in,textarea.in{border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:14px;min-height:36px;box-shadow:var(--shadow)}
+.field input:focus,.field select:focus,.field textarea:focus,.in:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.toggle.on{background:var(--teal)}
+/* surfaces */
+.card{border-radius:12px;padding:20px;box-shadow:var(--shadow);border-color:var(--line)}
+.kpis{gap:12px;grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}
+.kpi{border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12.5px;font-weight:500}
+.kpi .v{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px}
+.tag{font-weight:500;border-radius:6px;padding:1px 7px;font-size:12px;background:var(--teal2);color:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent)}
+.tag.red{background:var(--claret2);color:light-dark(#be123c,#fda4af)}.tag.amb{background:var(--amber2);color:var(--amber)}.tag.ok{background:var(--ok2);color:var(--ok)}.tag.gr{background:var(--line2);color:var(--muted)}
+table{font-size:13.5px}
+th{font-size:12px;font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line2)}
+tr[data-act]:hover{background:var(--line2)}
+.av{width:32px;height:32px;font-size:12px;font-weight:600}
+.ag{border-radius:10px;padding:12px;border-color:var(--line)}
+.ag .nm{font-weight:500}
+.feed div{border-left-width:2px;padding-left:12px}
+.hb .t{height:8px;border-radius:99px;background:var(--line2)}.hb .t i{border-radius:99px;background:var(--teal)}.hb .t i.c{background:#6366f1}
+.vb i{background:color-mix(in srgb,var(--claret) 75%,transparent);border-radius:5px 5px 2px 2px}
+.empty{border-radius:12px;background:var(--panel);border-style:dashed}
+.empty i{color:var(--muted);font-size:24px}
+.li{padding:12px 0;border-bottom-color:var(--line2)}
+.pop{border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px #0000000d,0 12px 32px -12px #0000003d;position:relative;overflow:hidden}
+.pop::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--teal)}
+.pop.live::before{background:var(--claret)}
+.pop.ring{animation:none}
+.pop.ring::before{animation:blink 1s infinite}
+.flow span{border-radius:6px;background:var(--line2)}
+.dlg{border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 64px -16px #00000066;padding:24px}
+.ov{background:#09090b80;backdrop-filter:blur(2px)}
+mark{background:#fde68a}
+/* demo dock */
+#demobar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;display:flex;flex-wrap:nowrap;gap:2px;align-items:center;padding:6px;border-radius:14px;background:#18181bf2;border:1px solid #3f3f46;box-shadow:0 16px 48px -8px #00000080;max-width:calc(100vw - 24px);overflow-x:auto;backdrop-filter:blur(8px)}
+#demobar b{color:#a1a1aa;font-size:12px;font-weight:500;margin:0 8px 0 6px}
+#demobar .btn{background:none;border:0;box-shadow:none;color:#e4e4e7;min-height:34px;padding:6px 10px;flex:none}
+#demobar .btn:hover:not(:disabled){background:#27272a}
+#demobar .btn.p{background:#fafafa;color:#09090b}
+#demobar .btn.p:hover{opacity:.9;background:#fafafa}
+#demobar .dsep{width:1px;height:20px;background:#3f3f46;margin:0 4px;flex:none}
+#demobar .gp{font:500 11px "Geist Mono",monospace;color:#a1a1aa;background:#27272a;border-radius:5px;padding:1px 5px}
+#demobar .bdg{background:var(--claret);color:#fff;border-radius:99px;font-size:11px;padding:0 6px}
+body.phone-open #b-phone{background:#27272a}
+/* phone drawer clears the dock and the top bar */
+.phonewrap{bottom:76px}
+.scr{height:min(600px,calc(100vh - 230px))}
+.phlab{background:var(--panel);box-shadow:var(--shadow)}
+@media(min-width:1480px){.app{grid-template-columns:240px minmax(0,1fr) 340px}.phonewrap{bottom:auto}.scr{height:min(620px,calc(100vh - 120px))}#b-phone{display:none}}
+.toast{left:auto;right:16px;top:68px;bottom:auto;width:300px}
+.toast div{background:#18181b;border:1px solid #3f3f46;border-radius:10px;font-size:13px}
+@media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr)}.live{display:none}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line);padding:10px}.navlab,.by{display:none}.brand{padding-bottom:6px}
+ .brand{order:0;width:100%}.nav{order:2} .me{order:1;margin:0 0 8px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}.me .mehead,.me .melab{display:none}
+ .top{position:static;height:auto;padding:10px 14px}.search{width:100%}.crumb{display:none}
+ #demobar{left:8px;right:8px;transform:none;max-width:none;bottom:8px}#demobar b{display:none}
+ .main{padding-bottom:110px}.toast{top:auto;bottom:76px;right:8px;left:8px;width:auto}}
+@media(max-width:600px){.phonewrap{bottom:0}}
+</style>
 
 <script>
 {
@@ -350,7 +474,7 @@ function vDashboard(){
   <div class="grid split wide">
    <div class="card"><div class="row"><h2>Agents</h2><span class="sp"></span><span class="tag ok">${av} available</span><span class="tag red">${busy} on calls</span><span class="tag amb">Queue: ${s.waiting} waiting</span></div>
     <div class="agents">${S.agents.map(a=>{const t=stTag[a.status];return `<div class="ag"><div class="av" style="background:${a.color}">${ini(a.name)}</div><div><div class="nm">${esc(a.name)}${a.id===0?' (you)':''}</div><div class="st"><span class="dot" style="background:${stDot[a.status]}"></span>${t[1]} · ${dur((Date.now()-a.since)/1000)}</div><div class="st">${a.lang.join(', ')}</div>${S.role==='supervisor'&&a.status==='on_call'&&a.id!==0?`<button class="btn s" style="margin-top:4px" data-act="listen" data-id="${a.id}">Listen in</button>`:''}</div></div>`}).join('')}</div></div>
-   <div class="card"><h2>Live activity</h2><div class="feed">${S.feed.length?S.feed.map(f=>`<div class="${f.k||''}"><time>${hm(f.t)}</time>${esc(f.x)}</div>`).join(''):'<p class="muted small">Use the demo controls above. Calls, WhatsApps and automations will appear here as they happen.</p>'}</div></div>
+   <div class="card"><h2>Live activity</h2><div class="feed">${S.feed.length?S.feed.map(f=>`<div class="${f.k||''}"><time>${hm(f.t)}</time>${esc(f.x)}</div>`).join(''):'<p class="muted small">Use the demo bar at the bottom. Calls, WhatsApps and automations will appear here as they happen.</p>'}</div></div>
   </div>
   <div class="card"><h2>Missed calls by hour</h2>${hourBars()}</div>`;
 }
@@ -364,7 +488,7 @@ function vDesk(){
   const me=A(0);const mine=S.calls.filter(c=>c.agent===0).slice(0,8);
   const tasks=S.contacts.filter(c=>c.follow&&c.owner===0).sort((a,b)=>a.follow-b.follow);
   return `<div><h1>Agent desk</h1><p class="sub">Calls ring here with the customer's details before you answer. You are <b>${stTag[me.status][1].toLowerCase()}</b>.</p></div>
-  ${S.call?'':`<div class="empty"><i class="ti ti-phone-call"></i><div>No call right now. Click <b>Call in as customer</b> at the top, then press a number on the customer's phone.</div></div>`}
+  ${S.call?'':`<div class="empty"><i class="ti ti-phone-call"></i><div>No call right now. Click <b>Call in as customer</b> in the demo bar below, then press a number on the customer's phone.</div></div>`}
   <div class="grid g2">
    <div class="card"><h2>My follow-ups (${tasks.length})</h2>${tasks.length?tasks.map(c=>`<div class="li"><div class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</div><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.course)}</span></div><div class="rt">${dueTag(c.follow)}<button class="btn s" data-act="callnow" data-id="${c.id}"><i class="ti ti-phone"></i>Call</button></div></div>`).join(''):'<p class="muted">No follow-ups. You are all caught up.</p>'}</div>
    <div class="card"><h2>My recent calls</h2>${mine.map(c=>`<div class="li"><div class="tx"><b>${esc(c.name)}</b><span>${hm(c.t)} · ${c.dir==='in'?'Inbound':'Outbound'} · ${dur(c.secs)}</span></div><div class="rt">${outTag(c.out)}</div></div>`).join('')||'<p class="muted">No calls yet today.</p>'}</div>
@@ -403,7 +527,7 @@ function vInbox(){
 }
 
 function vLeads(){
-  const f=S.filt,base=S.contacts.filter(c=>!isAgent()||c.owner===0),list=base.filter(c=>f==='All'||c.stage===f);
+  const f=S.filt,base=S.contacts.filter(c=>!isAgent()||c.owner===0),lq=(S.lq||'').toLowerCase(),list=base.filter(c=>(f==='All'||c.stage===f)&&(!lq||(c.name+' '+c.phone+' '+c.course+' '+c.company).toLowerCase().includes(lq)));
   const sel=S.sel.lead!=null?C(S.sel.lead):null;
   return `<div class="row"><div><h1>${isAgent()?'My leads':'Leads'}</h1><p class="sub">${isAgent()?'Only leads assigned to you. Supervisors see everyone.':'Every inbound caller becomes a lead, assigned automatically by skill and language, round-robin.'}</p></div><span class="sp"></span>${S.role==='manager'?'':'<button class="btn p" data-act="newlead">Add lead</button>'}</div>
   <div class="row">${['All',...STAGES].map(s=>`<button class="btn s ${f===s?'p':''}" data-act="filt" data-s="${s}">${s} ${s==='All'?base.length:base.filter(c=>c.stage===s).length}</button>`).join('')}</div>
@@ -583,7 +707,7 @@ function gprog(){$('#gprog').textContent=TASKS.filter(t=>DONE[t.k]).length+'/'+T
 function guide(first){
   const n=TASKS.filter(t=>DONE[t.k]).length;
   $('#modal').innerHTML=`<div class="ov"><div class="dlg" style="max-width:600px"><div class="row"><h2 style="margin:0">${first?'Welcome to the NOSA contact centre demo':'Demo guide'}</h2><span class="sp"></span><button class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
-   <p class="small muted" style="margin:6px 0 14px">${first?'This is a working demo. Nothing is real: no calls are made and no messages are sent. The customer phone opens on the right (tap “Customer phone” if it is hidden). Try these, in any order:':n+' of '+TASKS.length+' done. Click “Show me” and the demo takes you there.'}</p>
+   <p class="small muted" style="margin:6px 0 14px">${first?'This is a working demo. Nothing is real: no calls are made and no messages are sent. The customer phone opens on the right (use “Phone” in the demo bar if it is hidden). Try these, in any order:':n+' of '+TASKS.length+' done. Click “Show me” and the demo takes you there.'}</p>
    <div style="height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:10px"><i style="display:block;height:100%;width:${n/TASKS.length*100}%;background:var(--teal)"></i></div>
    ${TASKS.map((t,i)=>`<div class="li"><div class="av" style="background:${DONE[t.k]?'var(--ok)':'var(--line)'};color:${DONE[t.k]?'#fff':'var(--muted)'}">${DONE[t.k]?'<i class="ti ti-check"></i>':i+1}</div><div class="tx"><b>${t.t}</b><span>${t.d}</span></div><button class="btn s ${DONE[t.k]?'':'p'}" data-act="gshow" data-k="${t.k}">Show me</button></div>`).join('')}
    <div class="row" style="margin-top:12px"><button class="btn s g" data-act="greset">Start the guide over</button><span class="sp"></span><button class="btn p" data-act="closem">${first?'Start exploring':'Close'}</button></div></div></div>`;
@@ -795,7 +919,9 @@ function render(){
   if(!can(S.view))S.view=ROLES[S.role].home;
   nav();$('#callbox').innerHTML=isAgent()?callBox():S.role==='supervisor'&&S.mon?monBox():(S.call&&S.call.agent===0&&S.call.stage!=='ivr'?`<div class="bar"><span class="tag amb">Call for Thandi</span><span class="small">${esc(C(S.call.cid).name)} is ${S.call.stage==='ringing'?'ringing':'on a call'}. Switch to the agent view to handle it.</span><span class="sp"></span><button class="btn s p" data-act="toagent">Agent view</button></div>`:'');
   {const b=$('#phnew');b.hidden=!S.phNew;b.textContent=S.phNew||''}
-  $('#whoami').innerHTML=`<b style="color:#fff">${esc(ROLES[S.role].who)}</b><br>${esc(ROLES[S.role].title)}`;$('#rolesel').value=S.role;$('#mystatus').style.display=isAgent()?'':'none';$('#view').innerHTML=VFN[S.view]();phone();
+  $('#whoami').innerHTML=`<b>${esc(ROLES[S.role].who)}</b><span>${esc(ROLES[S.role].title.split(' · ')[0])}</span>`;$('#avt').textContent=ini(ROLES[S.role].who);
+  $('#crumb').innerHTML=`<span>${esc(ROLES[S.role].title.split(' · ')[0])}</span><i class="ti ti-chevron-right"></i><b>${esc((VIEWS.find(v=>v[0]===S.view)||['',''])[1])}</b>`;
+  $('#searchbox').style.display=can('leads')?'':'none';$('#rolesel').value=S.role;$('#mystatus').style.display=isAgent()?'':'none';$('#view').innerHTML=VFN[S.view]();phone();
   $('#mystatus').value=A(0).status==='break'?'break':'available';
   $('#mystatus').disabled=!!S.call;
   if(keep){const el=document.getElementById(keep);if(el&&el.tagName!=='BUTTON'){el.focus();if(el.value!=null&&el.setSelectionRange&&el.type!=='select-one')try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}
@@ -838,7 +964,7 @@ document.addEventListener('click',e=>{
   else if(a==='tpl'){S.selTpl=b.dataset.id;render()}
   else if(a==='newtpl')tplForm();
   else if(a==='optin'){optIn(+b.dataset.id);toast('Opted back in');render()}
-  else if(a==='phopen'){openPhone();render()}
+  else if(a==='phopen'){if(document.body.classList.contains('phone-open'))document.body.classList.remove('phone-open');else{openPhone();render()}}
   else if(a==='phclose'){document.body.classList.remove('phone-open')}
   else if(a==='gshow')gshow(b.dataset.k);
   else if(a==='greset'){DONE={};try{localStorage.removeItem('nosaDone')}catch(e){}gprog();guide()}
@@ -876,6 +1002,7 @@ document.addEventListener('submit',e=>{
     $('#modal').innerHTML='';S.sel.lead=id;log('New lead '+name+' assigned to '+ag.name+' ('+skill+', '+lang+').','ok');toast('Assigned to '+ag.name+' automatically');render();}
 });
 document.addEventListener('input',e=>{
+  if(e.target.id==='gsearch'){S.lq=e.target.value;if(S.view!=='leads'){S.view='leads';S.filt='All'}render();return}
   const d=e.target.dataset;if(d.jn){S.journey.nodes[d.jn][d.f]=e.target.value;return}
   if(d.jb){S.journey.nodes[d.jb].btns[+d.i][0]=e.target.value;return}if(e.target.id==='rq'){S.q=e.target.value;const pos=e.target.selectionStart;render();const el=$('#rq');el.focus();el.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{
@@ -901,6 +1028,7 @@ $('#b-call').onclick=()=>inbound(0);
 $('#b-rand').onclick=()=>inbound(ri(1,S.contacts.length-1));
 $('#b-wa').onclick=()=>{waIn('Hi, I would like information about your courses.');if(!S.waStep)setTimeout(()=>{startJourney('Hi! Thanks for messaging NOSA. How can we help today?');render()},700);render()};
 $('#b-guide').onclick=()=>guide();
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&can('leads')){e.preventDefault();$('#gsearch').focus()}});
 $('#b-reset').onclick=()=>{S=seed();toast('Demo reset');render()};
 
 /* ---------- clock ---------- */
