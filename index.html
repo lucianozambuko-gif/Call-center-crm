@@ -266,6 +266,7 @@ h1{font-size:20px}
 .nav .sub i{font-size:15px}
 .ng.team{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .ngh.small{font-size:11.5px;min-height:26px}
+.nav .cnt{font-size:11.5px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
 .tsum{display:flex;align-items:center;gap:2px;font-size:11.5px;font-weight:400}
 .tm{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0;color:var(--ink)}
 .tm .av{width:22px;height:22px;font-size:9px;position:relative;flex:none}
@@ -555,23 +556,23 @@ const stDot={available:'#1c7a46',on_call:'#990f3d',wrap:'#d08a2a',break:'#8a969e
 
 /* ---------- nav ---------- */
 const ICON={dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
-const VIEWS=[['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Customers'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['journey','WhatsApp journey'],['templates','Templates']];
+const VIEWS=[['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['journey','WhatsApp journey'],['templates','Templates']];
 const ROLES={
   agent:{who:'Thandi Mokoena',title:'Agent · English, isiZulu',views:['desk','dialer','inbox','leads','recordings'],home:'desk'},
   supervisor:{who:'Nandi Zwane',title:'Team leader · listens in, scores calls',views:['dashboard','inbox','leads','recordings','reports','templates'],home:'dashboard'},
   manager:{who:'Mr Pillay (sample)',title:'Contact centre manager · reports',views:['dashboard','reports','leads'],home:'reports'},
-  admin:{who:'Cloud Uko admin',title:'System admin · setup',views:['journey','templates','users','ivr','autos','dashboard'],home:'journey'}};
+  admin:{who:'Cloud Uko admin',title:'System admin · setup',views:['journey','templates','users','ivr','autos','dashboard','leads'],home:'journey'}};
 const can=v=>ROLES[S.role].views.includes(v);
 const isAgent=()=>S.role==='agent';
 const NAVG=[
  {k:'home',items:['desk','dashboard']},
  {k:'inbox',items:['inbox'],sub:'ch'},
- {k:'cust',items:['leads']},
+ {k:'leads',items:['leads'],sub:'stage'},
  {k:'calls',n:'Calls',i:'phone',items:['dialer','recordings']},
  {k:'ins',items:['reports']},
  {k:'set',n:'Settings',i:'settings',items:['journey','templates','autos','ivr','users']}];
 const CHS=[['All','All chats','inbox'],['WhatsApp','WhatsApp','brand-whatsapp'],['SMS','SMS','message'],['Email','Email','mail']];
-const LBL={inbox:'Inbox',leads:'Customers',recordings:'Recordings',dialer:'Auto-dialer',journey:'WhatsApp journey',templates:'Templates',autos:'Automations',ivr:'IVR and routing',users:'Users and roles'};
+const LBL={inbox:'Inbox',leads:'Leads',recordings:'Recordings',dialer:'Auto-dialer',journey:'WhatsApp journey',templates:'Templates',autos:'Automations',ivr:'IVR and routing',users:'Users and roles'};
 const lbl=k=>LBL[k]||(VIEWS.find(v=>v[0]===k)||['',k])[1];
 function navItem(k,cls,extra){
   const unread=S.threads.reduce((x,t)=>x+t.unread,0),due=S.queue.filter(q=>q.due<=new Date()).length;
@@ -589,6 +590,13 @@ function nav(){
        ${open?`<div class="ngi">${CHS.map(([k,n,ic])=>{const u=S.threads.filter(t=>k==='All'||t.ch===k).reduce((x,t)=>x+t.unread,0);return `<button class="sub ${S.view==='inbox'&&S.ch===k?'on':''}" data-ch="${k}"><span><i class="ti ti-${ic}"></i>${n}</span>${u?`<span class="bdg">${u}</span>`:''}</button>`}).join('')}</div>`:''}</div>`;
       return;
     }
+    if(g.sub==='stage'){
+      const base=S.contacts.filter(c=>!isAgent()||c.owner===0),open=('leads' in S.nopen)?S.nopen.leads:S.view==='leads';
+      const SI={All:'users',New:'sparkles',Contacted:'message-circle','Quote sent':'file-invoice',Booked:'circle-check',Lost:'circle-x'};
+      h+=`<div class="ng"><button class="ngh ${S.view==='leads'?'on':''}" data-g="leads" aria-expanded="${!!open}"><span><i class="ti ti-${ICON.leads}"></i>${isAgent()?'My leads':'Leads'}</span><span class="cnt">${base.length}</span><i class="ti ti-chevron-${open?'down':'right'} chev"></i></button>
+       ${open?`<div class="ngi">${['All',...STAGES].map(st=>{const n=st==='All'?base.length:base.filter(c=>c.stage===st).length;return `<button class="sub ${S.view==='leads'&&S.filt===st?'on':''}" data-stage="${st}"><span><i class="ti ti-${SI[st]}"></i>${st==='All'?'All leads':st}</span><span class="cnt">${n}</span></button>`}).join('')}</div>`:''}</div>`;
+      return;
+    }
     if(!g.n||items.length===1){h+=items.map(k=>navItem(k)).join('');return}
     if(items.includes(S.view)&&S.lastView!==S.view)delete S.nopen[g.k];
     const open=(g.k in S.nopen)?S.nopen[g.k]:items.includes(S.view);
@@ -601,8 +609,10 @@ function nav(){
   $('#nav').innerHTML=h;
 }
 $('#nav').addEventListener('click',e=>{
+  const stg=e.target.closest('[data-stage]');if(stg){S.view='leads';S.filt=stg.dataset.stage;S.nopen.leads=true;render();window.scrollTo(0,0);return}
   const ch=e.target.closest('[data-ch]');if(ch){S.view='inbox';S.ch=ch.dataset.ch;const i=S.threads.findIndex(t=>S.ch==='All'||t.ch===S.ch);if(i>=0)S.sel.thread=i;render();return}
   const g=e.target.closest('[data-g]');
+  if(g&&g.dataset.g==='leads'&&S.view!=='leads'){S.view='leads';S.filt='All';S.nopen.leads=true;render();window.scrollTo(0,0);return}
   if(g&&!g.dataset.v){S.nopen[g.dataset.g]=!(g.getAttribute('aria-expanded')==='true');if(!S.nopen[g.dataset.g]&&g.dataset.g!=='team'){/* collapsing the group that holds the current view keeps it open */}nav();return}
   const b=e.target.closest('button[data-v]');if(!b)return;if(b.dataset.v==='inbox')S.ch='All';S.view=b.dataset.v;render();window.scrollTo(0,0)});
 
@@ -691,7 +701,7 @@ function vInbox(){
 function vLeads(){
   const f=S.filt,base=S.contacts.filter(c=>!isAgent()||c.owner===0),lq=(S.lq||'').toLowerCase(),list=base.filter(c=>(f==='All'||c.stage===f)&&(!lq||(c.name+' '+c.phone+' '+c.course+' '+c.company).toLowerCase().includes(lq)));
   const sel=S.sel.lead!=null?C(S.sel.lead):null;
-  return `<div class="row"><div><h1>${isAgent()?'My customers':'Customers'}</h1><p class="sub">${isAgent()?'Assigned to you. Click a row for the full history.':'Everyone who contacted NOSA. Click a row for the full history.'}</p></div><span class="sp"></span>${S.role==='manager'?'':'<button class="btn p" data-act="newlead">Add lead</button>'}</div>
+  return `<div class="row"><div><h1>${isAgent()?'My leads':'Leads'}${S.filt!=='All'?' · '+S.filt:''}</h1><p class="sub">${isAgent()?'Assigned to you. Click a row for the full history.':'Everyone who contacted NOSA. Click a row for the full history.'}</p></div><span class="sp"></span>${S.role==='manager'?'':'<button class="btn p" data-act="newlead">Add lead</button>'}</div>
   <div class="row">${['All',...STAGES].map(s=>`<button class="btn s ${f===s?'p':''}" data-act="filt" data-s="${s}">${s} ${s==='All'?base.length:base.filter(c=>c.stage===s).length}</button>`).join('')}</div>
   <div class="grid ${sel?'split wide':''}">
   <div class="card scroll"><table class="stack"><thead><tr><th>Name</th><th>Course</th><th>Stage</th><th>Owner</th><th>Follow-up</th></tr></thead><tbody>
