@@ -140,6 +140,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
     <div class="crumb" id="crumb"></div>
     <span class="sp"></span>
     <label class="search" id="searchbox"><i class="ti ti-search"></i><input id="gsearch" placeholder="Search customers" autocomplete="off" aria-label="Search customers"><kbd>/</kbd></label>
+    <button class="btn s" data-act="tour" title="Show me around this screen"><i class="ti ti-help"></i><span class="hl">Help</span></button>
     <span class="live"><i></i>Live</span>
   </header>
   <main class="main">
@@ -229,6 +230,24 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
 </style>
 <div id="modal"></div>
 <div class="toast" id="toast"></div>
+<div id="spot"></div><div id="tip" role="dialog" aria-live="polite"></div><div id="hpop" role="tooltip"></div>
+<style>
+#spot{display:none;position:fixed;z-index:70;border-radius:10px;box-shadow:0 0 0 9999px #09090b99,0 0 0 2px var(--teal);pointer-events:none;transition:all .25s ease}
+#tip{display:none;position:fixed;z-index:71;width:260px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 16px 40px -8px #00000066}
+#tip p{margin:4px 0 10px;font-size:13.5px;color:var(--muted)}
+#hpop{display:none;position:fixed;z-index:72;max-width:240px;background:#18181b;color:#fafafa;border:1px solid #3f3f46;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px #0006}
+.hq{border:0;background:none;color:var(--muted);padding:0 2px;cursor:pointer;vertical-align:middle;line-height:1;border-radius:50%}
+.hq:hover{color:var(--acc)}.hq i{font-size:15px}.hq.big i{font-size:20px}
+.gtrack{height:4px;background:var(--line2);border-radius:99px;overflow:hidden;margin:14px 0 8px}.gtrack i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.gitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px;margin:2px 0;color:var(--ink)}
+.gitem:hover{background:var(--line2);border-color:var(--line)}
+.gitem .gn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;background:var(--line2);color:var(--muted);flex:none;box-shadow:var(--ring)}
+.gitem.ok .gn{background:var(--ok2);color:var(--ok)}
+.gitem .tx{flex:1;line-height:1.35}.gitem .tx b{display:block;font-weight:500}.gitem .tx span{font-size:12.5px;color:var(--muted)}
+.gitem.ok .tx b{color:var(--muted);text-decoration:line-through}
+.gitem>i{color:var(--muted)}
+@media(max-width:1100px){.top .hl{display:none}}
+</style>
 <style>
 .demo{background:var(--line2);color:var(--muted);border-bottom:1px solid var(--line);font-size:12px;padding:6px 16px}
 .app{grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 30px)}
@@ -694,28 +713,93 @@ function startMon(aid){done('listen');
 
 /* ---------- guide ---------- */
 const TASKS=[
- {k:'answer',t:'Take a call',d:'Click “Call in as customer”, press 1 on the customer phone, then Answer. Pick an outcome, end the call and save.',role:'agent',view:'desk',hl:'#b-call'},
- {k:'missed',t:'Miss a call',d:'Call in again and press Decline. A WhatsApp arrives on the customer phone automatically.',role:'agent',view:'desk',hl:'#b-call'},
- {k:'book',t:'Book a course on WhatsApp',d:'On the customer phone, tap Course enquiry, choose a course and format, then pick a date.',role:'agent',view:'desk',hl:'#b-wa',phone:true},
- {k:'dialer',t:'Run the auto-dialer',d:'Start dialing and watch it call the next customer by itself. Unanswered calls retry after 2 hours.',role:'agent',view:'dialer',hl:'[data-act=dstart]'},
- {k:'listen',t:'Listen in as a supervisor',d:'Click “Listen in” on any agent who is on a call, then try Whisper to coach them.',role:'supervisor',view:'dashboard',hl:'[data-act=listen]'},
- {k:'journey',t:'Change the WhatsApp journey',d:'Edit a message or button, then click “Test on phone” to see your change.',role:'admin',view:'journey',hl:'[data-act=jtest]'},
- {k:'stop',t:'Opt out with STOP',d:'Type STOP on the customer phone. NOSA stops sending automated messages to that customer.',role:'agent',view:'desk',hl:'#watext',phone:true}];
+ {k:'answer',t:'Take a call',d:'Call in, press 1, answer.',role:'agent',view:'desk',hl:'#b-call'},
+ {k:'missed',t:'Miss a call',d:'Decline it. WhatsApp follows.',role:'agent',view:'desk',hl:'#b-call'},
+ {k:'book',t:'Book on WhatsApp',d:'Tap the buttons on the phone.',role:'agent',view:'desk',hl:'#b-wa',phone:true},
+ {k:'dialer',t:'Run the auto-dialer',d:'It dials the next customer.',role:'agent',view:'dialer',hl:'[data-act=dstart]'},
+ {k:'listen',t:'Listen in',d:'Supervisor hears a live call.',role:'supervisor',view:'dashboard',hl:'[data-act=listen]'},
+ {k:'journey',t:'Edit the WhatsApp flow',d:'Change a button, test it.',role:'admin',view:'journey',hl:'[data-act=jtest]'},
+ {k:'stop',t:'Opt out',d:'Type STOP on the phone.',role:'agent',view:'desk',hl:'#watext',phone:true}];
 let DONE={};try{DONE=JSON.parse(localStorage.getItem('nosaDone')||'{}')}catch(e){}
-function done(k){if(DONE[k])return;DONE[k]=1;try{localStorage.setItem('nosaDone',JSON.stringify(DONE))}catch(e){}const t=TASKS.find(x=>x.k===k);if(t)toast('✓ Guide: '+t.t);gprog()}
+function done(k){if(DONE[k])return;DONE[k]=1;try{localStorage.setItem('nosaDone',JSON.stringify(DONE))}catch(e){}const t=TASKS.find(x=>x.k===k);if(t)toast('✓ '+t.t);gprog()}
 function gprog(){$('#gprog').textContent=TASKS.filter(t=>DONE[t.k]).length+'/'+TASKS.length}
 function guide(first){
   const n=TASKS.filter(t=>DONE[t.k]).length;
-  $('#modal').innerHTML=`<div class="ov"><div class="dlg" style="max-width:600px"><div class="row"><h2 style="margin:0">${first?'Welcome to the NOSA contact centre demo':'Demo guide'}</h2><span class="sp"></span><button class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
-   <p class="small muted" style="margin:6px 0 14px">${first?'This is a working demo. Nothing is real: no calls are made and no messages are sent. The customer phone opens on the right (use “Phone” in the demo bar if it is hidden). Try these, in any order:':n+' of '+TASKS.length+' done. Click “Show me” and the demo takes you there.'}</p>
-   <div style="height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:10px"><i style="display:block;height:100%;width:${n/TASKS.length*100}%;background:var(--teal)"></i></div>
-   ${TASKS.map((t,i)=>`<div class="li"><div class="av" style="background:${DONE[t.k]?'var(--ok)':'var(--line)'};color:${DONE[t.k]?'#fff':'var(--muted)'}">${DONE[t.k]?'<i class="ti ti-check"></i>':i+1}</div><div class="tx"><b>${t.t}</b><span>${t.d}</span></div><button class="btn s ${DONE[t.k]?'':'p'}" data-act="gshow" data-k="${t.k}">Show me</button></div>`).join('')}
-   <div class="row" style="margin-top:12px"><button class="btn s g" data-act="greset">Start the guide over</button><span class="sp"></span><button class="btn p" data-act="closem">${first?'Start exploring':'Close'}</button></div></div></div>`;
+  $('#modal').innerHTML=`<div class="ov"><div class="dlg" style="max-width:520px"><div class="row"><h2 style="margin:0">${first?'Welcome 👋':'Things to try'}</h2><span class="sp"></span><span class="small muted">${n}/${TASKS.length} done</span><button class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   ${first?'<p class="small muted" style="margin:4px 0 0">A working demo. Nothing here is real.</p>':''}
+   <div class="gtrack"><i style="width:${n/TASKS.length*100}%"></i></div>
+   ${TASKS.map((t,i)=>`<button class="gitem ${DONE[t.k]?'ok':''}" data-act="gshow" data-k="${t.k}"><span class="gn">${DONE[t.k]?'<i class="ti ti-check"></i>':i+1}</span><span class="tx"><b>${t.t}</b><span>${t.d}</span></span><i class="ti ti-arrow-right"></i></button>`).join('')}
+   <div class="row" style="margin-top:14px"><button class="btn s g" data-act="greset">Reset</button><span class="sp"></span><button class="btn" data-act="tour"><i class="ti ti-pointer"></i>Tour this screen</button><button class="btn p" data-act="closem">${first?'Start':'Close'}</button></div></div></div>`;
 }
 function gshow(k){
   const t=TASKS.find(x=>x.k===k);$('#modal').innerHTML='';
   S.role=t.role;S.view=t.view;S.mon=null;if(t.phone)openPhone();render();window.scrollTo(0,0);
-  setTimeout(()=>{const el=document.querySelector(t.hl);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),4000)}toast(t.d)},150);
+  setTimeout(()=>tourStart([{sel:t.hl,t:t.t,x:t.d}]),250);
+}
+/* ---------- spotlight tour ---------- */
+const cardOf=h=>()=>[...document.querySelectorAll('#view .card,#callbox .pop')].find(c=>{const x=c.querySelector('h2');return x&&x.textContent.startsWith(h)});
+const COMMON=[{sel:'#demobar',t:'Demo bar',x:'You play the customer from here.'},{sel:'.nav',t:'Menu',x:'Screens for this role.'},{sel:'.me',t:'Switch role',x:'See it as supervisor, manager or admin.'}];
+const TOURS={
+ desk:[{sel:'#b-call',t:'Call in',x:'Rings this desk as the customer.'},{sel:'#view .empty',t:'Incoming calls',x:'Customer details pop up here first.'},{sel:cardOf('My follow-ups'),t:'Follow-ups',x:'Customers to call back. One click.'},{sel:cardOf('My recent calls'),t:'Your calls',x:'Logged automatically, with outcome.'},{sel:'#searchbox',t:'Search',x:'Find any customer. Press /.'},{sel:()=>document.body.classList.contains('phone-open')||innerWidth>=1480?document.querySelector('.phone'):document.querySelector('#b-phone'),t:'Customer phone',x:'What the customer sees on WhatsApp.'},...COMMON],
+ dialer:[{sel:'#dmode',t:'Dialer mode',x:'Power: one at a time. Predictive: faster.'},{sel:'[data-act=dstart],[data-act=dstop]',t:'Start',x:'Dials the next customer by itself.'},{sel:cardOf('Queue'),t:'Queue',x:'Who gets called next, and why.'}],
+ inbox:[{sel:'#view .card:first-child',t:'Conversations',x:'WhatsApp, SMS and email together.'},{sel:'#reply',t:'Reply',x:'Answers on the same channel.'},{sel:'[data-act=quick]',t:'Quick replies',x:'Saved answers, one tap.'}],
+ leads:[{sel:'[data-act=filt]',t:'Stages',x:'Filter by where each lead is.'},{sel:'#view table',t:'Leads',x:'Click a row for the full history.'},{sel:'[data-act=newlead]',t:'Add lead',x:'Auto-assigned to the right agent.'}],
+ recordings:[{sel:'#rq',t:'Search calls',x:'Searches what was said.'},{sel:'#view table',t:'Recordings',x:'Every call, saved automatically.'},{sel:'#view .wave',t:'Playback',x:'Listen and read the transcript.'}],
+ dashboard:[{sel:'.kpis',t:'Today',x:'Live totals for the whole team.'},{sel:cardOf('Agents'),t:'Agents',x:'Who is free, busy or on break.'},{sel:'[data-act=listen]',t:'Listen in',x:'Supervisor hears a live call.'},{sel:cardOf('Live activity'),t:'Activity',x:'Everything, as it happens.'}],
+ reports:[{sel:cardOf('Calls per agent'),t:'Calls per agent',x:'Who handles the most.'},{sel:cardOf('Conversion rate'),t:'Conversion',x:'Calls that became bookings.'},{sel:cardOf('Missed calls by hour'),t:'Missed calls',x:'Busiest gaps in the day.'}],
+ ivr:[{sel:'#greet',t:'Greeting',x:'First thing callers hear.'},{sel:cardOf('Routing rules'),t:'Routing',x:'How a call finds the right agent.'}],
+ autos:[{sel:'#view .card .toggle',t:'On or off',x:'Each rule runs by itself.'},{sel:cardOf('Scheduled next'),t:'Coming up',x:'Messages and retries already queued.'}],
+ users:[{sel:cardOf('What each role'),t:'Permissions',x:'Who can see and change what.'},{sel:cardOf('Team'),t:'Team',x:'Everyone, with languages and skills.'}],
+ journey:[{sel:'#view .card[style*=teal]',t:'Start step',x:'First message the customer gets.'},{sel:'[data-jb]',t:'Buttons',x:'What the customer can tap.'},{sel:'[data-jt]',t:'Goes to',x:'Next step or an action.'},{sel:'[data-act=jtest]',t:'Test',x:'Runs it on the demo phone.'}],
+ templates:[{sel:'#view table',t:'Templates',x:'Messages Meta approved in advance.'},{sel:cardOf('Preview'),t:'Preview',x:'How it looks to the customer.'},{sel:cardOf('Opt-outs'),t:'Opt-outs',x:'People who replied STOP.'}]};
+let TOUR=null;
+const pick=s=>typeof s==='function'?s():document.querySelector(s);
+function tourStart(steps){TOUR={steps:(steps||[...(TOURS[S.view]||[]),...(S.view==='desk'?[]:[])]).filter(st=>{const el=pick(st.sel);return el&&el.offsetParent!==null||el&&getComputedStyle(el).position==='fixed'}),i:0};if(!TOUR.steps.length){TOUR=null;toast('Nothing to point at on this screen yet.');return}$('#modal').innerHTML='';tourShow()}
+function tourShow(){
+  const st=TOUR.steps[TOUR.i],el=pick(st.sel);if(!el){tourNext();return}
+  el.scrollIntoView({block:'center',behavior:'instant'});
+  requestAnimationFrame(place);
+}
+function place(){
+  if(!TOUR)return;const st=TOUR.steps[TOUR.i],el=pick(st.sel);if(!el)return;
+  {
+    const r=el.getBoundingClientRect(),pad=6,sp=$('#spot'),tp=$('#tip');
+    sp.style.cssText=`display:block;left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
+    tp.innerHTML=`<div class="row" style="gap:6px"><b>${esc(st.t)}</b><span class="sp"></span><span class="small muted">${TOUR.i+1}/${TOUR.steps.length}</span></div><p>${esc(st.x)}</p><div class="row" style="gap:6px">${TOUR.i?'<button class="btn s" data-act="tprev">Back</button>':''}<span class="sp"></span><button class="btn s g" data-act="tend">Close</button><button class="btn s p" data-act="tnext">${TOUR.i===TOUR.steps.length-1?'Done':'Next'}</button></div>`;
+    tp.style.display='block';const tw=tp.offsetWidth,th=tp.offsetHeight;
+    const cl=(v,a,b)=>Math.min(Math.max(v,a),b);
+    let left=cl(r.left+r.width/2-tw/2,12,innerWidth-tw-12),top;
+    if(r.bottom+14+th<innerHeight-12)top=r.bottom+14;
+    else if(r.top-th-14>12)top=r.top-th-14;
+    else{top=cl(r.top+12,12,innerHeight-th-12);
+      if(r.right+14+tw<innerWidth-12)left=r.right+14;else if(r.left-tw-14>12)left=r.left-tw-14;else{left=cl(r.right-tw-12,12,innerWidth-tw-12);top=cl(r.bottom-th-12,12,innerHeight-th-12)}}
+    tp.style.left=left+'px';tp.style.top=top+'px';
+  }
+}
+addEventListener('scroll',()=>{if(TOUR)place()},{passive:true});
+function tourNext(){if(!TOUR)return;TOUR.i++;if(TOUR.i>=TOUR.steps.length)tourEnd();else tourShow()}
+function tourEnd(){TOUR=null;$('#spot').style.display='none';$('#tip').style.display='none'}
+addEventListener('resize',()=>{if(TOUR)tourShow()});
+addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape')tourEnd();if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();tourNext()}if(e.key==='ArrowLeft'&&TOUR.i){TOUR.i--;tourShow()}});
+/* ---------- ? help icons ---------- */
+const HELP={
+ 'Agents':'Live status of every agent. Supervisors can listen in.','Live activity':'Calls, WhatsApps and automations as they happen.','Missed calls by hour':'When callers are missed most.',
+ 'My follow-ups':'Customers you promised to call back.','My recent calls':'Your calls today, logged automatically.','Queue':'Customers the dialer will call, in order.',
+ 'Timeline':'Every call, message and change for this customer.','Calls per agent':'How many calls each agent handled.','Conversion rate':'Share of calls that became a booking.',
+ 'Average call length':'Long calls can mean training needs.','Routing rules':'Checked top to bottom for every call.','Recording retention':'How long recordings are kept (POPIA).',
+ 'Greeting':'Played to every caller, with the recording notice.','Menu':'Callers press a number to reach a team.','Templates':'WhatsApp messages Meta approved for sending any time.',
+ 'Preview':'What the customer will see.','Opt-outs':'Customers who replied STOP. Automations skip them.','What each role can do':'Permissions per role.',
+ 'Scheduled next':'Automatic messages and retries already queued.','Outcome':'Saved to the customer when the call ends.','Recent history':'Last contacts with this caller.','Summary by agent':'The same numbers as a table.'};
+const VIEWHELP={desk:'Calls ring here. Customer details show before you answer.',dialer:'Calls customers for you, one after another.',inbox:'All WhatsApp, SMS and email chats.',leads:'Everyone who contacted NOSA, and their stage.',recordings:'Every call, recorded and searchable.',dashboard:'The team, live.',reports:'Team performance today.',ivr:'What callers hear and where calls go.',autos:'Rules that run without anyone clicking.',users:'Who can see and change what.',journey:'The automated WhatsApp conversation.',templates:'Approved WhatsApp messages and opt-outs.'};
+function addHelp(){
+  const h1=document.querySelector('#view h1');
+  if(h1&&!h1.querySelector('.hq'))h1.insertAdjacentHTML('beforeend',` <button class="hq big" data-act="tour" title="Tour this screen" aria-label="Tour this screen"><i class="ti ti-help"></i></button>`);
+  document.querySelectorAll('#view h2,#callbox h2').forEach(h=>{if(h.querySelector('.hq'))return;const k=Object.keys(HELP).find(k=>h.textContent.trim().startsWith(k));if(k)h.insertAdjacentHTML('beforeend',` <button class="hq" data-help="${esc(HELP[k])}" aria-label="What is this?"><i class="ti ti-help-circle"></i></button>`)});
+}
+function helpPop(b){
+  const p=$('#hpop');if(p.dataset.for===b.dataset.help&&p.style.display==='block'){p.style.display='none';return}
+  p.textContent=b.dataset.help;p.dataset.for=b.dataset.help;p.style.display='block';
+  const r=b.getBoundingClientRect();p.style.left=Math.min(r.left-8,innerWidth-p.offsetWidth-12)+'px';p.style.top=(r.bottom+8)+'px';
 }
 function openPhone(){document.body.classList.add('phone-open');S.phNew=0}
 
@@ -924,6 +1008,7 @@ function render(){
   $('#searchbox').style.display=can('leads')?'':'none';$('#rolesel').value=S.role;$('#mystatus').style.display=isAgent()?'':'none';$('#view').innerHTML=VFN[S.view]();phone();
   $('#mystatus').value=A(0).status==='break'?'break':'available';
   $('#mystatus').disabled=!!S.call;
+  addHelp();if(TOUR){if(!pick(TOUR.steps[TOUR.i].sel))tourEnd();else requestAnimationFrame(place)}
   if(keep){const el=document.getElementById(keep);if(el&&el.tagName!=='BUTTON'){el.focus();if(el.value!=null&&el.setSelectionRange&&el.type!=='select-one')try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}
 }
 function light(){ /* per-second refresh without destroying inputs */
@@ -934,7 +1019,10 @@ function light(){ /* per-second refresh without destroying inputs */
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
+  const hb=e.target.closest('[data-help]');if(hb){helpPop(hb);return}
+  if(!e.target.closest('#hpop'))$('#hpop').style.display='none';
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='tour'){tourStart();return}if(a==='tnext'){tourNext();return}if(a==='tprev'){TOUR.i--;tourShow();return}if(a==='tend'){tourEnd();return}
   if(a==='key')ivrKey(+b.dataset.k);
   else if(a==='answer'){if(S.call&&S.call.dir==='in')answer()}
   else if(a==='decline')missed();
