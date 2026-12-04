@@ -30,13 +30,15 @@ Repository **Settings → Pages → Build and deployment → Source: Deploy from
 
 ## Five-minute demo script
 
-1. **Call in as demo customer** → press **1** on the phone → read the "why this call came to you" reasons → **Answer** → pick an outcome → **End call** → **Save**. A WhatsApp summary arrives on the phone.
+The demo also has a built-in **Guide** (top right) with 7 steps and "Show me" buttons.
+
+1. **Call in as customer** → press **1** on the phone → read the "why this call came to you" reasons → **Answer** → pick an outcome → **End call** → **Save**. A WhatsApp summary arrives on the phone.
 2. **Call in again → Decline.** The missed-call WhatsApp arrives. Tap Course enquiry → SAMTRAC → Classroom → Book a date → pick a date.
 3. **Auto-dialer → Start dialing.**
 4. Switch to **Supervisor** → **Listen in** on an agent → try Whisper. Then score a call in **Calls and recordings**.
 5. Switch to **Admin** → **WhatsApp journey** → change a button → **Test on phone**. Then type **STOP** on the phone.
 
-**Reset demo** (top right of the demo controls) puts everything back to the start.
+**Reset** (top right of the "Try it" bar) puts everything back to the start.
 
 ## Next steps after sign-off
 
