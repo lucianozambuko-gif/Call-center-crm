@@ -6,6 +6,7 @@
 <title>NOSA Contact Centre Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 /* VOICE: calm, operational, a shipped product a supervisor trusts at a glance.
    IDEA: a contact-centre wallboard + agent console, with the caller's phone beside it.
@@ -13,8 +14,8 @@
    COLOUR and TYPE: ink sidebar, teal action, claret alerts, WhatsApp green only on the phone; Libre Franklin.
    LAYOUT: sidebar | workspace | customer phone; stacks on narrow screens. */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6f7,#0f1417);--panel:light-dark(#ffffff,#172026);--ink:light-dark(#1a1817,#e8ecee);--muted:light-dark(#5d6870,#97a4ad);
---line:light-dark(#e2e7ea,#26323a);--side:light-dark(#14202b,#0a1014);--teal:#0d7680;--teal2:light-dark(#e3f2f3,#123338);--claret:#990f3d;--claret2:light-dark(#fbe7ee,#3a1222);
+--bg:light-dark(#f2f5f6,#0e1316);--panel:light-dark(#ffffff,#161e23);--ink:light-dark(#1a1817,#e8ecee);--muted:light-dark(#5d6870,#97a4ad);
+--line:light-dark(#e3e8eb,#253038);--shadow:light-dark(0 1px 2px #14202b0d,0 1px 2px #0006);--side:light-dark(#14202b,#0a1014);--teal:#0d7680;--teal2:light-dark(#e3f2f3,#123338);--claret:#990f3d;--claret2:light-dark(#fbe7ee,#3a1222);
 --amber:light-dark(#a35a00,#f0b25c);--amber2:light-dark(#fff2de,#3a2a12);--ok:light-dark(#1c7a46,#5fd193);--ok2:light-dark(#e2f5ea,#123222);--wa:#075e54;--wab:light-dark(#e5ddd5,#0b141a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,34 +28,41 @@ button{cursor:pointer}
 </head>
 <body>
 <style>
-.demo{background:var(--amber2);color:var(--amber);font-size:13px;padding:6px 16px;text-align:center;border-bottom:1px solid var(--line)}
-.app{display:grid;grid-template-columns:210px minmax(0,1fr) 340px;min-height:calc(100vh - 32px)}
-.side{background:var(--side);color:#cfd8de;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
-.brand{color:#fff;font-weight:800;font-size:18px;padding:4px 10px 2px}
-.brand small{display:block;font-weight:500;font-size:12px;color:#8fa1ad}
-.me{margin:14px 10px 12px;padding:10px;border-radius:10px;background:#ffffff10;font-size:13px}
+.demo{background:var(--amber2);color:var(--amber);font-size:12.5px;padding:5px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 28px)}
+.side{background:var(--side);color:#cfd8de;padding:18px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{color:#fff;font-weight:800;font-size:15px;padding:2px 8px;display:flex;gap:10px;align-items:center;line-height:1.2}
+.brand .lg{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;font-size:15px;flex:none}
+.brand small{display:block;font-weight:500;font-size:12px;color:#8fa1ad;white-space:nowrap}
+.nav i,.btn i{font-size:18px;line-height:1}
+.nav button span:first-child{display:flex;gap:10px;align-items:center}
+.me{margin:16px 0 12px;padding:12px;border-radius:12px;background:#ffffff0d;font-size:13px;border:1px solid #ffffff12}
 .me select{width:100%;margin-top:6px;min-height:36px;background:#ffffff18;border:0;border-radius:6px;padding:6px;color:#fff}
 .me select option{color:#000}
 .nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;color:#cfd8de;padding:10px 12px;border-radius:8px;min-height:40px}
 .nav button:hover{background:#ffffff12}
 .nav button.on{background:var(--teal);color:#fff}
 .nav .bdg{background:var(--claret);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px}
-.main{padding:18px clamp(12px,2vw,26px);display:flex;flex-direction:column;gap:16px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.bar b{font-size:13px;color:var(--muted);font-weight:600;margin-right:4px}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+.main{padding:20px clamp(14px,2.4vw,32px) 40px;display:flex;flex-direction:column;gap:18px;max-width:1240px;width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:var(--shadow)}
+.bar b{font-size:13px;color:var(--muted);font-weight:600;margin:0 4px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;display:inline-flex;gap:7px;align-items:center;justify-content:center;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){border-color:var(--teal)}
+.btn.p:hover:not(:disabled){filter:brightness(1.08)}
+.btn.g{background:none;border-color:transparent;color:var(--muted)}
 .btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
 .btn.r{background:var(--claret);border-color:var(--claret);color:#fff}
-.btn.s{min-height:32px;padding:4px 10px;font-size:13px}
+.btn.s{min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
-h2{font-size:17px;margin:0 0 10px;font-weight:700}
+h1{font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:16px;margin:0 0 12px;font-weight:700}
 .sub{color:var(--muted);font-size:14px;margin:4px 0 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g2,.split{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.split.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi .l{font-size:13px;color:var(--muted)}.kpi .v{font-size:28px;font-weight:800;line-height:1.15}
 .kpi .d{font-size:12px;color:var(--muted)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--teal2);color:var(--teal);white-space:nowrap}
@@ -63,10 +71,18 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 :root:not([data-theme=light]) .tag{color:light-dark(var(--teal),#7fd3da)}
 :root:not([data-theme=light]) .tag.ok{color:var(--ok)}:root:not([data-theme=light]) .tag.amb{color:var(--amber)}:root:not([data-theme=light]) .tag.gr{color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
-td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tr[data-act]:hover{background:var(--bg)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
 .scroll{overflow-x:auto}
+.li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .tx{flex:1;line-height:1.35}.li .tx b{display:block;font-weight:600}.li .tx span{font-size:13px;color:var(--muted)}
+.li .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--muted)}
+.empty{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.empty i{font-size:28px;color:var(--teal)}
 .agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .ag{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center}
 .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none}
@@ -95,17 +111,16 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
 .flow span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 .flow em{font-style:normal;color:var(--muted)}
-@media(max-width:1250px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1100px){.app{grid-template-columns:190px minmax(0,1fr)}.phonewrap{grid-column:1/-1}}
-@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap;padding:8px}.me{margin:6px 0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}.me #whoami{display:none}.nav{display:flex;overflow-x:auto;gap:2px;width:100%}.nav button{width:auto;white-space:nowrap;flex:none}.grid{grid-template-columns:minmax(0,1fr)!important}.brand{width:100%}.g2,.g3{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hb{grid-template-columns:90px minmax(0,1fr) 46px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.agents{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.app{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap;padding:8px;position:static;height:auto}.me{margin:6px 0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}.me #whoami{display:none}.nav{display:flex;overflow-x:auto;gap:2px;width:100%}.nav button{width:auto;white-space:nowrap;flex:none}.grid{grid-template-columns:minmax(0,1fr)!important}.brand{width:100%}.g2,.g3{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:90px minmax(0,1fr) 46px}}
+@media(max-width:600px){.bar b,.bar .sp{display:none}.bar .btn{flex:1 1 calc(50% - 8px);padding:8px 10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.agents{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <div class="demo">Demo prepared by Cloud Uko for NOSA. All calls, people and messages are simulated sample data. No real calls or messages are made.</div>
 <div class="app">
   <aside class="side">
-    <div class="brand">NOSA Contact Centre<small>CRM demo · powered by Cloud Uko</small></div>
+    <div class="brand"><span class="lg"><i class="ti ti-headset"></i></span><span>NOSA Contact Centre<small>CRM demo · by Cloud Uko</small></span></div>
     <div class="me"><label for="rolesel" style="font-size:12px;color:#8fa1ad">Demo: view as</label>
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <div id="whoami" style="margin-top:8px"></div>
@@ -115,23 +130,34 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
   </aside>
   <main class="main">
     <div class="bar" id="demobar">
-      <b>Demo controls</b>
-      <button class="btn p" id="b-call">Call in as demo customer</button>
-      <button class="btn" id="b-rand">Random incoming call</button>
-      <button class="btn" id="b-wa">Customer sends WhatsApp</button>
+      <b>Try it</b>
+      <button class="btn p" id="b-call"><i class="ti ti-phone-incoming"></i>Call in as customer</button>
+      <button class="btn" id="b-rand"><i class="ti ti-arrows-shuffle"></i>Random call</button>
+      <button class="btn" id="b-wa"><i class="ti ti-brand-whatsapp"></i>Customer WhatsApps</button>
       <span class="sp"></span>
-      <button class="btn s" id="b-reset">Reset demo</button>
+      <button class="btn" id="b-guide"><i class="ti ti-list-check"></i>Guide <span class="tag" id="gprog">0/7</span></button>
+      <button class="btn g" id="b-reset" title="Reset demo"><i class="ti ti-refresh"></i>Reset</button>
     </div>
     <div id="callbox"></div>
     <div id="view"></div>
   </main>
   <style>
-  .phonewrap{padding:18px 18px 18px 0;position:relative}
-  .phone{position:sticky;top:18px;width:300px;margin:0 auto;border-radius:34px;background:#111;padding:10px;box-shadow:0 20px 40px #0003}
-  .scr{border-radius:26px;overflow:hidden;height:600px;display:flex;flex-direction:column;background:var(--wab);position:relative}
+  .phonewrap{position:fixed;right:16px;bottom:16px;z-index:40;transform:translateX(calc(100% + 24px));transition:transform .25s ease;visibility:hidden}
+  body.phone-open .phonewrap{transform:none;visibility:visible}
+  .phone{width:300px;border-radius:36px;background:#1c2226;padding:9px;box-shadow:0 24px 60px #0006,0 0 0 1px #ffffff1f}
+  .scr{border-radius:28px;overflow:hidden;height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--wab);position:relative}
+  .phtop{display:flex;align-items:center;gap:8px;margin:0 0 8px;justify-content:space-between}
+  .phlab{font-size:12px;color:var(--muted);margin:0;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+  .phx{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center}
+  .phbtn{position:fixed;right:16px;bottom:16px;z-index:39;border:0;border-radius:99px;background:var(--wa);color:#fff;font-weight:700;padding:12px 18px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px #0004;min-height:48px}
+  .phbtn i{font-size:20px}.phbtn .bdg{background:var(--claret);border-radius:99px;font-size:11px;padding:1px 7px}
+  body.phone-open .phbtn{display:none}
+  @media(min-width:1000px) and (max-width:1479px){body.phone-open .main{padding-right:350px}}
+  @media(max-width:600px){.phonewrap{left:0;right:0;bottom:0;top:0;padding:10px;background:#000b;display:flex;flex-direction:column;align-items:center;justify-content:center}.phtop{width:300px}.scr{height:min(600px,calc(100vh - 90px))}}
+  @media(min-width:1480px){.app{grid-template-columns:232px minmax(0,1fr) 340px}.phonewrap{position:sticky;top:0;right:auto;bottom:auto;transform:none;visibility:visible;padding:20px 20px 20px 0;height:100vh;align-self:start}.phbtn,.phx{display:none!important}}
   .wah{background:var(--wa);color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
   .wah .av{background:#fff;color:var(--wa);width:32px;height:32px;font-size:11px}
-  .wah b{display:block;font-size:14px;line-height:1.2}.wah small{font-size:11px;opacity:.85}
+  .wah b{display:block;font-size:14px;line-height:1.2}.wah small{font-size:11px;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .msgs{flex:1;overflow:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
   .m{max-width:84%;padding:6px 9px 4px;border-radius:8px;font-size:13px;line-height:1.35;box-shadow:0 1px 0 #0002;white-space:pre-line}
   .m.in{background:light-dark(#fff,#202c33);align-self:flex-start;color:var(--ink)}
@@ -154,18 +180,18 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
   .cbtns{margin-top:auto;display:flex;gap:28px}
   .cbtns button{width:58px;height:58px;border-radius:50%;border:0;color:#fff;font-weight:700;font-size:12px}
   .phlab{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0}
-  @media(max-width:1100px){.phonewrap{padding:0 12px 24px}.phone{position:static}}
   </style>
   <aside class="phonewrap" aria-label="Customer phone simulator">
+    <div class="phtop"><p class="phlab"><i class="ti ti-device-mobile"></i> Customer's phone · 074 092 6666</p><button class="phx" data-act="phclose" aria-label="Hide customer phone"><i class="ti ti-x"></i></button></div>
     <div class="phone"><div class="scr" id="scr"></div></div>
-    <p class="phlab">Customer's phone · 074 092 6666 (demo customer)</p>
   </aside>
+  <button class="phbtn" data-act="phopen"><i class="ti ti-brand-whatsapp"></i> Customer phone <span class="bdg" id="phnew" hidden></span></button>
 </div>
 
 <style>
 .ov{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:50;padding:16px}
 .dlg{background:var(--panel);border-radius:14px;max-width:560px;width:100%;padding:20px;max-height:90vh;overflow:auto}
-.pop{border:2px solid var(--teal);background:var(--panel);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.pop{border:2px solid var(--teal);background:var(--panel);border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;box-shadow:var(--shadow)}
 .pop.live{border-color:var(--claret)}
 .ring{animation:ring 1s infinite}
 @keyframes ring{50%{box-shadow:0 0 0 6px #0d768033}}
@@ -175,7 +201,9 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
 .why{font-size:13px;margin:6px 0 0;padding:0 0 0 18px}
 .outs{display:flex;flex-wrap:wrap;gap:6px}
 .outs button.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
-.toast{position:fixed;left:12px;bottom:12px;pointer-events:none;width:186px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.pulse{animation:pulse 1s 4;position:relative;z-index:5}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #0d768066}}
+.toast{position:fixed;left:12px;bottom:12px;pointer-events:none;width:208px;display:flex;flex-direction:column;gap:8px;z-index:60}
 .toast div{background:var(--side);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 8px 20px #0004;animation:tin .25s}
 @keyframes tin{from{transform:translateY(10px);opacity:0}}
 .wave{display:flex;gap:2px;align-items:center;height:34px}
@@ -296,7 +324,8 @@ const stTag={available:['ok','Available'],on_call:['red','On a call'],wrap:['amb
 const stDot={available:'#1c7a46',on_call:'#990f3d',wrap:'#d08a2a',break:'#8a969e',ringing:'#d08a2a'};
 
 /* ---------- nav ---------- */
-const VIEWS=[['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Calls and recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['journey','WhatsApp journey'],['templates','Templates and opt-outs']];
+const ICON={dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
+const VIEWS=[['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Calls and recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['journey','WhatsApp journey'],['templates','Templates']];
 const ROLES={
   agent:{who:'Thandi Mokoena',title:'Agent · English, isiZulu',views:['desk','dialer','inbox','leads','recordings'],home:'desk'},
   supervisor:{who:'Nandi Zwane',title:'Team leader · listens in, scores calls',views:['dashboard','inbox','leads','recordings','reports','templates'],home:'dashboard'},
@@ -307,7 +336,7 @@ const isAgent=()=>S.role==='agent';
 function nav(){
   const unread=S.threads.reduce((s,t)=>s+t.unread,0);
   const due=S.queue.filter(q=>q.due<=new Date()).length;
-  $('#nav').innerHTML=VIEWS.filter(([k])=>can(k)).map(([k,n])=>`<button data-v="${k}" class="${S.view===k?'on':''}"><span>${n}</span>${k==='inbox'&&unread?`<span class="bdg">${unread}</span>`:''}${k==='dialer'&&due?`<span class="bdg">${due}</span>`:''}</button>`).join('');
+  $('#nav').innerHTML=VIEWS.filter(([k])=>can(k)).map(([k,n])=>`<button data-v="${k}" class="${S.view===k?'on':''}"><span><i class="ti ti-${ICON[k]}" aria-hidden="true"></i>${n}</span>${k==='inbox'&&unread?`<span class="bdg">${unread}</span>`:''}${k==='dialer'&&due?`<span class="bdg">${due}</span>`:''}</button>`).join('');
 }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;S.view=b.dataset.v;render();window.scrollTo(0,0)});
 
@@ -318,7 +347,7 @@ function vDashboard(){
   const busy=S.agents.filter(a=>a.status==='on_call').length,av=S.agents.filter(a=>a.status==='available').length;
   return `<div><h1>${busy} of 8 agents on calls, ${s.sales} courses booked today</h1><p class="sub">Updates live. Sample data for the demo.${S.role==='supervisor'?' Click “Listen in” on any agent who is on a call.':''}</p></div>
   <div class="kpis">${kp.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('')}</div>
-  <div class="grid g2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+  <div class="grid split wide">
    <div class="card"><div class="row"><h2>Agents</h2><span class="sp"></span><span class="tag ok">${av} available</span><span class="tag red">${busy} on calls</span><span class="tag amb">Queue: ${s.waiting} waiting</span></div>
     <div class="agents">${S.agents.map(a=>{const t=stTag[a.status];return `<div class="ag"><div class="av" style="background:${a.color}">${ini(a.name)}</div><div><div class="nm">${esc(a.name)}${a.id===0?' (you)':''}</div><div class="st"><span class="dot" style="background:${stDot[a.status]}"></span>${t[1]} · ${dur((Date.now()-a.since)/1000)}</div><div class="st">${a.lang.join(', ')}</div>${S.role==='supervisor'&&a.status==='on_call'&&a.id!==0?`<button class="btn s" style="margin-top:4px" data-act="listen" data-id="${a.id}">Listen in</button>`:''}</div></div>`}).join('')}</div></div>
    <div class="card"><h2>Live activity</h2><div class="feed">${S.feed.length?S.feed.map(f=>`<div class="${f.k||''}"><time>${hm(f.t)}</time>${esc(f.x)}</div>`).join(''):'<p class="muted small">Use the demo controls above. Calls, WhatsApps and automations will appear here as they happen.</p>'}</div></div>
@@ -335,10 +364,10 @@ function vDesk(){
   const me=A(0);const mine=S.calls.filter(c=>c.agent===0).slice(0,8);
   const tasks=S.contacts.filter(c=>c.follow&&c.owner===0).sort((a,b)=>a.follow-b.follow);
   return `<div><h1>Agent desk</h1><p class="sub">Calls ring here with the customer's details before you answer. You are <b>${stTag[me.status][1].toLowerCase()}</b>.</p></div>
-  ${S.call?'':`<div class="card"><p style="margin:0">No call right now. Click <b>Call in as demo customer</b> above, then choose an option on the phone's keypad.</p></div>`}
+  ${S.call?'':`<div class="empty"><i class="ti ti-phone-call"></i><div>No call right now. Click <b>Call in as customer</b> at the top, then press a number on the customer's phone.</div></div>`}
   <div class="grid g2">
-   <div class="card"><h2>My follow-ups</h2>${tasks.length?`<table class="stack"><thead><tr><th>Customer</th><th>Course</th><th>Due</th><th></th></tr></thead><tbody>${tasks.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.course)}</td><td>${dueTag(c.follow)}</td><td><button class="btn s" data-act="callnow" data-id="${c.id}">Call</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No follow-ups.</p>'}</div>
-   <div class="card"><h2>My recent calls</h2><table class="stack"><thead><tr><th>Time</th><th>Customer</th><th>Outcome</th><th class="n">Length</th></tr></thead><tbody>${mine.map(c=>`<tr><td>${hm(c.t)}</td><td>${esc(c.name)}</td><td>${outTag(c.out)}</td><td class="n">${dur(c.secs)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">None yet</td></tr>'}</tbody></table></div>
+   <div class="card"><h2>My follow-ups (${tasks.length})</h2>${tasks.length?tasks.map(c=>`<div class="li"><div class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</div><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.course)}</span></div><div class="rt">${dueTag(c.follow)}<button class="btn s" data-act="callnow" data-id="${c.id}"><i class="ti ti-phone"></i>Call</button></div></div>`).join(''):'<p class="muted">No follow-ups. You are all caught up.</p>'}</div>
+   <div class="card"><h2>My recent calls</h2>${mine.map(c=>`<div class="li"><div class="tx"><b>${esc(c.name)}</b><span>${hm(c.t)} · ${c.dir==='in'?'Inbound':'Outbound'} · ${dur(c.secs)}</span></div><div class="rt">${outTag(c.out)}</div></div>`).join('')||'<p class="muted">No calls yet today.</p>'}</div>
   </div>`;
 }
 function dueTag(d){const m=(d-new Date())/60e3;return m<0?`<span class="tag red">Overdue ${hm(d)}</span>`:m<120?`<span class="tag amb">Today ${hm(d)}</span>`:`<span class="tag gr">${d.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'})} ${hm(d)}</span>`}
@@ -364,7 +393,7 @@ function vDialer(){
 function vInbox(){
   const ts=S.threads;const cur=ts[S.sel.thread]||ts[0];if(cur)cur.unread=0;
   return `<div><h1>Inbox</h1><p class="sub">WhatsApp, SMS and email in one place, each saved on the customer's record.</p></div>
-  <div class="grid" style="grid-template-columns:minmax(0,280px) minmax(0,1fr)">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
    <div class="card" style="padding:8px">${ts.map((t,i)=>{const c=C(t.cid),l=t.msgs[t.msgs.length-1];return `<button data-act="thread" data-i="${i}" style="display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;background:${t===cur?'var(--teal2)':'none'}"><div class="row"><b>${esc(c.name)}</b><span class="sp"></span>${t.unread?`<span class="tag red">${t.unread}</span>`:''}</div><div class="small"><span class="tag ${t.ch==='WhatsApp'?'ok':t.ch==='SMS'?'amb':''}">${t.ch}</span> <span class="muted">${esc(l.x.slice(0,42))}</span></div></button>`}).join('')}</div>
    <div class="card">${cur?`<div class="row"><h2 style="margin:0">${esc(C(cur.cid).name)}</h2><span class="tag">${cur.ch}</span><span class="sp"></span><span class="small muted">${esc(C(cur.cid).phone)} · ${esc(C(cur.cid).course)}</span></div>
     ${C(cur.cid).optout?`<p class="small" style="margin:10px 0 0"><span class="tag red">Opted out</span> No automated or marketing messages. You can reply while the customer's 24-hour window is open.</p>`:''}<div style="display:flex;flex-direction:column;gap:8px;margin:14px 0;max-height:360px;overflow:auto">${cur.msgs.map(m=>`<div style="align-self:${m.d==='in'?'flex-start':'flex-end'};max-width:80%;background:${m.d==='in'?'var(--bg)':'var(--teal2)'};border-radius:10px;padding:8px 10px;font-size:14px;white-space:pre-line">${esc(m.x)}<div class="small muted">${hm(m.t)}${m.auto?' · automated':m.a?' · '+esc(m.a):''}</div></div>`).join('')}</div>
@@ -378,7 +407,7 @@ function vLeads(){
   const sel=S.sel.lead!=null?C(S.sel.lead):null;
   return `<div class="row"><div><h1>${isAgent()?'My leads':'Leads'}</h1><p class="sub">${isAgent()?'Only leads assigned to you. Supervisors see everyone.':'Every inbound caller becomes a lead, assigned automatically by skill and language, round-robin.'}</p></div><span class="sp"></span>${S.role==='manager'?'':'<button class="btn p" data-act="newlead">Add lead</button>'}</div>
   <div class="row">${['All',...STAGES].map(s=>`<button class="btn s ${f===s?'p':''}" data-act="filt" data-s="${s}">${s} ${s==='All'?base.length:base.filter(c=>c.stage===s).length}</button>`).join('')}</div>
-  <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+  <div class="grid split wide">
   <div class="card scroll"><table class="stack"><thead><tr><th>Name</th><th>Course</th><th>Stage</th><th>Owner</th><th>Follow-up</th></tr></thead><tbody>
   ${list.map(c=>`<tr data-act="lead" data-id="${c.id}" style="cursor:pointer;${S.sel.lead===c.id?'background:var(--teal2)':''}"><td><b>${esc(c.name)}</b>${c.optout?' <span class="tag red">Opted out</span>':''}<div class="small muted">${esc(c.company||c.type)} · ${esc(c.lang)}</div></td><td>${esc(c.course)}</td><td>${stageTag(c.stage)}</td><td>${esc(A(c.owner).name.split(' ')[0])}</td><td>${c.follow?dueTag(c.follow):'<span class="muted small">None</span>'}</td></tr>`).join('')}
   </tbody></table></div>
@@ -396,7 +425,7 @@ function vRec(){
   const r=S.calls.find(c=>c.id===S.sel.rec);
   return `<div><h1>Calls and recordings</h1><p class="sub">Every call is logged and recorded automatically, with a searchable transcript.</p></div>
   <div class="row"><input class="in" id="rq" style="flex:1;max-width:460px" placeholder="Search transcripts, e.g. classroom, NEBOSH, Centurion" value="${esc(S.q)}"><span class="small muted">${list.length} recordings</span></div>
-  <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+  <div class="grid split wide">
   <div class="card scroll"><table class="stack"><thead><tr><th>Time</th><th>Customer</th><th>Agent</th><th>Outcome</th><th class="n">Length</th><th class="n">QA</th></tr></thead><tbody>
   ${list.slice(0,40).map(c=>`<tr data-act="rec" data-id="${c.id}" style="cursor:pointer;${S.sel.rec===c.id?'background:var(--teal2)':''}"><td>${hm(c.t)} <span class="small muted">${c.dir==='in'?'In':'Out'}</span></td><td>${esc(c.name)}</td><td>${esc(A(c.agent).name.split(' ')[0])}</td><td>${outTag(c.out)}</td><td class="n">${dur(c.secs)}</td><td class="n">${S.qa[c.id]!=null?S.qa[c.id]+'%':'<span class="muted">–</span>'}</td></tr>`).join('')}
   </tbody></table></div>
@@ -533,11 +562,38 @@ function monBox(){
    <div class="feed" style="max-height:170px">${m.shown.map(l=>`<div class="${l[0]==='You'?'amb':''}"><b>${esc(l[0])}:</b> ${esc(l[1])}</div>`).join('')}</div>
    ${m.mode!=='listen'?`<form id="monf" class="row" style="margin-top:8px"><input class="in" id="montext" style="flex:1" placeholder="${m.mode==='whisper'?'Coach the agent, e.g. offer the webinar option':'Speak to the customer'}" autocomplete="off"><button class="btn p">Say</button></form>`:''}</div></div>`;
 }
-function startMon(aid){
+function startMon(aid){done('listen');
   const a=A(aid),ct=rnd(S.contacts.slice(1));const fake=mkCall(ct,aid,'in',200,'Info sent',new Date(),1);
   S.mon={aid,mode:'listen',cust:ct.name,start:Date.now()-ri(30,150)*1000,lines:fake.lines.map(l=>[l[0]==='Agent'?a.name.split(' ')[0]:ct.name.split(' ')[0],l[1]]),shown:[]};
   S.mon.shown.push(S.mon.lines.shift());log('Supervisor started listening to '+a.name+'.');render();
 }
+
+/* ---------- guide ---------- */
+const TASKS=[
+ {k:'answer',t:'Take a call',d:'Click “Call in as customer”, press 1 on the customer phone, then Answer. Pick an outcome, end the call and save.',role:'agent',view:'desk',hl:'#b-call'},
+ {k:'missed',t:'Miss a call',d:'Call in again and press Decline. A WhatsApp arrives on the customer phone automatically.',role:'agent',view:'desk',hl:'#b-call'},
+ {k:'book',t:'Book a course on WhatsApp',d:'On the customer phone, tap Course enquiry, choose a course and format, then pick a date.',role:'agent',view:'desk',hl:'#b-wa',phone:true},
+ {k:'dialer',t:'Run the auto-dialer',d:'Start dialing and watch it call the next customer by itself. Unanswered calls retry after 2 hours.',role:'agent',view:'dialer',hl:'[data-act=dstart]'},
+ {k:'listen',t:'Listen in as a supervisor',d:'Click “Listen in” on any agent who is on a call, then try Whisper to coach them.',role:'supervisor',view:'dashboard',hl:'[data-act=listen]'},
+ {k:'journey',t:'Change the WhatsApp journey',d:'Edit a message or button, then click “Test on phone” to see your change.',role:'admin',view:'journey',hl:'[data-act=jtest]'},
+ {k:'stop',t:'Opt out with STOP',d:'Type STOP on the customer phone. NOSA stops sending automated messages to that customer.',role:'agent',view:'desk',hl:'#watext',phone:true}];
+let DONE={};try{DONE=JSON.parse(localStorage.getItem('nosaDone')||'{}')}catch(e){}
+function done(k){if(DONE[k])return;DONE[k]=1;try{localStorage.setItem('nosaDone',JSON.stringify(DONE))}catch(e){}const t=TASKS.find(x=>x.k===k);if(t)toast('✓ Guide: '+t.t);gprog()}
+function gprog(){$('#gprog').textContent=TASKS.filter(t=>DONE[t.k]).length+'/'+TASKS.length}
+function guide(first){
+  const n=TASKS.filter(t=>DONE[t.k]).length;
+  $('#modal').innerHTML=`<div class="ov"><div class="dlg" style="max-width:600px"><div class="row"><h2 style="margin:0">${first?'Welcome to the NOSA contact centre demo':'Demo guide'}</h2><span class="sp"></span><button class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <p class="small muted" style="margin:6px 0 14px">${first?'This is a working demo. Nothing is real: no calls are made and no messages are sent. The customer phone opens on the right (tap “Customer phone” if it is hidden). Try these, in any order:':n+' of '+TASKS.length+' done. Click “Show me” and the demo takes you there.'}</p>
+   <div style="height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:10px"><i style="display:block;height:100%;width:${n/TASKS.length*100}%;background:var(--teal)"></i></div>
+   ${TASKS.map((t,i)=>`<div class="li"><div class="av" style="background:${DONE[t.k]?'var(--ok)':'var(--line)'};color:${DONE[t.k]?'#fff':'var(--muted)'}">${DONE[t.k]?'<i class="ti ti-check"></i>':i+1}</div><div class="tx"><b>${t.t}</b><span>${t.d}</span></div><button class="btn s ${DONE[t.k]?'':'p'}" data-act="gshow" data-k="${t.k}">Show me</button></div>`).join('')}
+   <div class="row" style="margin-top:12px"><button class="btn s g" data-act="greset">Start the guide over</button><span class="sp"></span><button class="btn p" data-act="closem">${first?'Start exploring':'Close'}</button></div></div></div>`;
+}
+function gshow(k){
+  const t=TASKS.find(x=>x.k===k);$('#modal').innerHTML='';
+  S.role=t.role;S.view=t.view;S.mon=null;if(t.phone)openPhone();render();window.scrollTo(0,0);
+  setTimeout(()=>{const el=document.querySelector(t.hl);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),4000)}toast(t.d)},150);
+}
+function openPhone(){document.body.classList.add('phone-open');S.phNew=0}
 
 /* ---------- call panel ---------- */
 function callBox(){
@@ -579,7 +635,7 @@ function phone(){
 }
 
 /* ---------- WhatsApp journey ---------- */
-function waOut(x,btns,auto=true,a,node){S.wa.push({d:'out',x,btns,auto,a,node,t:new Date()});syncThread('out',x,auto,a);}
+function waOut(x,btns,auto=true,a,node){if(!document.body.classList.contains('phone-open'))S.phNew=(S.phNew||0)+1;S.wa.push({d:'out',x,btns,auto,a,node,t:new Date()});syncThread('out',x,auto,a);}
 function waIn(x){S.wa.push({d:'in',x,t:new Date()});syncThread('in',x)}
 function syncThread(d,x,auto,a){
   let t=S.threads.find(t=>t.cid===0&&t.ch==='WhatsApp');
@@ -589,7 +645,7 @@ function syncThread(d,x,auto,a){
 }
 const ACTIONS={'@agent':'Hand over to an agent','@callback':'Add to dialer callback queue','@book':'Save booking and schedule reminders','@end':'Say thanks and end'};
 function J0(){return {start:'menu',nodes:{
-  menu:{name:'Welcome menu',msg:'Hi {name}, thanks for contacting NOSA. How can we help today?',save:'',btns:[['Course enquiry','courses'],['Corporate training or audits','@agent'],['Student support','@agent'],['Call me back','@callback']]},
+  menu:{name:'Welcome menu',msg:'Hi {name}, thanks for contacting NOSA. How can we help today?',save:'',btns:[['Course enquiry','courses'],['Corporate or audits','@agent'],['Student support','@agent'],['Call me back','@callback']]},
   courses:{name:'Pick a course',msg:'Which course are you interested in?',save:'course',btns:[['SAMTRAC','format'],['NEBOSH','format'],['First Aid Level 1','format'],['Other compliance courses','format']]},
   format:{name:'Study format',msg:'How would you like to study {course}?',save:'format',btns:[['Classroom','dates'],['Webinar','dates'],['E-learning','dates']]},
   dates:{name:'Dates and pricelist',msg:'Next {course} {format} dates (sample):\n• 18 January 2027\n• 8 February 2027\n• 8 March 2027\n\n📄 Pricelist and course outline attached (PDF).',save:'',btns:[['Book a date','pick'],['Speak to an agent','@agent']]},
@@ -615,7 +671,7 @@ function waBtn(b){
   render();
 }
 function book(d){
-  const c=C(0),v=S.waVars;c.stage='Booked';S.waSales=(S.waSales||0)+1;
+  done('book');const c=C(0),v=S.waVars;c.stage='Booked';S.waSales=(S.waSales||0)+1;
   waOut(`✅ You're booked!\n${v.course||c.course} · ${v.format||'Classroom'} · ${d}\nReference NOSA-${ri(10000,99999)} (sample)\n\nWe'll remind you 7 days and 1 day before. An invoice will follow by email.`);
   S.sched.push({t:new Date(Date.now()+5*86400e3),x:'Template course_reminder_7d to Demo Customer'},{t:new Date(Date.now()+11*86400e3),x:'Template course_reminder_1d to Demo Customer + venue pin'});
   auto('booked');log('Demo Customer booked '+(v.course||c.course)+' on WhatsApp. Reminders scheduled.','ok');toast('Booking saved. Reminders scheduled automatically.');
@@ -626,7 +682,7 @@ function handoff(b){
   log('Demo Customer asked for an agent on WhatsApp. Assigned to Thandi (last agent).','amb');toast('New WhatsApp chat assigned to Thandi. Open the Inbox (agent view) to reply.');
   if(t)S.sel.thread=S.threads.indexOf(t);
 }
-function optOut(cid,how){const c=C(cid);if(c.optout)return;c.optout={t:new Date(),how};tl(cid,'miss','Opted out of WhatsApp messages ('+how+')');log(c.name+' opted out of WhatsApp ('+how+'). Automations will skip them.','red')}
+function optOut(cid,how){const c=C(cid);if(c.optout)return;if(cid===0)done('stop');c.optout={t:new Date(),how};tl(cid,'miss','Opted out of WhatsApp messages ('+how+')');log(c.name+' opted out of WhatsApp ('+how+'). Automations will skip them.','red')}
 function optIn(cid){const c=C(cid);if(!c.optout)return;c.optout=null;tl(cid,'wa','Opted back in to WhatsApp messages');log(c.name+' opted back in to WhatsApp.','ok')}
 function auto(id){const a=S.autos.find(a=>a.id===id);if(a)a.runs++;return a&&a.on}
 function addQueue(cid,reason,due){const ex=S.queue.find(q=>q.cid===cid);if(ex){ex.due=due;ex.reason=reason}else S.queue.push({cid,reason,due,tries:0})}
@@ -649,7 +705,7 @@ function route(ct,opt){
 }
 function inbound(cid){
   if(S.call){toast('Finish the current call first');return}
-  S.call={dir:'in',cid,stage:'ivr'};
+  S.call={dir:'in',cid,stage:'ivr'};if(cid===0)openPhone();
   if(cid!==0)setTimeout(()=>{if(S.call&&S.call.cid===cid&&S.call.stage==='ivr')ivrKey(rnd([1,1,2,3]))},1200);
   log(C(cid).name+' is calling. Playing greeting and recording notice.');
   render();
@@ -675,7 +731,7 @@ function answer(){const c=S.call;if(!c)return;c.stage='live';c.start=Date.now();
 function missed(){
   const c=S.call;if(!c)return;const ct=C(c.cid);S.call=null;A(0).status='available';A(0).since=Date.now();
   S.calls.unshift({...mkCall(ct,null,'in',0,'Missed',new Date(),c.opt||1),lines:[]});
-  tl(ct.id,'miss','Missed call');log('Missed call from '+ct.name+'.','red');
+  tl(ct.id,'miss','Missed call');log('Missed call from '+ct.name+'.','red');if(ct.id===0)done('missed');
   if(auto('missed')){
     addQueue(ct.id,'Missed call callback',new Date());ct.follow=new Date();
     if(ct.id===0)setTimeout(()=>{startJourney('Hi '+ct.name.split(' ')[0]+', sorry we missed your call to NOSA. How can we help? Choose an option below and we will get back to you quickly.',true);render()},900);
@@ -685,7 +741,7 @@ function missed(){
 }
 function hang(){const c=S.call;if(!c||c.stage!=='live')return;c.secs=Math.max(5,(Date.now()-c.start)/1000);c.stage='wrap';A(0).status='wrap';A(0).since=Date.now();render()}
 function save(){
-  const c=S.call;if(!c||!c.out)return;const ct=C(c.cid);
+  const c=S.call;if(!c||!c.out)return;done('answer');const ct=C(c.cid);
   const n=$('#notes');if(n)c.notes=n.value;
   const rec=mkCall(ct,0,c.dir,c.secs,c.out,new Date(),c.opt||1);S.calls.unshift(rec);
   ct.lastAgent=0;tl(ct.id,'call',(c.dir==='in'?'Inbound':'Outbound')+' call with Thandi · '+c.out+(c.notes?' · '+c.notes:''));
@@ -707,7 +763,7 @@ function save(){
 }
 function outbound(cid,fromDialer){
   if(S.call){toast('Finish the current call first');return}
-  const ct=C(cid);S.call={dir:'out',cid,stage:'ringing',agent:0,why:fromDialer?['Auto-dialer: next in queue ('+(S.queue.find(q=>q.cid===cid)?.reason||'follow-up')+')']:['Click-to-call'],dialer:fromDialer};
+  const ct=C(cid);if(cid===0)openPhone();S.call={dir:'out',cid,stage:'ringing',agent:0,why:fromDialer?['Auto-dialer: next in queue ('+(S.queue.find(q=>q.cid===cid)?.reason||'follow-up')+')']:['Click-to-call'],dialer:fromDialer};
   S.dial.cur=cid;A(0).status='on_call';A(0).since=Date.now();log('Dialing '+ct.name+' ('+ct.phone+').');
   if(cid!==0)setTimeout(()=>{if(!S.call||S.call.cid!==cid||S.call.stage!=='ringing')return;Math.random()<.6?(S.dial.cur=null,answer()):noAnswer()},2600);
   render();
@@ -738,6 +794,7 @@ function render(){
   const notes=$('#notes');if(notes&&S.call)S.call.notes=notes.value;
   if(!can(S.view))S.view=ROLES[S.role].home;
   nav();$('#callbox').innerHTML=isAgent()?callBox():S.role==='supervisor'&&S.mon?monBox():(S.call&&S.call.agent===0&&S.call.stage!=='ivr'?`<div class="bar"><span class="tag amb">Call for Thandi</span><span class="small">${esc(C(S.call.cid).name)} is ${S.call.stage==='ringing'?'ringing':'on a call'}. Switch to the agent view to handle it.</span><span class="sp"></span><button class="btn s p" data-act="toagent">Agent view</button></div>`:'');
+  {const b=$('#phnew');b.hidden=!S.phNew;b.textContent=S.phNew||''}
   $('#whoami').innerHTML=`<b style="color:#fff">${esc(ROLES[S.role].who)}</b><br>${esc(ROLES[S.role].title)}`;$('#rolesel').value=S.role;$('#mystatus').style.display=isAgent()?'':'none';$('#view').innerHTML=VFN[S.view]();phone();
   $('#mystatus').value=A(0).status==='break'?'break':'available';
   $('#mystatus').disabled=!!S.call;
@@ -769,9 +826,9 @@ document.addEventListener('click',e=>{
   else if(a==='lead'){S.sel.lead=+b.dataset.id;render()}
   else if(a==='rec'){S.sel.rec=b.dataset.id;render()}
   else if(a==='callnow')outbound(+b.dataset.id,false);
-  else if(a==='dstart'){S.dial.on=true;dialNext()}
+  else if(a==='dstart'){done('dialer');S.dial.on=true;dialNext()}
   else if(a==='dstop'){S.dial.on=false;S.dial.next=null;render()}
-  else if(a==='jtest'){S.wa=[];S.waStep=null;startJourney();toast('Journey started on the demo phone');render()}
+  else if(a==='jtest'){done('journey');openPhone();S.wa=[];S.waStep=null;startJourney();toast('Journey started on the demo phone');render()}
   else if(a==='jreset'){S.journey=J0();render()}
   else if(a==='jadd'){const id='step'+Date.now().toString(36);S.journey.nodes[id]={name:'New step',msg:'Type the message here',save:'',btns:[['Speak to an agent','@agent']]};render()}
   else if(a==='jdel'){delete S.journey.nodes[b.dataset.id];render()}
@@ -781,6 +838,10 @@ document.addEventListener('click',e=>{
   else if(a==='tpl'){S.selTpl=b.dataset.id;render()}
   else if(a==='newtpl')tplForm();
   else if(a==='optin'){optIn(+b.dataset.id);toast('Opted back in');render()}
+  else if(a==='phopen'){openPhone();render()}
+  else if(a==='phclose'){document.body.classList.remove('phone-open')}
+  else if(a==='gshow')gshow(b.dataset.k);
+  else if(a==='greset'){DONE={};try{localStorage.removeItem('nosaDone')}catch(e){}gprog();guide()}
   else if(a==='listen')startMon(+b.dataset.id);
   else if(a==='monmode'){S.mon.mode=b.dataset.m;if(b.dataset.m==='join')S.mon.shown.push(['You','(joined the call)']);render()}
   else if(a==='monstop'){S.mon=null;render()}
@@ -839,6 +900,7 @@ function leadForm(){
 $('#b-call').onclick=()=>inbound(0);
 $('#b-rand').onclick=()=>inbound(ri(1,S.contacts.length-1));
 $('#b-wa').onclick=()=>{waIn('Hi, I would like information about your courses.');if(!S.waStep)setTimeout(()=>{startJourney('Hi! Thanks for messaging NOSA. How can we help today?');render()},700);render()};
+$('#b-guide').onclick=()=>guide();
 $('#b-reset').onclick=()=>{S=seed();toast('Demo reset');render()};
 
 /* ---------- clock ---------- */
@@ -855,7 +917,8 @@ setInterval(()=>{
   if(S.view==='dashboard'||(c&&c.stage!=='ivr')||S.dial.next!=null||S.mon)light();
 },1000);
 
-render();
+render();gprog();
+try{if(!localStorage.getItem('nosaSeen')){localStorage.setItem('nosaSeen','1');guide(true)}}catch(e){guide(true)}
 }
 </script>
 </body>
