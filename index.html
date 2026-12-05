@@ -331,6 +331,50 @@ h1{font-size:20px}
 .st.need{background:var(--amber2);color:var(--amber)}.st.bot{background:light-dark(#f5f3ff,#1e1533);color:light-dark(#6d28d9,#c4b5fd)}
 .ibx-row .pv{font-size:13px;color:light-dark(#6d28d9,#c4b5fd);vertical-align:-2px;margin-right:2px}
 </style>
+<style>
+/* colour system: one meaning per colour, used everywhere */
+.c-blue{--c:light-dark(#2563eb,#93c5fd);--cb:light-dark(#eff6ff,#0f1d3a)}
+.c-teal{--c:light-dark(#0f766e,#5eead4);--cb:light-dark(#f0fdfa,#042f2e)}
+.c-green{--c:light-dark(#15803d,#86efac);--cb:light-dark(#f0fdf4,#052e16)}
+.c-amber{--c:light-dark(#b45309,#fcd34d);--cb:light-dark(#fffbeb,#2a1d05)}
+.c-rose{--c:light-dark(#be123c,#fda4af);--cb:light-dark(#fff1f2,#2f0a14)}
+.c-violet{--c:light-dark(#6d28d9,#c4b5fd);--cb:light-dark(#f5f3ff,#1e1533)}
+.c-slate{--c:light-dark(#52525b,#a1a1aa);--cb:light-dark(#f4f4f5,#1c1c20)}
+.tag[class*=c-]{background:var(--cb);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
+/* roomier layout */
+.main{gap:24px}
+.grid{gap:20px}
+.kpis{gap:16px}
+.card{padding:22px;border-color:light-dark(#ececef,#222226)}
+.kpi{padding:18px;border-color:light-dark(#ececef,#222226)}
+.kh{display:flex;align-items:center;gap:10px}
+.kpi .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--cb);color:var(--c);flex:none}
+.kpi .ic i{font-size:17px}
+.kpi .v{margin:12px 0 2px}
+/* agents list */
+.alist{display:flex;flex-direction:column}
+.arow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line2)}
+.arow:last-child{border-bottom:0}
+.arow .tx{line-height:1.3}.arow .tx b{display:block;font-weight:500}.arow .tx span{font-size:12px;color:var(--muted)}
+.lsp{width:84px}
+.av[class*=ring-]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--rc)}
+.ring-available{--rc:#22c55e}.ring-on_call{--rc:#f43f5e}.ring-wrap{--rc:#f59e0b}.ring-break{--rc:#a1a1aa}.ring-ringing{--rc:#f59e0b}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border-radius:99px;padding:3px 10px;white-space:nowrap;margin-left:4px}
+.pill em{font-style:normal;opacity:.75;font-variant-numeric:tabular-nums}
+.sp-available{background:light-dark(#f0fdf4,#052e16);color:light-dark(#15803d,#86efac)}
+.sp-on_call{background:light-dark(#fff1f2,#2f0a14);color:light-dark(#be123c,#fda4af)}
+.sp-wrap,.sp-ringing{background:light-dark(#fffbeb,#2a1d05);color:light-dark(#b45309,#fcd34d)}
+.sp-break{background:light-dark(#f4f4f5,#1c1c20);color:light-dark(#52525b,#a1a1aa)}
+/* activity timeline */
+.act{display:flex;flex-direction:column;max-height:420px;overflow:auto;margin:0 -4px;padding:0 4px}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line2)}
+.ev:last-child{border-bottom:0}
+.ei{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--cb);color:var(--c)}
+.ei i{font-size:15px}
+.et{font-size:13px;line-height:1.45;padding-top:4px}
+.ev time{font-size:11.5px;color:var(--muted);padding-top:6px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.arow{grid-template-columns:auto minmax(0,1fr) auto}.arow .btn,.lsp{grid-column:2/-1;justify-self:start}}
+</style>
 <div id="spot"></div><div id="tip" role="dialog" aria-live="polite"></div><div id="hpop" role="tooltip"></div>
 <style>
 #spot{display:none;position:fixed;z-index:70;border-radius:10px;box-shadow:0 0 0 9999px #09090b99,0 0 0 2px var(--teal);pointer-events:none;transition:all .25s ease}
@@ -567,6 +611,16 @@ const C=id=>S.contacts[id];
 const A=id=>S.agents[id];
 const ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
 function toast(x){const d=document.createElement('div');d.textContent=x;$('#toast').append(d);setTimeout(()=>d.remove(),4200)}
+function fIcon(f){const x=f.x;
+  if(/booked|Booked/.test(x))return ['circle-check','c-green'];
+  if(/Missed|No answer|opted out|Skipped/.test(x))return ['phone-x','c-rose'];
+  if(/Automation|WhatsApp/.test(x))return ['robot','c-violet'];
+  if(/transferred|joined|listening/i.test(x))return ['arrows-exchange','c-amber'];
+  if(/Dialing|callback/i.test(x))return ['phone-outgoing','c-blue'];
+  if(/finished|answered|saved/.test(x))return ['phone-check','c-teal'];
+  if(/calling|pressed/.test(x))return ['phone-incoming','c-blue'];
+  if(/lead/i.test(x))return ['user-plus','c-green'];
+  return ['point','c-slate']}
 function log(x,k){S.feed.unshift({t:new Date(),x,k});S.feed.length=Math.min(S.feed.length,40)}
 function tl(cid,k,x){C(cid).timeline.unshift({t:new Date(),k,x})}
 const todayCalls=()=>S.calls;
@@ -646,11 +700,11 @@ $('#nav').addEventListener('click',e=>{
 function vDashboard(){
   const s=stats();
   const more=S.more.dash;
-  const kp=[['Calls today',s.total,Math.round(s.ans/Math.max(1,s.total)*100)+'% answered'],['Missed',s.missed,'WhatsApp sent to each'],['Avg wait',dur(s.avgWait),s.sl+'% answered in 20s'],['Sales today',s.sales,(S.waSales?S.waSales+' via WhatsApp':'courses booked')],
-   ...(more?[['Answered',s.ans,'calls'],['Avg call length',dur(s.aht),'minutes'],['Conversion',s.conv+'%','of answered calls'],['Avg wrap-up',dur(s.avgWrap),'after each call']]:[])];
+  const kp=[['Calls today',s.total,Math.round(s.ans/Math.max(1,s.total)*100)+'% answered','phone','c-blue'],['Missed',s.missed,'WhatsApp sent to each','phone-x','c-rose'],['Avg wait',dur(s.avgWait),s.sl+'% answered in 20s','clock','c-amber'],['Sales today',s.sales,(S.waSales?S.waSales+' via WhatsApp':'courses booked'),'circle-check','c-green'],
+   ...(more?[['Answered',s.ans,'calls','phone-check','c-teal'],['Avg call length',dur(s.aht),'minutes','hourglass','c-slate'],['Conversion',s.conv+'%','of answered calls','trending-up','c-violet'],['Avg wrap-up',dur(s.avgWrap),'after each call','notes','c-slate']]:[])];
   const busy=S.agents.filter(a=>a.status==='on_call').length,av=S.agents.filter(a=>a.status==='available').length;
   return `<div class="row"><div><h1>${busy} of 8 agents on calls, ${s.sales} courses booked today</h1><p class="sub">Live. Sample data.</p></div><span class="sp"></span><button class="btn s" data-act="more" data-k="dash"><i class="ti ti-${more?'chevron-up':'adjustments-horizontal'}"></i>${more?'Fewer details':'More details'}</button></div>
-  <div class="kpis">${kp.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('')}</div>
+  <div class="kpis">${kp.map(k=>`<div class="kpi ${k[4]}"><div class="kh"><span class="ic"><i class="ti ti-${k[3]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('')}</div>
   ${more?`<div class="card"><h2>Queue performance</h2><div class="qstats">
    <div><span class="l">Waiting now</span><b class="${s.waiting?'hot':''}">${s.waiting}</b><span class="d">${s.waiting?'longest '+dur(s.waitNow):'nobody waiting'}</span></div>
    <div><span class="l">Avg wait</span><b>${dur(s.avgWait)}</b><span class="d">before an agent answers</span></div>
@@ -658,9 +712,9 @@ function vDashboard(){
    <div><span class="l">Avg wrap-up</span><b>${dur(s.avgWrap)}</b><span class="d">notes after each call</span></div>
   </div></div>`:''}
   <div class="grid split wide">
-   <div class="card"><div class="row"><h2>Agents</h2><span class="sp"></span><span class="tag ok">${av} free</span><span class="tag red">${busy} on calls</span></div>
-    <div class="agents">${S.agents.map(a=>{const t=stTag[a.status];return `<div class="ag"><div class="av" style="background:${a.color}">${ini(a.name)}</div><div><div class="nm">${esc(a.name)}${a.id===0?' (you)':''}</div><div class="st"><span class="dot" style="background:${stDot[a.status]}"></span>${t[1]} · ${dur((Date.now()-a.since)/1000)}</div><div class="st">${a.lang.join(', ')}</div>${S.role==='supervisor'&&a.status==='on_call'&&a.id!==0?`<button class="btn s" style="margin-top:4px" data-act="listen" data-id="${a.id}">Listen in</button>`:''}</div></div>`}).join('')}</div></div>
-   <div class="card"><h2>Live activity</h2><div class="feed">${S.feed.length?S.feed.map(f=>`<div class="${f.k||''}"><time>${hm(f.t)}</time>${esc(f.x)}</div>`).join(''):'<p class="muted small">Use the demo bar at the bottom. Calls, WhatsApps and automations will appear here as they happen.</p>'}</div></div>
+   <div class="card"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">Agents</h2><span class="sp"></span>${['available','on_call','wrap','break'].map(k=>{const n=S.agents.filter(a=>a.status===k).length;return n?`<span class="sp-${k} pill">${n} ${stTag[k][1].toLowerCase()}</span>`:''}).join('')}</div>
+    <div class="alist">${[...S.agents].sort((a,b)=>['on_call','ringing','wrap','available','break'].indexOf(a.status)-['on_call','ringing','wrap','available','break'].indexOf(b.status)).map(a=>`<div class="arow"><span class="av ring-${a.status}" style="background:${a.color}">${ini(a.name)}</span><span class="tx"><b>${esc(a.name)}${a.id===0?' <span class="muted">(you)</span>':''}</b><span>${a.lang.join(' · ')}</span></span><span class="sp-${a.status} pill">${stTag[a.status][1]}<em>${dur((Date.now()-a.since)/1000)}</em></span>${S.role==='supervisor'?(a.status==='on_call'&&a.id!==0?`<button class="btn s" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen</button>`:'<span class="lsp"></span>'):''}</div>`).join('')}</div></div>
+   <div class="card"><h2>Live activity</h2><div class="act">${S.feed.length?S.feed.map(f=>{const [ic,c]=fIcon(f);return `<div class="ev"><span class="ei ${c}"><i class="ti ti-${ic}"></i></span><span class="et">${esc(f.x)}</span><time>${hm(f.t)}</time></div>`}).join(''):'<div class="empty" style="border:0;padding:8px 0"><i class="ti ti-activity"></i><div>Nothing yet. Use the demo bar at the bottom and events appear here live.</div></div>'}</div></div>
   </div>
   ${more?`<div class="card"><h2>Missed calls by hour</h2>${hourBars()}</div>`:''}`;
 }
@@ -681,7 +735,8 @@ function vDesk(){
   </div>`;
 }
 function dueTag(d){const m=(d-new Date())/60e3;return m<0?`<span class="tag red">Overdue ${hm(d)}</span>`:m<120?`<span class="tag amb">Today ${hm(d)}</span>`:`<span class="tag gr">${d.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'})} ${hm(d)}</span>`}
-function outTag(o){return `<span class="tag ${o==='Missed'?'red':o==='Booked (sale)'?'ok':o==='Not interested'||o==='Wrong number'?'gr':o==='No answer'?'amb':''}">${esc(o)}</span>`}
+const OUTC={'Booked (sale)':'c-green','Quote sent':'c-violet','Callback requested':'c-amber','Info sent':'c-blue','Not interested':'c-slate','Wrong number':'c-slate','Missed':'c-rose','No answer':'c-amber','Transferred':'c-teal'};
+function outTag(o){return `<span class="tag ${OUTC[o]||''}">${esc(o)}</span>`}
 
 function vDialer(){
   const d=S.dial,now=new Date();
@@ -738,7 +793,8 @@ function vLeads(){
    <h2 style="margin-top:16px">Timeline</h2><div class="feed">${sel.timeline.map(t=>`<div class="${t.k==='wa'?'ok':t.k==='miss'?'red':''}"><time>${t.t.toLocaleDateString('en-ZA',{day:'numeric',month:'short'})} ${hm(t.t)}</time>${esc(t.x)}</div>`).join('')}</div></div>`:''}
   </div>`;
 }
-const stageTag=s=>`<span class="tag ${s==='Booked'?'ok':s==='Lost'?'gr':s==='New'?'amb':''}">${s}</span>`;
+const STC={New:'c-blue',Contacted:'c-teal','Quote sent':'c-violet',Booked:'c-green',Lost:'c-slate'};
+const stageTag=s=>`<span class="tag ${STC[s]||''}">${s}</span>`;
 
 function vRec(){
   const q=S.q.trim().toLowerCase();
