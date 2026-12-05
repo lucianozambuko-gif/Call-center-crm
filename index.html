@@ -143,7 +143,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v12 · 5 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v13 · 5 Dec 2026</p>
   </aside>
   <div class="col">
   <header class="top">
@@ -151,7 +151,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
     <span class="sp"></span>
     <label class="search" id="searchbox"><i class="ti ti-search"></i><input id="gsearch" placeholder="Search customers" autocomplete="off" aria-label="Search customers"><kbd>/</kbd></label>
     <button class="btn s" id="themebtn" title="Switch light or dark mode" aria-label="Switch light or dark mode"><i class="ti ti-moon"></i></button>
-    <button class="btn s" data-act="tour" title="Show me around this screen"><i class="ti ti-help"></i><span class="hl">Help</span></button>
+    <button class="btn s" data-act="help" title="Help: tours and walkthroughs"><i class="ti ti-help"></i><span class="hl">Help</span></button>
     <span class="livebadge"><i></i>Live</span>
   </header>
   <main class="main">
@@ -473,6 +473,12 @@ h2{display:flex;align-items:center;gap:8px}
 #spot{display:none;position:fixed;z-index:70;border-radius:10px;box-shadow:0 0 0 9999px #09090b99,0 0 0 2px var(--teal);pointer-events:none;transition:all .25s ease}
 #tip{display:none;position:fixed;z-index:71;width:260px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 16px 40px -8px #00000066}
 #tip p{margin:4px 0 10px;font-size:13.5px;color:var(--muted)}
+#tip.walk{width:320px}#tip .wtop{display:flex;align-items:center;gap:8px}#tip .wtop .tag{font-size:11.5px}
+#tip .yt{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--amber);background:var(--amber2);border-radius:8px;padding:6px 9px;margin:-2px 0 10px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.wcard:hover{border-color:var(--teal);transform:translateY(-1px)}.wcard .ico{margin-bottom:6px}.wcard b{font-size:15px}.wcard>span:nth-of-type(2){font-size:13px;color:var(--muted)}
+@media(max-width:560px){.wgrid{grid-template-columns:1fr}}
 #hpop{display:none;position:fixed;z-index:72;max-width:240px;background:#18181b;color:#fafafa;border:1px solid #3f3f46;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px #0006}
 .hq{border:0;background:none;color:var(--muted);padding:0 2px;cursor:pointer;vertical-align:middle;line-height:1;border-radius:50%}
 .hq:hover{color:var(--acc)}.hq i{font-size:15px}.hq.big i{font-size:20px}
@@ -1084,7 +1090,7 @@ function guide(first){
    ${first?'<p class="small muted" style="margin:4px 0 0">A working demo. Nothing here is real.</p>':''}
    <div class="gtrack"><i style="width:${n/TASKS.length*100}%"></i></div>
    ${TASKS.map((t,i)=>`<button class="gitem ${DONE[t.k]?'ok':''}" data-act="gshow" data-k="${t.k}"><span class="gn">${DONE[t.k]?'<i class="ti ti-check"></i>':i+1}</span><span class="tx"><b>${t.t}</b><span>${t.d}</span></span><i class="ti ti-arrow-right"></i></button>`).join('')}
-   <div class="row" style="margin-top:14px"><button class="btn s g" data-act="greset">Reset</button><span class="sp"></span><button class="btn" data-act="tour"><i class="ti ti-pointer"></i>Tour this screen</button><button class="btn" data-act="runstart"><i class="ti ti-player-play"></i>Watch it run</button><button class="btn p" data-act="closem">${first?'Start':'Close'}</button></div></div></div>`;
+   <div class="row" style="margin-top:14px"><button class="btn s g" data-act="greset">Reset</button><span class="sp"></span><button class="btn" data-act="help"><i class="ti ti-route"></i>Walk me through</button><button class="btn" data-act="runstart"><i class="ti ti-player-play"></i>Watch it run</button><button class="btn p" data-act="closem">${first?'Start':'Close'}</button></div></div></div>`;
 }
 function gshow(k){
   const t=TASKS.find(x=>x.k===k);$('#modal').innerHTML='';
@@ -1107,11 +1113,103 @@ const TOURS={
  users:[{sel:cardOf('What each role'),t:'Permissions',x:'Who can see and change what.'},{sel:cardOf('Team'),t:'Team',x:'Everyone, with languages and skills.'}],
  journey:[{sel:'#view .card[style*=teal]',t:'Start step',x:'First message the customer gets.'},{sel:'[data-jb]',t:'Buttons',x:'What the customer can tap.'},{sel:'[data-jt]',t:'Goes to',x:'Next step or an action.'},{sel:'[data-act=jtest]',t:'Test',x:'Runs it on the demo phone.'}],
  templates:[{sel:'#view table',t:'Templates',x:'Messages Meta approved in advance.'},{sel:cardOf('Preview'),t:'Preview',x:'How it looks to the customer.'},{sel:cardOf('Opt-outs'),t:'Opt-outs',x:'People who replied STOP.'}]};
+
+/* ---------- portal walkthroughs ---------- */
+const clk=sel=>()=>{const el=pick(sel);if(el)el.click()};
+const onCall=()=>{if(!S.agents.some(a=>a.id!==0&&a.status==='on_call')){const a=S.agents.find(a=>a.id!==0&&a.status==='available')||S.agents[1];a.status='on_call';a.since=Date.now()-95000}};
+const WALKS={
+ agent:{n:'Agent portal',d:'Take a call, reply to chats, work your leads.',i:'headset',c:'c-teal',steps:[
+  {v:'desk',ch:'Agent desk',sel:'.nav',t:'Your menu',x:'Agents see only what they need: the desk, the inbox, their leads and calls.'},
+  {v:'desk',ch:'Agent desk',sel:cardOf('My follow-ups'),t:'Follow-ups',x:'Customers you promised to call back, with a Call button next to each.'},
+  {v:'desk',ch:'Agent desk',sel:cardOf('My recent calls'),t:'Your calls',x:'Every call is logged by itself: time, length and outcome.'},
+  {v:'desk',ch:'Take a call',sel:'#b-call',t:'A customer calls',x:'Click Call in as customer. You play the customer here.',go:clk('#b-call'),until:()=>!!S.call},
+  {v:'desk',ch:'Take a call',sel:'.phone [data-act=key][data-k="1"]',prep:openPhone,t:'The phone menu',x:'The caller hears the greeting and the recording notice. Press 1 for course bookings.',go:()=>S.call&&ivrKey(1),until:()=>S.call&&S.call.stage!=='ivr'},
+  {v:'desk',ch:'Take a call',sel:'#callbox .pop',prep:()=>{if(S.call)S.call.left=120},t:'Details before you answer',x:'Name, course, stage and why this call came to you. No asking "who is this?".'},
+  {v:'desk',ch:'Take a call',sel:'[data-act=answer]',prep:()=>{if(S.call)S.call.left=120},t:'Answer',x:'Click Answer. Recording starts by itself.',go:clk('[data-act=answer]'),until:()=>S.call&&S.call.stage==='live'},
+  {v:'desk',ch:'During the call',sel:'#callbox .ctrls',t:'Call controls',x:'Hold, add a teammate, transfer to a person or team, or open the full profile.'},
+  {v:'desk',ch:'During the call',sel:'#notes',t:'Notes',x:'Type while you talk. Notes are saved to the customer.'},
+  {v:'desk',ch:'During the call',sel:'#callbox .outs',t:'Outcome',x:'Pick what happened. Try Quote sent.',go:clk('[data-act=out][data-o="Quote sent"]'),until:()=>S.call&&!!S.call.out},
+  {v:'desk',ch:'Finish the call',sel:'[data-act=hang]',t:'End the call',x:'Click End call.',go:clk('[data-act=hang]'),until:()=>S.call&&S.call.stage==='wrap'},
+  {v:'desk',ch:'Finish the call',sel:'[data-act=save]',t:'Save and finish',x:'One click saves everything to the lead.',go:clk('[data-act=save]'),until:()=>!S.call},
+  {v:'desk',ch:'Finish the call',sel:'.phone',prep:openPhone,t:'The customer gets a summary',x:'A WhatsApp summary goes out by itself. You typed nothing.'},
+  {v:'desk',ch:'Make a call',sel:'[data-act=dialpad]',t:'Dialpad',x:'Call any number or a recent contact by hand.'},
+  {v:'inbox',ch:'Inbox',sel:'.ibx-list',t:'All chats in one place',x:'WhatsApp, SMS and email together. Bot handled or Needs an agent shows who must act.'},
+  {v:'inbox',ch:'Inbox',sel:'#reply',t:'Reply',x:'Type, or tap a quick reply. It goes back on the same channel.'},
+  {v:'inbox',ch:'Inbox',sel:'.ibx-info',t:'Customer beside the chat',x:'Details, notes and stage, without leaving the conversation.'},
+  {v:'leads',ch:'My leads',sel:'#view table',t:'Your leads',x:'Every caller and WhatsApp contact, assigned to you automatically. Click a row for the full history.'},
+  {v:'leads',ch:'My leads',sel:'[data-act=newlead]',t:'Add lead',x:'For walk-ins and referrals.'},
+  {v:'dialer',ch:'Auto-dialer',sel:cardOf('Queue'),t:'Callback queue',x:'Missed callers and follow-ups, in order, with the reason.'},
+  {v:'dialer',ch:'Auto-dialer',sel:'[data-act=dstart],[data-act=dstop]',t:'Start dialing',x:'It calls the next customer as soon as you are free. No answer? It retries in 2 hours.'},
+  {v:'recordings',ch:'Recordings',sel:'#rq',t:'Search what was said',x:'Every call is recorded and transcribed. Let me search for SAMTRAC.',go:()=>{S.q='SAMTRAC';render()},until:()=>S.q==='SAMTRAC'},
+  {v:'recordings',ch:'Recordings',sel:'#view table',t:'Results',x:'Click any call to play it and read the transcript.'},
+  {v:'next',ch:"What's next",sel:'#view',t:"What's next",x:'How this demo becomes NOSA\'s real system.'},
+  {v:'next',ch:'Other roles',sel:'[data-g=oth]',t:'Other roles',x:'Screens for supervisors and admins. Click one to switch role. That\'s the agent portal done!'}]},
+ supervisor:{n:'Supervisor portal',d:'Watch the floor, listen in, score calls.',i:'layout-dashboard',c:'c-blue',steps:[
+  {v:'dashboard',ch:'Live dashboard',sel:'.kpis',t:'Today at a glance',x:'Calls, missed calls, waiting time and sales, updating live.'},
+  {v:'dashboard',ch:'Live dashboard',sel:cardOf('Queue performance'),prep:()=>{S.more.dash=true},t:'Queues',x:'Who is waiting, for how long, in each queue.'},
+  {v:'dashboard',ch:'Live dashboard',sel:cardOf('Agents'),prep:onCall,t:'Your agents',x:'Free, ringing, on a call, wrapping up or on break.'},
+  {v:'dashboard',ch:'Listen in',sel:'[data-act=listen]',prep:onCall,t:'Listen to a live call',x:'Click Listen. Nobody knows you are there.',go:clk('[data-act=listen]'),until:()=>!!S.mon},
+  {v:'dashboard',ch:'Listen in',sel:'[data-act=monmode][data-m=whisper]',t:'Whisper',x:'Coach the agent. The customer can\'t hear you.',go:clk('[data-act=monmode][data-m=whisper]'),until:()=>S.mon&&S.mon.mode==='whisper'},
+  {v:'dashboard',ch:'Listen in',sel:'[data-act=monmode][data-m=join]',t:'Join',x:'Step into the call when it needs you. Captions show what is said.'},
+  {v:'dashboard',ch:'Listen in',sel:'[data-act=monstop]',t:'Stop',x:'Leave the call.',go:clk('[data-act=monstop]'),until:()=>!S.mon},
+  {v:'dashboard',ch:'Live dashboard',sel:cardOf('Live activity'),t:'Live activity',x:'Every call, WhatsApp and automation as it happens.'},
+  {v:'inbox',ch:'Inbox',sel:'.ibx-list',t:'Every agent\'s chats',x:'Supervisors see all conversations, not just their own.'},
+  {v:'recordings',ch:'Score a call',sel:'#view table',prep:()=>{const c=S.calls.find(c=>c.rec!==false)||S.calls[0];if(c&&!S.sel.rec)S.sel.rec=c.id},t:'Pick a recording',x:'Click any call to open it.'},
+  {v:'recordings',ch:'Score a call',sel:'[data-act=qasave]',prep:()=>{if(!S.sel.rec&&S.calls[0])S.sel.rec=S.calls[0].id},t:'Score it',x:'Tick the checklist while you listen, then Save score.',go:()=>{document.querySelectorAll('[data-qa]').forEach((x,i)=>x.checked=i<4);clk('[data-act=qasave]')()},until:()=>S.qa[S.sel.rec]!=null},
+  {v:'reports',ch:'Reports',sel:cardOf('Calls per agent'),t:'Calls per agent',x:'Who handles the most calls.'},
+  {v:'reports',ch:'Reports',sel:cardOf('Conversion rate'),t:'Conversion',x:'Calls that became bookings, per agent.'},
+  {v:'reports',ch:'Reports',sel:cardOf('Missed calls by hour'),t:'Missed calls',x:'When the gaps are, so you can plan shifts.'},
+  {v:'templates',ch:'Templates',sel:'#view table',t:'WhatsApp templates',x:'Messages Meta approved, for reminders and follow-ups after 24 hours.'},
+  {v:'templates',ch:'Templates',sel:cardOf('Opt-outs'),t:'Opt-outs',x:'Customers who replied STOP. That\'s the supervisor portal done!'}]},
+ manager:{n:'Manager portal',d:'Reports, the live board and all leads.',i:'chart-bar',c:'c-violet',steps:[
+  {v:'reports',ch:'Reports',sel:'#view h1',t:'The headline',x:'The page opens with the one thing worth knowing today.'},
+  {v:'reports',ch:'Reports',sel:'.kpis',t:'Totals',x:'Calls, answered, conversion and missed.'},
+  {v:'reports',ch:'Reports',sel:cardOf('Calls per agent'),t:'Per agent',x:'Calls, conversion and call length for each agent.'},
+  {v:'reports',ch:'Reports',sel:cardOf('Missed calls by hour'),t:'Missed calls by hour',x:'Shows when to add staff.'},
+  {v:'dashboard',ch:'Live dashboard',sel:'.kpis',t:'Live board',x:'The same view supervisors use, updating every second.'},
+  {v:'leads',ch:'Leads',sel:'#view table',t:'All leads',x:'Every lead across the team, by stage and owner. That\'s the manager portal done!'}]},
+ admin:{n:'Admin portal',d:'Change the WhatsApp flow, phone menu and users.',i:'settings',c:'c-amber',steps:[
+  {v:'journey',ch:'WhatsApp journey',sel:'#view .card[style*=teal]',t:'Start step',x:'The first WhatsApp a customer gets. Edit the text right here.'},
+  {v:'journey',ch:'WhatsApp journey',sel:'[data-jb]',t:'Buttons',x:'What the customer can tap.'},
+  {v:'journey',ch:'WhatsApp journey',sel:'[data-jt]',t:'Goes to',x:'The next step, an agent, the callback queue or payment.'},
+  {v:'journey',ch:'WhatsApp journey',sel:'[data-act=jtest]',t:'Test it',x:'Runs your journey on the demo phone.',go:clk('[data-act=jtest]'),until:()=>document.body.classList.contains('phone-open')},
+  {v:'journey',ch:'WhatsApp journey',sel:'.phone',prep:openPhone,t:'What the customer sees',x:'Tap the buttons on the phone to try it as a customer.'},
+  {v:'templates',ch:'Templates',sel:'[data-act=newtpl]',t:'New template',x:'Write a message and send it to Meta for approval.'},
+  {v:'autos',ch:'Automations',sel:'#view .card .toggle',t:'Rules on or off',x:'Missed call to WhatsApp, retry in 2 hours, follow-up tasks. One switch each.'},
+  {v:'autos',ch:'Automations',sel:cardOf('Scheduled next'),t:'Coming up',x:'Messages and retries already queued.'},
+  {v:'ivr',ch:'IVR and routing',sel:'#greet',t:'Greeting',x:'What callers hear first, including the recording notice.'},
+  {v:'ivr',ch:'IVR and routing',sel:cardOf('Routing rules'),t:'Routing',x:'Last agent first, then language, skill and who has waited longest.'},
+  {v:'users',ch:'Users and roles',sel:cardOf('What each role'),t:'Permissions',x:'Who can see and change what.'},
+  {v:'users',ch:'Users and roles',sel:cardOf('Team'),t:'Team',x:'Invite users and set languages and skills. That\'s the admin portal done!'}]}};
+function walkStart(r){
+  $('#modal').innerHTML='';const w=WALKS[r];if(S.call&&r!=='agent'){S.call=null;A(0).status='available'}
+  S.role=r;S.mon=null;S.view=w.steps[0].v;document.body.classList.remove('phone-open');render();window.scrollTo(0,0);
+  TOUR={walk:r,steps:w.steps.map(x=>({...x})),i:0};tourShow();
+}
+function helpCentre(){
+  const scr=lbl(S.view);
+  $('#modal').innerHTML=`<div class="ov"><div class="dlg" style="max-width:560px"><div class="row"><h2 style="margin:0">How can we help?</h2><span class="sp"></span><button class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <p class="small muted" style="margin:4px 0 12px">Pick a portal and I'll take you through every screen. You click, or press <b>Do it for me</b>.</p>
+   <div class="wgrid">${Object.entries(WALKS).map(([k,w])=>`<button class="wcard" data-act="walk" data-r="${k}"><span class="ico ${w.c}"><i class="ti ti-${w.i}"></i></span><b>${w.n}</b><span>${w.d}</span><span class="small muted">${w.steps.length} steps · about ${Math.max(1,Math.round(w.steps.length/6))} min</span></button>`).join('')}</div>
+   <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap"><button class="btn" data-act="tour"><i class="ti ti-pointer"></i>Explain this screen</button><button class="btn" data-act="runstart"><i class="ti ti-player-play"></i>Watch it run</button><button class="btn" data-act="guideopen"><i class="ti ti-list-check"></i>Things to try</button></div></div></div>`;
+}
 let TOUR=null;
+window.__demo={get tour(){return TOUR},pick:x=>pick(x),get S(){return S}};
 const pick=s=>typeof s==='function'?s():document.querySelector(s);
 function tourStart(steps){TOUR={steps:(steps||[...(TOURS[S.view]||[]),...(S.view==='desk'?[]:[])]).filter(st=>{const el=pick(st.sel);return el&&el.offsetParent!==null||el&&getComputedStyle(el).position==='fixed'}),i:0};if(!TOUR.steps.length){TOUR=null;toast('Nothing to point at on this screen yet.');return}$('#modal').innerHTML='';tourShow()}
-function tourShow(){
-  const st=TOUR.steps[TOUR.i],el=pick(st.sel);if(!el){tourNext();return}
+function tourShow(tries){
+  if(!TOUR)return;const st=TOUR.steps[TOUR.i];
+  if(TOUR.walk&&!tries){
+    if(S.role!==TOUR.walk){S.role=TOUR.walk;S.mon=null}
+    if(st.v&&S.view!==st.v){S.view=st.v;window.scrollTo(0,0)}
+    if(st.prep)st.prep();render();
+    st._w=st.until?!!st.until():false;
+  }
+  const el=pick(st.sel);
+  if(!el||(TOUR.walk&&el.offsetParent===null&&getComputedStyle(el).position!=='fixed')){
+    if(TOUR.walk&&(tries||0)<6){$('#spot').style.display='none';$('#tip').style.display='none';setTimeout(()=>tourShow((tries||0)+1),200);return}
+    if(TOUR.walk&&st.go&&!st._g){st._g=1;st.go();setTimeout(()=>tourShow(),300);return}
+    tourNext();return}
   el.scrollIntoView({block:'center',behavior:'instant'});
   requestAnimationFrame(place);
 }
@@ -1120,7 +1218,10 @@ function place(){
   {
     const r=el.getBoundingClientRect(),pad=6,sp=$('#spot'),tp=$('#tip');
     sp.style.cssText=`display:block;left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
-    tp.innerHTML=`<div class="row" style="gap:6px"><b>${esc(st.t)}</b><span class="sp"></span><span class="small muted">${TOUR.i+1}/${TOUR.steps.length}</span></div><p>${esc(st.x)}</p><div class="row" style="gap:6px">${TOUR.i?'<button class="btn s" data-act="tprev">Back</button>':''}<span class="sp"></span><button class="btn s g" data-act="tend">Close</button><button class="btn s p" data-act="tnext">${TOUR.i===TOUR.steps.length-1?'Done':'Next'}</button></div>`;
+    if(TOUR.walk){const w=WALKS[TOUR.walk],act=st.until&&!st.until();tp.classList.add('walk');
+      tp.innerHTML=`<div class="wtop"><span class="tag ${w.c}" style="background:var(--cb);color:var(--c)">${esc(w.n)}</span><span class="small muted">${esc(st.ch||'')}</span><span class="sp"></span><span class="small muted">${TOUR.i+1}/${TOUR.steps.length}</span></div><div class="gtrack" style="margin:8px 0"><i style="width:${(TOUR.i+1)/TOUR.steps.length*100}%"></i></div><b>${esc(st.t)}</b><p>${esc(st.x)}</p>${act?'<div class="yt"><i class="ti ti-hand-finger"></i>Your turn: click the highlighted part</div>':''}<div class="row" style="gap:6px">${TOUR.i?'<button class="btn s" data-act="tprev">Back</button>':''}<span class="sp"></span><button class="btn s g" data-act="tend">Close</button>${act?'<button class="btn s p" data-act="tdo">Do it for me</button>':`<button class="btn s p" data-act="tnext">${TOUR.i===TOUR.steps.length-1?'Finish':'Next'}</button>`}</div>`;}
+    else{tp.classList.remove('walk');
+    tp.innerHTML=`<div class="row" style="gap:6px"><b>${esc(st.t)}</b><span class="sp"></span><span class="small muted">${TOUR.i+1}/${TOUR.steps.length}</span></div><p>${esc(st.x)}</p><div class="row" style="gap:6px">${TOUR.i?'<button class="btn s" data-act="tprev">Back</button>':''}<span class="sp"></span><button class="btn s g" data-act="tend">Close</button><button class="btn s p" data-act="tnext">${TOUR.i===TOUR.steps.length-1?'Done':'Next'}</button></div>`;}
     tp.style.display='block';const tw=tp.offsetWidth,th=tp.offsetHeight;
     const cl=(v,a,b)=>Math.min(Math.max(v,a),b);
     let left=cl(r.left+r.width/2-tw/2,12,innerWidth-tw-12),top;
@@ -1133,8 +1234,9 @@ function place(){
 }
 addEventListener('scroll',()=>{if(TOUR)place()},{passive:true});
 function tourNext(){if(!TOUR)return;TOUR.i++;if(TOUR.i>=TOUR.steps.length)tourEnd();else tourShow()}
-function tourEnd(){TOUR=null;$('#spot').style.display='none';$('#tip').style.display='none'}
-addEventListener('resize',()=>{if(TOUR)tourShow()});
+function tourEnd(){if(TOUR&&TOUR.walk&&TOUR.i>=TOUR.steps.length)toast('✓ '+WALKS[TOUR.walk].n+' walkthrough finished');TOUR=null;$('#spot').style.display='none';$('#tip').style.display='none'}
+addEventListener('resize',()=>{if(TOUR)place()});
+setInterval(()=>{if(!TOUR||!TOUR.walk)return;const st=TOUR.steps[TOUR.i];if(st.until&&!st._w&&st.until()){st._w=true;setTimeout(()=>{if(TOUR&&TOUR.steps[TOUR.i]===st)tourNext()},450);place();return}if(pick(st.sel))place()},300);
 addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape')tourEnd();if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();tourNext()}if(e.key==='ArrowLeft'&&TOUR.i){TOUR.i--;tourShow()}});
 /* ---------- ? help icons ---------- */
 const HELP={
@@ -1474,7 +1576,7 @@ function render(){
   $('#mystatus').value=A(0).status==='break'?'break':'available';
   $('#mystatus').disabled=!!S.call;
   {const im=$('#ibxmsgs');if(im)im.scrollTop=im.scrollHeight}
-  addHelp();if(TOUR){if(!pick(TOUR.steps[TOUR.i].sel))tourEnd();else requestAnimationFrame(place)}
+  addHelp();if(TOUR){if(TOUR.walk)requestAnimationFrame(place);else if(!pick(TOUR.steps[TOUR.i].sel))tourEnd();else requestAnimationFrame(place)}
   if(keep){const el=document.getElementById(keep);if(el&&el.tagName!=='BUTTON'){el.focus();if(el.value!=null&&el.setSelectionRange&&el.type!=='select-one')try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}
 }
 function light(){ /* per-second refresh without destroying inputs */
@@ -1488,6 +1590,7 @@ document.addEventListener('click',e=>{
   const hb=e.target.closest('[data-help]');if(hb){helpPop(hb);return}
   if(!e.target.closest('#hpop'))$('#hpop').style.display='none';
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='help'){helpCentre();return}if(a==='walk'){walkStart(b.dataset.r);return}if(a==='guideopen'){guide();return}if(a==='tdo'){const st=TOUR&&TOUR.steps[TOUR.i];if(st&&st.go)st.go();setTimeout(()=>{if(TOUR&&TOUR.steps[TOUR.i]===st&&st.until&&!st.until())tourShow()},400);return}
   if(a==='tour'){tourStart();return}if(a==='tnext'){tourNext();return}if(a==='tprev'){TOUR.i--;tourShow();return}if(a==='tend'){tourEnd();return}
   if(a==='key')ivrKey(+b.dataset.k);
   else if(a==='answer'){if(S.call&&S.call.dir==='in')answer()}
