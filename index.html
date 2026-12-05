@@ -406,6 +406,37 @@ h2{display:flex;align-items:center;gap:8px}
 .dir{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--c)}.dir i{font-size:14px}
 .score{font-weight:600;font-variant-numeric:tabular-nums}
 </style>
+<style>
+/* page rhythm: every block on a page gets the same gap */
+#view{display:flex;flex-direction:column;gap:24px}
+#callbox:empty{display:none}
+#view>.row:first-child{align-items:flex-end}
+#view h1{margin:0}
+.grid{align-items:start}
+/* compact number tiles: icon left, label, value, caption */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpi{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:16px 18px}
+.kpi .kh{display:contents}
+.kpi .ic{grid-row:1/span 3;width:44px;height:44px;border-radius:12px}
+.kpi .ic i{font-size:21px}
+.kpi .l{grid-column:2;font-size:12.5px;line-height:1.2}
+.kpi .v{grid-column:2;font-size:24px;line-height:1.2;margin:2px 0 0}
+.kpi .d{grid-column:2;font-size:12px;line-height:1.3}
+/* empty state sits quietly */
+.empty{padding:14px 18px;font-size:13.5px}
+.empty i{font-size:22px}
+/* card headers align, lists breathe */
+.card>h2:first-child,.card>.row:first-child{margin-bottom:12px}
+.card .li:first-of-type{padding-top:4px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{grid-template-columns:1fr;padding:14px}.kpi .ic{grid-row:auto;width:34px;height:34px;margin-bottom:8px}.kpi .l,.kpi .v,.kpi .d{grid-column:1}}
+</style>
+<style>
+.sbar{display:flex;gap:3px;height:8px;border-radius:99px;overflow:hidden;margin:2px 0 10px}
+.sbar i{display:block;height:100%}
+.b-on_call{background:#f43f5e}.b-wrap{background:#f59e0b}.b-available{background:#22c55e}.b-break{background:light-dark(#d4d4d8,#52525b)}
+.slegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.slegend span{display:inline-flex;align-items:center;gap:6px}.slegend i{width:8px;height:8px;border-radius:50%;display:inline-block}.slegend b{color:var(--ink);font-weight:600}
+</style>
 <div id="spot"></div><div id="tip" role="dialog" aria-live="polite"></div><div id="hpop" role="tooltip"></div>
 <style>
 #spot{display:none;position:fixed;z-index:70;border-radius:10px;box-shadow:0 0 0 9999px #09090b99,0 0 0 2px var(--teal);pointer-events:none;transition:all .25s ease}
@@ -743,7 +774,7 @@ function vDashboard(){
    <div><span class="l">Avg wrap-up</span><b>${dur(s.avgWrap)}</b><span class="d">notes after each call</span></div>
   </div></div>`:''}
   <div class="grid split wide">
-   <div class="card"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">Agents</h2><span class="sp"></span>${['available','on_call','wrap','break'].map(k=>{const n=S.agents.filter(a=>a.status===k).length;return n?`<span class="sp-${k} pill">${n} ${stTag[k][1].toLowerCase()}</span>`:''}).join('')}</div>
+   <div class="card"><h2>Agents</h2>${(()=>{const ks=['on_call','wrap','available','break'],tot=S.agents.length;return `<div class="sbar">${ks.map(k=>{const n=S.agents.filter(a=>a.status===k||(k==='wrap'&&a.status==='ringing')).length;return n?`<i class="b-${k}" style="flex:${n}"></i>`:''}).join('')}</div><div class="slegend">${ks.map(k=>{const n=S.agents.filter(a=>a.status===k||(k==='wrap'&&a.status==='ringing')).length;return `<span><i class="b-${k}"></i>${stTag[k][1]} <b>${n}</b></span>`}).join('')}</div>`})()}
     <div class="alist">${[...S.agents].sort((a,b)=>['on_call','ringing','wrap','available','break'].indexOf(a.status)-['on_call','ringing','wrap','available','break'].indexOf(b.status)).map(a=>`<div class="arow"><span class="av ring-${a.status}" style="background:${a.color}">${ini(a.name)}</span><span class="tx"><b>${esc(a.name)}${a.id===0?' <span class="muted">(you)</span>':''}</b><span>${a.lang.join(' · ')}</span></span><span class="sp-${a.status} pill">${stTag[a.status][1]}<em>${dur((Date.now()-a.since)/1000)}</em></span>${S.role==='supervisor'?(a.status==='on_call'&&a.id!==0?`<button class="btn s" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen</button>`:'<span class="lsp"></span>'):''}</div>`).join('')}</div></div>
    <div class="card"><h2>Live activity</h2><div class="act">${S.feed.length?S.feed.map(f=>{const [ic,c]=fIcon(f);return `<div class="ev"><span class="ei ${c}"><i class="ti ti-${ic}"></i></span><span class="et">${esc(f.x)}</span><time>${hm(f.t)}</time></div>`}).join(''):'<div class="empty" style="border:0;padding:8px 0"><i class="ti ti-activity"></i><div>Nothing yet. Use the demo bar at the bottom and events appear here live.</div></div>'}</div></div>
   </div>
