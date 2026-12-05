@@ -375,6 +375,37 @@ h1{font-size:20px}
 .ev time{font-size:11.5px;color:var(--muted);padding-top:6px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.arow{grid-template-columns:auto minmax(0,1fr) auto}.arow .btn,.lsp{grid-column:2/-1;justify-self:start}}
 </style>
+<style>
+.tag.ok{--c:light-dark(#15803d,#86efac);--cb:light-dark(#f0fdf4,#052e16)}
+.tag.red{--c:light-dark(#be123c,#fda4af);--cb:light-dark(#fff1f2,#2f0a14)}
+.tag.amb{--c:light-dark(#b45309,#fcd34d);--cb:light-dark(#fffbeb,#2a1d05)}
+.tag.gr{--c:light-dark(#52525b,#a1a1aa);--cb:light-dark(#f4f4f5,#1c1c20)}
+.tag.ok,.tag.red,.tag.amb,.tag.gr{background:var(--cb);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
+h2{display:flex;align-items:center;gap:8px}
+.hi{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;background:var(--cb);color:var(--c);flex:none}.hi i{font-size:15px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--cb);color:var(--c);flex:none}.ico i{font-size:16px}
+.seg{display:inline-flex;background:var(--line2);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:7px;padding:5px 12px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:13.5px}
+.steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--cb);color:var(--c)}
+.flow2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.flow2 .w{font-size:12px;color:var(--muted)}
+.chipc{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;border-radius:7px;padding:3px 9px;background:var(--cb);color:var(--c)}
+.chipc i{font-size:14px}
+.ck{color:light-dark(#15803d,#86efac);font-size:17px}
+.dash{color:var(--line)}
+.fpill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:500;color:var(--ink)}
+.fpill .d{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.fpill .c{color:var(--muted);font-variant-numeric:tabular-nums}
+.fpill.on{border-color:var(--c);background:var(--cb);color:var(--c)}
+.fpill.on .c{color:inherit}
+.ownr{display:inline-flex;align-items:center;gap:6px}.ownr .av{width:22px;height:22px;font-size:9px}
+.dir{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--c)}.dir i{font-size:14px}
+.score{font-weight:600;font-variant-numeric:tabular-nums}
+</style>
 <div id="spot"></div><div id="tip" role="dialog" aria-live="polite"></div><div id="hpop" role="tooltip"></div>
 <style>
 #spot{display:none;position:fixed;z-index:70;border-radius:10px;box-shadow:0 0 0 9999px #09090b99,0 0 0 2px var(--teal);pointer-events:none;transition:all .25s ease}
@@ -728,6 +759,7 @@ function vDesk(){
   const me=A(0);const mine=S.calls.filter(c=>c.agent===0).slice(0,8);
   const tasks=S.contacts.filter(c=>c.follow&&c.owner===0).sort((a,b)=>a.follow-b.follow);
   return `<div class="row"><div><h1>Agent desk</h1><p class="sub">Calls ring here with the customer's details before you answer. You are <b>${stTag[me.status][1].toLowerCase()}</b>.</p></div><span class="sp"></span><button class="btn p" data-act="dialpad" ${S.call?'disabled':''}><i class="ti ti-dialpad"></i>Dialpad</button></div>
+  <div class="kpis">${[['My calls today',S.calls.filter(c=>c.agent===0).length,'phone','c-blue'],['Courses booked',S.calls.filter(c=>c.agent===0&&c.out==='Booked (sale)').length,'circle-check','c-green'],['Follow-ups due',tasks.filter(c=>c.follow<=new Date(Date.now()+864e5)).length,'bell','c-amber'],['Chats waiting',S.threads.reduce((x,t)=>x+t.unread,0),'messages','c-violet']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
   ${S.call?'':`<div class="empty"><i class="ti ti-phone-call"></i><div>No call right now. Click <b>Call in as customer</b> in the demo bar below, then press a number on the customer's phone.</div></div>`}
   <div class="grid g2">
    <div class="card"><h2>My follow-ups (${tasks.length})</h2>${tasks.length?tasks.map(c=>`<div class="li"><div class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</div><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.course)}</span></div><div class="rt">${dueTag(c.follow)}<button class="btn s" data-act="callnow" data-id="${c.id}"><i class="ti ti-phone"></i>Call</button></div></div>`).join(''):'<p class="muted">No follow-ups. You are all caught up.</p>'}</div>
@@ -743,16 +775,14 @@ function vDialer(){
   const q=[...S.queue].sort((a,b)=>a.due-b.due);
   return `<div><h1>Auto-dialer</h1><p class="sub">Dials the next customer as soon as you finish a call. Unanswered calls retry automatically after 2 hours, up to 3 tries.</p></div>
   <div class="card"><div class="row">
-   <label class="field" style="flex-direction:row;align-items:center;gap:8px">Mode <select class="in" id="dmode">${['Power','Predictive'].map(m=>`<option ${d.mode===m?'selected':''}>${m}</option>`).join('')}</select></label>
+   <div class="seg" role="radiogroup" aria-label="Dialer mode">${['Power','Predictive'].map(m=>`<button role="radio" aria-checked="${d.mode===m}" class="${d.mode===m?'on':''}" data-act="dmode" data-m="${m}">${m}</button>`).join('')}</div><span id="dmode" hidden></span>
    <span class="small muted">${d.mode==='Power'?'One call at a time per free agent. Nobody waits on a silent line.':'Dials about 1.5 numbers per free agent and connects the first to answer. Faster, but some answered calls may wait.'}</span>
    <span class="sp"></span>
    ${d.on?`<button class="btn r" data-act="dstop">Pause dialer</button>`:`<button class="btn p" data-act="dstart" ${S.call?'disabled':''}>Start dialing</button>`}
   </div>
   ${d.cur?`<p class="small" style="margin:10px 0 0"><span class="tag amb">Dialing</span> ${esc(C(d.cur).name)} · ${esc(C(d.cur).phone)}</p>`:d.next?`<p class="small" style="margin:10px 0 0">Next call in ${d.next} seconds…</p>`:''}
   </div>
-  <div class="card"><h2>Queue (${q.length})</h2><div class="scroll"><table class="stack"><thead><tr><th>Customer</th><th>Reason</th><th>Due</th><th class="n">Tries</th></tr></thead><tbody>
-  ${q.map(x=>`<tr><td>${esc(C(x.cid).name)}<div class="small muted">${esc(C(x.cid).phone)}</div></td><td>${esc(x.reason)}</td><td>${x.due<=now?'<span class="tag ok">Ready</span>':`<span class="tag gr">${hm(x.due)}</span>`}</td><td class="n">${x.tries}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Queue is empty</td></tr>'}
-  </tbody></table></div></div>`;
+  <div class="card"><h2>Queue (${q.length})</h2>${q.map(x=>{const r=x.reason,[ic,c]=/Missed/.test(r)?['phone-x','c-rose']:/New/.test(r)?['user-plus','c-blue']:/Quote/.test(r)?['file-invoice','c-violet']:/WhatsApp/.test(r)?['brand-whatsapp','c-green']:['phone-outgoing','c-amber'];return `<div class="li"><span class="ico ${c}"><i class="ti ti-${ic}"></i></span><div class="tx"><b>${esc(C(x.cid).name)}</b><span>${esc(r)} · ${esc(C(x.cid).phone)}${x.tries?' · try '+(x.tries+1)+' of 3':''}</span></div><div class="rt">${x.due<=now?'<span class="tag c-green">Ready</span>':`<span class="tag c-slate">${hm(x.due)}</span>`}</div></div>`}).join('')||'<p class="muted">Queue is empty.</p>'}</div>`;
 }
 
 function vInbox(){
@@ -783,10 +813,10 @@ function vLeads(){
   const f=S.filt,base=S.contacts.filter(c=>!isAgent()||c.owner===0),lq=(S.lq||'').toLowerCase(),list=base.filter(c=>(f==='All'||c.stage===f)&&(!lq||(c.name+' '+c.phone+' '+c.course+' '+c.company).toLowerCase().includes(lq)));
   const sel=S.sel.lead!=null?C(S.sel.lead):null;
   return `<div class="row"><div><h1>${isAgent()?'My leads':'Leads'}${S.filt!=='All'?' · '+S.filt:''}</h1><p class="sub">${isAgent()?'Assigned to you. Click a row for the full history.':'Everyone who contacted NOSA. Click a row for the full history.'}</p></div><span class="sp"></span>${S.role==='manager'?'':'<button class="btn p" data-act="newlead">Add lead</button>'}</div>
-  <div class="row">${['All',...STAGES].map(s=>`<button class="btn s ${f===s?'p':''}" data-act="filt" data-s="${s}">${s} ${s==='All'?base.length:base.filter(c=>c.stage===s).length}</button>`).join('')}</div>
+  <div class="row" style="gap:6px">${['All',...STAGES].map(s=>`<button class="fpill ${STC[s]||'c-slate'} ${f===s?'on':''}" data-act="filt" data-s="${s}"><span class="d"></span>${s==='All'?'All':s}<span class="c">${s==='All'?base.length:base.filter(c=>c.stage===s).length}</span></button>`).join('')}</div>
   <div class="grid ${sel?'split wide':''}">
   <div class="card scroll"><table class="stack"><thead><tr><th>Name</th><th>Course</th><th>Stage</th><th>Owner</th><th>Follow-up</th></tr></thead><tbody>
-  ${list.map(c=>`<tr data-act="lead" data-id="${c.id}" style="cursor:pointer;${S.sel.lead===c.id?'background:var(--teal2)':''}"><td><b>${esc(c.name)}</b>${c.optout?' <span class="tag red">Opted out</span>':''}<div class="small muted">${esc(c.company||c.type)} · ${esc(c.lang)}</div></td><td>${esc(c.course)}</td><td>${stageTag(c.stage)}</td><td>${esc(A(c.owner).name.split(' ')[0])}</td><td>${c.follow?dueTag(c.follow):'<span class="muted small">None</span>'}</td></tr>`).join('')}
+  ${list.map(c=>`<tr data-act="lead" data-id="${c.id}" style="cursor:pointer;${S.sel.lead===c.id?'background:var(--teal2)':''}"><td><b>${esc(c.name)}</b>${c.optout?' <span class="tag red">Opted out</span>':''}<div class="small muted">${esc(c.company||c.type)} · ${esc(c.lang)}</div></td><td>${esc(c.course)}</td><td>${stageTag(c.stage)}</td><td><span class="ownr"><span class="av" style="background:${A(c.owner).color}">${ini(A(c.owner).name)}</span>${esc(A(c.owner).name.split(' ')[0])}</span></td><td>${c.follow?dueTag(c.follow):'<span class="muted small">None</span>'}</td></tr>`).join('')}
   </tbody></table></div>
   ${sel?`<div class="card"><div class="row"><h2 style="margin:0">${esc(sel.name)}</h2><span class="sp"></span><button class="btn s g" data-act="unsel" data-k="lead" aria-label="Close"><i class="ti ti-x"></i></button></div><p class="small muted" style="margin:4px 0 12px">${esc(sel.phone)} · ${esc(sel.company||sel.type)} · ${esc(sel.lang)} · owner ${esc(A(sel.owner).name)}</p>
    <div class="row"><select class="in" id="stagesel">${STAGES.map(s=>`<option ${s===sel.stage?'selected':''}>${s}</option>`).join('')}</select><button class="btn s" data-act="callnow" data-id="${sel.id}">Call</button></div>
@@ -805,7 +835,7 @@ function vRec(){
   <div class="row"><input class="in" id="rq" style="flex:1;max-width:460px" placeholder="Search transcripts, e.g. classroom, NEBOSH, Centurion" value="${esc(S.q)}"><span class="small muted">${list.length} recordings</span></div>
   <div class="grid ${r?'split wide':''}">
   <div class="card scroll"><table class="stack"><thead><tr><th>Time</th><th>Customer</th><th>Agent</th><th>Outcome</th><th class="n">Length</th><th class="n">QA</th></tr></thead><tbody>
-  ${list.slice(0,40).map(c=>`<tr data-act="rec" data-id="${c.id}" style="cursor:pointer;${S.sel.rec===c.id?'background:var(--teal2)':''}"><td>${hm(c.t)} <span class="small muted">${c.dir==='in'?'In':'Out'}</span></td><td>${esc(c.name)}</td><td>${esc(A(c.agent).name.split(' ')[0])}</td><td>${outTag(c.out)}</td><td class="n">${dur(c.secs)}</td><td class="n">${S.qa[c.id]!=null?S.qa[c.id]+'%':'<span class="muted">–</span>'}</td></tr>`).join('')}
+  ${list.slice(0,40).map(c=>`<tr data-act="rec" data-id="${c.id}" style="cursor:pointer;${S.sel.rec===c.id?'background:var(--teal2)':''}"><td>${hm(c.t)} <span class="dir ${c.dir==='in'?'c-blue':'c-teal'}"><i class="ti ti-phone-${c.dir==='in'?'incoming':'outgoing'}"></i>${c.dir==='in'?'In':'Out'}</span></td><td>${esc(c.name)}</td><td>${esc(A(c.agent).name.split(' ')[0])}</td><td>${outTag(c.out)}</td><td class="n">${dur(c.secs)}</td><td class="n">${S.qa[c.id]!=null?`<span class="tag ${S.qa[c.id]>=80?'c-green':S.qa[c.id]>=60?'c-amber':'c-rose'} score">${S.qa[c.id]}%</span>`:'<span class="muted">–</span>'}</td></tr>`).join('')}
   </tbody></table></div>
   ${r?`<div class="card"><div class="row"><h2 style="margin:0">${esc(r.name)} · ${dur(r.secs)}</h2><span class="sp"></span><button class="btn s g" data-act="unsel" data-k="rec" aria-label="Close"><i class="ti ti-x"></i></button></div><p class="small muted" style="margin:4px 0 12px">${r.dir==='in'?'Inbound':'Outbound'} · ${esc(r.q)} · ${esc(A(r.agent).name)} · ${hm(r.t)}</p>
    <div class="row"><button class="btn s p" data-act="play">Play</button><div class="wave sp" id="wave">${Array.from({length:48},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*1.7+r.secs))*80}%"></i>`).join('')}</div></div>
@@ -820,14 +850,14 @@ function vIvr(){
   <div class="grid g2">
    <div class="card"><h2>Greeting (plays on every call)</h2><textarea class="in" id="greet" rows="4" ${S.role==='admin'?'':'disabled'} style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)">${esc(v.greet)}</textarea>
     <p class="small muted">Includes the recording notice required for POPIA. Outbound calls play a short version when the customer answers.</p>
-    <h2 style="margin-top:14px">Menu</h2><table><tbody>${Object.entries(v.opts).map(([n,o])=>`<tr><td style="width:40px"><b>${n}</b></td><td>${esc(o.n)}</td><td><span class="tag">${o.skill}</span></td></tr>`).join('')}</tbody></table>
+    <h2 style="margin-top:18px">Menu</h2>${Object.entries(v.opts).map(([n,o],i)=>{const c=['c-blue','c-violet','c-teal','c-amber'][i];return `<div class="li"><span class="ico ${c}"><b>${n}</b></span><div class="tx"><b>${esc(o.n)}</b><span>Press ${n}</span></div><span class="tag ${c}">${o.skill} team</span></div>`}).join('')}
     <p class="small"><b>Hours:</b> ${esc(v.hours)}<br><b>After hours:</b> ${esc(v.after)}</p></div>
-   <div class="card"><h2>Routing rules (in order)</h2><ol style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:10px">
-    <li><b>Last agent</b>: if the caller spoke to an agent in the past 7 days and that agent is free, they get the call.</li>
-    <li><b>Language</b>: the caller's language on their record must match the agent's.</li>
-    <li><b>Skill</b>: the menu option picks the team (Courses, Corporate, Students, Accounts).</li>
-    <li><b>Longest idle</b>: among the agents left, whoever has waited longest.</li>
-    <li><b>Nobody free</b>: the caller waits with a position update; after 2 minutes, they're offered a WhatsApp callback.</li></ol>
+   <div class="card"><h2>Routing rules (in order)</h2><ol class="steps">
+    <li class="c-teal"><span class="n">1</span><span><b>Last agent</b>: if the caller spoke to an agent in the past 7 days and that agent is free, they get the call.</span></li>
+    <li class="c-blue"><span class="n">2</span><span><b>Language</b>: the caller's language on their record must match the agent's.</span></li>
+    <li class="c-violet"><span class="n">3</span><span><b>Skill</b>: the menu option picks the team (Courses, Corporate, Students, Accounts).</span></li>
+    <li class="c-amber"><span class="n">4</span><span><b>Longest idle</b>: among the agents left, whoever has waited longest.</span></li>
+    <li class="c-rose"><span class="n">5</span><span><b>Nobody free</b>: the caller waits with a position update; after 2 minutes, they're offered a WhatsApp callback.</span></li></ol>
     <h2 style="margin-top:16px">Recording retention</h2>
     <table><tbody><tr><td>General and no-sale calls</td><td class="n">${k.general} months</td></tr><tr><td>Calls with a booking, quote or payment</td><td class="n">${k.sales/12} years after the course</td></tr><tr><td>Complaints and disputes</td><td class="n">Legal hold</td></tr></tbody></table>
     <p class="small muted">Deleted automatically when due. Final periods to be approved by NOSA's Information Officer.</p></div>
@@ -836,9 +866,9 @@ function vIvr(){
 
 function vAutos(){
   return `<div><h1>Automations</h1><p class="sub">Rules that run by themselves after calls and messages. Switch any rule off.</p></div>
-  <div class="grid g2">${S.autos.map(a=>`<div class="card"><div class="row"><h2 style="margin:0">${esc(a.n)}</h2><span class="sp"></span><span class="small muted">Ran ${a.runs}×</span><button class="toggle ${a.on?'on':''}" ${S.role==='admin'?'':'disabled'} data-act="tog" data-id="${a.id}" aria-label="Turn ${esc(a.n)} ${a.on?'off':'on'}"></button></div>
-   <div class="flow" style="margin-top:10px"><em>When</em><span>${esc(a.tr)}</span><em>then</em>${a.ac.map(x=>`<span>${esc(x)}</span>`).join('<em>+</em>')}</div></div>`).join('')}</div>
-  <div class="card"><h2>Scheduled next</h2><table class="stack"><thead><tr><th>When</th><th>Action</th></tr></thead><tbody>${[...S.sched].sort((a,b)=>a.t-b.t).map(s=>`<tr><td style="white-space:nowrap">${s.t.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'})} ${hm(s.t)}</td><td>${esc(s.x)}</td></tr>`).join('')}</tbody></table>
+  <div class="grid g2">${S.autos.map(a=>{const [ic,c]=({missed:['phone-x','c-rose'],after:['phone-check','c-teal'],noans:['phone-outgoing','c-amber'],lead:['user-plus','c-blue'],noreply:['clock','c-amber'],booked:['circle-check','c-green'],after_course:['star','c-violet']})[a.id]||['bolt','c-slate'];return `<div class="card" style="${a.on?'':'opacity:.6'}"><div class="row"><span class="ico ${c}"><i class="ti ti-${ic}"></i></span><h2 style="margin:0">${esc(a.n)}</h2><span class="sp"></span><span class="small muted">Ran ${a.runs}×</span><button class="toggle ${a.on?'on':''}" ${S.role==='admin'?'':'disabled'} data-act="tog" data-id="${a.id}" aria-label="Turn ${esc(a.n)} ${a.on?'off':'on'}"></button></div>
+   <div class="flow2"><span class="w">When</span><span class="chipc c-amber"><i class="ti ti-bolt"></i>${esc(a.tr)}</span><span class="w">then</span>${a.ac.map(x=>`<span class="chipc ${/WhatsApp|template|confirmation|reminder|rating|certificate|location/i.test(x)?'c-violet':/task|Reminder to owner|callback|dialer|Retry/i.test(x)?'c-blue':'c-teal'}">${esc(x)}</span>`).join('')}</div></div>`}).join('')}</div>
+  <div class="card"><h2>Scheduled next</h2><table class="stack"><thead><tr><th>When</th><th>Action</th></tr></thead><tbody>${[...S.sched].sort((a,b)=>a.t-b.t).map(s=>`<tr><td style="white-space:nowrap"><span class="tag c-amber">${s.t.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'})} ${hm(s.t)}</span></td><td>${esc(s.x)}</td></tr>`).join('')}</tbody></table>
   <p class="small muted">WhatsApp messages sent more than 24 hours after the customer's last message use templates approved by Meta.</p></div>`;
 }
 
@@ -848,10 +878,11 @@ function vReports(){
   const s=stats();
   const best=[...rows].sort((a,b)=>b.conv-a.conv)[0];
   return `<div><h1>${esc(best.a.name)} converts best today at ${best.conv}%</h1><p class="sub">Team conversion ${s.conv}% from ${s.ans} answered calls. ${s.missed} calls missed, all followed up by WhatsApp.</p></div>
+  <div class="kpis">${[['Calls today',s.total,'phone','c-blue'],['Answered',s.ans,'phone-check','c-teal'],['Conversion',s.conv+'%','trending-up','c-violet'],['Missed',s.missed,'phone-x','c-rose']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
   <div class="grid g2">
-   <div class="card"><h2>Calls per agent</h2>${rows.map(r=>`<div class="hb"><span>${esc(r.a.name.split(' ')[0])}</span><span class="t"><i style="width:${r.n/mx*100}%"></i></span><span>${r.n}</span></div>`).join('')}</div>
-   <div class="card"><h2>Conversion rate</h2>${rows.map(r=>`<div class="hb"><span>${esc(r.a.name.split(' ')[0])}</span><span class="t"><i class="c" style="width:${r.conv}%"></i></span><span>${r.conv}%</span></div>`).join('')}</div>
-   <div class="card"><h2>Average call length</h2>${rows.map(r=>`<div class="hb"><span>${esc(r.a.name.split(' ')[0])}</span><span class="t"><i style="width:${r.avg/mxa*100}%"></i></span><span>${dur(r.avg)}</span></div>`).join('')}</div>
+   <div class="card"><h2>Calls per agent</h2>${rows.map(r=>`<div class="hb"><span>${esc(r.a.name.split(' ')[0])}</span><span class="t"><i style="width:${r.n/mx*100}%;background:light-dark(#3b82f6,#60a5fa)"></i></span><span>${r.n}</span></div>`).join('')}</div>
+   <div class="card"><h2>Conversion rate</h2>${rows.map(r=>`<div class="hb"><span>${esc(r.a.name.split(' ')[0])}</span><span class="t"><i style="width:${r.conv}%;background:light-dark(#7c3aed,#a78bfa)"></i></span><span>${r.conv}%</span></div>`).join('')}</div>
+   <div class="card"><h2>Average call length</h2>${rows.map(r=>`<div class="hb"><span>${esc(r.a.name.split(' ')[0])}</span><span class="t"><i style="width:${r.avg/mxa*100}%;background:light-dark(#d97706,#fbbf24)"></i></span><span>${dur(r.avg)}</span></div>`).join('')}</div>
    <div class="card"><h2>Missed calls by hour</h2>${hourBars()}</div>
   </div>
   <div class="card scroll"><h2>Summary by agent</h2><table class="stack"><thead><tr><th>Agent</th><th class="n">Calls</th><th class="n">Sales</th><th class="n">Conversion</th><th class="n">Avg length</th><th class="n">Avg wrap-up</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.a.name)}</td><td class="n">${r.n}</td><td class="n">${r.s}</td><td class="n">${r.conv}%</td><td class="n">${dur(r.avg)}</td><td class="n">${dur(r.wrap)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -867,14 +898,14 @@ function TPL0(){return [
   {id:'year_end_discount',cat:'Utility',lang:'English',st:'Rejected',body:'Get 20% off all courses booked before {{1}}!',ex:['31 December'],used:'—',why:'Promotional wording sent as Utility. Resubmit as Marketing.'},
   {id:'missed_call_followup',cat:'Utility',lang:'isiZulu',st:'Draft',body:'(isiZulu wording to be supplied and checked by NOSA)',ex:[],used:'Missed call automation, isiZulu callers'}]}
 const tplText=t=>t.body.replace(/\{\{(\d+)\}\}/g,(m,i)=>t.ex[i-1]||m);
-const stT=s=>`<span class="tag ${s==='Approved'?'ok':s==='Rejected'?'red':s==='Pending'?'amb':'gr'}">${s}</span>`;
+const stT=s=>`<span class="tag ${s==='Approved'?'c-green':s==='Rejected'?'c-rose':s==='Pending'?'c-amber':'c-slate'}">${s}</span>`;
 function vTemplates(){
   const t=S.tpls.find(x=>x.id+x.lang===S.selTpl)||S.tpls[0];const ed=S.role==='admin';
   const outs=S.contacts.filter(c=>c.optout);
   return `<div><h1>Templates and opt-outs</h1><p class="sub">WhatsApp only allows typed, free-form replies within 24 hours of the customer's last message. Everything else, like reminders and follow-ups, must use a template Meta has approved.</p></div>
    <div class="card scroll"><div class="row"><h2 style="margin:0">Templates (${S.tpls.length})</h2><span class="sp"></span>${ed?'<button class="btn s p" data-act="newtpl">New template</button>':''}</div>
     <table class="stack"><thead><tr><th>Name</th><th>Category</th><th>Language</th><th>Status</th><th>Used by</th></tr></thead><tbody>
-    ${S.tpls.map(x=>`<tr data-act="tpl" data-id="${esc(x.id+x.lang)}" style="cursor:pointer;${x===t?'background:var(--teal2)':''}"><td><code>${esc(x.id)}</code></td><td>${x.cat}</td><td>${x.lang}</td><td>${stT(x.st)}</td><td class="small">${esc(x.used)}</td></tr>`).join('')}</tbody></table></div>
+    ${S.tpls.map(x=>`<tr data-act="tpl" data-id="${esc(x.id+x.lang)}" style="cursor:pointer;${x===t?'background:var(--teal2)':''}"><td><code>${esc(x.id)}</code></td><td><span class="tag ${x.cat==='Marketing'?'c-violet':'c-blue'}">${x.cat}</span></td><td>${x.lang}</td><td>${stT(x.st)}</td><td class="small">${esc(x.used)}</td></tr>`).join('')}</tbody></table></div>
   <div class="grid g2">
    <div class="card"><h2>Preview</h2><p class="small muted" style="margin-top:-6px"><code>${esc(t.id)}</code> · ${t.cat} · ${t.lang} · ${stT(t.st)}</p>
     <div style="background:var(--wab);border-radius:10px;padding:12px"><div class="m out" style="max-width:100%">${esc(tplText(t))}<time>sample values</time></div></div>
@@ -928,8 +959,8 @@ function vUsers(){
   const team=[{name:'Nandi Zwane',role:'Supervisor',lang:['English','isiZulu'],skills:['All teams']},{name:'Mr Pillay (sample)',role:'Manager',lang:['English'],skills:['Reports']},...S.agents.map(a=>({name:a.name,role:'Agent',lang:a.lang,skills:a.skills}))];
   const perms=[['Take calls and chats','✓','','',''],['See only own leads and calls','✓','','',''],['Live board','','✓','✓','✓'],['Listen, whisper, join calls','','✓','',''],['Score recorded calls (QA)','','✓','',''],['Reports','','✓','✓',''],['Edit IVR, routing, automations','','','','✓'],['Manage users','','','','✓'],['Retention and POPIA requests','','','','✓ (Information Officer)']];
   return `<div><h1>Users and roles</h1><p class="sub">Who can see and change what. Sample team for the demo.</p></div>
-  <div class="card scroll"><h2>What each role can do</h2><table><thead><tr><th>Permission</th><th class="n">Agent</th><th class="n">Supervisor</th><th class="n">Manager</th><th class="n">Admin</th></tr></thead><tbody>${perms.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(x=>`<td class="n">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <div class="card scroll"><div class="row"><h2 style="margin:0">Team (${team.length})</h2><span class="sp"></span><button class="btn s" data-act="adduser">Invite user</button></div><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Languages</th><th>Skills</th></tr></thead><tbody>${team.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td><span class="tag ${u.role==='Agent'?'gr':u.role==='Supervisor'?'':'amb'}">${u.role}</span></td><td>${esc(u.lang.join(', '))}</td><td>${esc(u.skills.join(', '))}</td></tr>`).join('')}</tbody></table></div>`;
+  <div class="card scroll"><h2>What each role can do</h2><table><thead><tr><th>Permission</th><th class="n">Agent</th><th class="n">Supervisor</th><th class="n">Manager</th><th class="n">Admin</th></tr></thead><tbody>${perms.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(x=>`<td class="n">${x?'<i class="ti ti-circle-check ck" aria-label="Yes"></i>'+(x.length>1?'<span class="small muted"> '+x.slice(2)+'</span>':''):'<span class="dash">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="card scroll"><div class="row"><h2 style="margin:0">Team (${team.length})</h2><span class="sp"></span><button class="btn s" data-act="adduser">Invite user</button></div><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Languages</th><th>Skills</th></tr></thead><tbody>${team.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td><span class="tag ${({Agent:'c-blue',Supervisor:'c-violet',Manager:'c-amber',Admin:'c-rose'})[u.role]}">${u.role}</span></td><td>${esc(u.lang.join(', '))}</td><td>${esc(u.skills.join(', '))}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function monBox(){
   const m=S.mon;if(!m)return '';const a=A(m.aid);
@@ -976,7 +1007,7 @@ const cardOf=h=>()=>[...document.querySelectorAll('#view .card,#callbox .pop')].
 const COMMON=[{sel:'#demobar',t:'Demo bar',x:'You play the customer from here.'},{sel:'.nav',t:'Menu',x:'Groups open when you need them.'},{sel:'.me',t:'Switch role',x:'See it as supervisor, manager or admin.'}];
 const TOURS={
  desk:[{sel:'#b-call',t:'Call in',x:'Rings this desk as the customer.'},{sel:'[data-act=dialpad]',t:'Dialpad',x:'Call any number by hand.'},{sel:'#view .empty',t:'Incoming calls',x:'Customer details pop up here first.'},{sel:cardOf('My follow-ups'),t:'Follow-ups',x:'Customers to call back. One click.'},{sel:cardOf('My recent calls'),t:'Your calls',x:'Logged automatically, with outcome.'},{sel:'#searchbox',t:'Search',x:'Find any customer. Press /.'},{sel:()=>document.body.classList.contains('phone-open')||innerWidth>=1480?document.querySelector('.phone'):document.querySelector('#b-phone'),t:'Customer phone',x:'What the customer sees on WhatsApp.'},...COMMON],
- dialer:[{sel:'#dmode',t:'Dialer mode',x:'Power: one at a time. Predictive: faster.'},{sel:'[data-act=dstart],[data-act=dstop]',t:'Start',x:'Dials the next customer by itself.'},{sel:cardOf('Queue'),t:'Queue',x:'Who gets called next, and why.'}],
+ dialer:[{sel:'.seg',t:'Dialer mode',x:'Power: one at a time. Predictive: faster.'},{sel:'[data-act=dstart],[data-act=dstop]',t:'Start',x:'Dials the next customer by itself.'},{sel:cardOf('Queue'),t:'Queue',x:'Who gets called next, and why.'}],
  inbox:[{sel:'.ibx-list',t:'Chats',x:'WhatsApp, SMS and email together.'},{sel:'[data-ch]',t:'Channels',x:'Filter by channel in the menu.'},{sel:'#reply',t:'Reply',x:'Answers on the same channel.'},{sel:'.ibx-info',t:'Customer',x:'Details and notes, always beside the chat.'}],
  leads:[{sel:'[data-act=filt]',t:'Stages',x:'Filter by where each lead is.'},{sel:'#view table',t:'Leads',x:'Click a row for the full history.'},{sel:'[data-act=newlead]',t:'Add lead',x:'Auto-assigned to the right agent.'}],
  recordings:[{sel:'#rq',t:'Search calls',x:'Searches what was said.'},{sel:'#view table',t:'Recordings',x:'Every call, saved automatically.'},{sel:'#view .wave',t:'Playback',x:'Listen and read the transcript.'}],
@@ -1027,7 +1058,16 @@ const HELP={
  'Preview':'What the customer will see.','Opt-outs':'Customers who replied STOP. Automations skip them.','What each role can do':'Permissions per role.',
  'Scheduled next':'Automatic messages and retries already queued.','Outcome':'Saved to the customer when the call ends.','Recent history':'Last contacts with this caller.','Summary by agent':'The same numbers as a table.'};
 const VIEWHELP={desk:'Calls ring here. Customer details show before you answer.',dialer:'Calls customers for you, one after another.',inbox:'All WhatsApp, SMS and email chats.',leads:'Everyone who contacted NOSA, and their stage.',recordings:'Every call, recorded and searchable.',dashboard:'The team, live. “More details” shows the rest.',reports:'Team performance today.',ivr:'What callers hear and where calls go.',autos:'Rules that run without anyone clicking.',users:'Who can see and change what.',journey:'The automated WhatsApp conversation.',templates:'Approved WhatsApp messages and opt-outs.'};
-function addHelp(){
+const H2I=[['Agents','users','c-blue'],['Live activity','activity','c-violet'],['Missed calls by hour','phone-x','c-rose'],['Queue performance','clock','c-amber'],
+ ['My follow-ups','bell','c-amber'],['My recent calls','phone-check','c-teal'],['Queue','list-numbers','c-blue'],['Calls per agent','phone','c-blue'],['Conversion rate','trending-up','c-violet'],
+ ['Average call length','hourglass','c-amber'],['Summary by agent','table','c-slate'],['Greeting','volume','c-teal'],['Menu','dialpad','c-blue'],['Routing rules','route','c-violet'],
+ ['Recording retention','shield-lock','c-slate'],['Scheduled next','calendar-time','c-amber'],['What each role can do','lock-access','c-violet'],['Team','users','c-blue'],
+ ['Templates','template','c-violet'],['Preview','eye','c-blue'],['Opt-outs','ban','c-rose'],['Timeline','history','c-slate'],['Details','id','c-blue'],['Calls today','phone','c-teal'],
+ ['Outcome','flag','c-green'],['Recent history','history','c-slate'],['Quality score','star','c-amber']];
+function addIcons(){
+  document.querySelectorAll('#view h2,#callbox h2').forEach(h=>{if(h.querySelector('.hi'))return;const t=h.textContent.trim();const m=H2I.find(x=>t.startsWith(x[0]));if(m)h.insertAdjacentHTML('afterbegin',`<span class="hi ${m[2]}"><i class="ti ti-${m[1]}"></i></span>`)});
+}
+function addHelp(){addIcons();
   const h1=document.querySelector('#view h1');
   if(h1&&!h1.querySelector('.hq'))h1.insertAdjacentHTML('beforeend',` <button class="hq big" data-act="tour" title="Tour this screen" aria-label="Tour this screen"><i class="ti ti-help"></i></button>`);
   document.querySelectorAll('#view h2,#callbox h2').forEach(h=>{if(h.querySelector('.hq'))return;const k=Object.keys(HELP).find(k=>h.textContent.trim().startsWith(k));if(k)h.insertAdjacentHTML('beforeend',` <button class="hq" data-help="${esc(HELP[k])}" aria-label="What is this?"><i class="ti ti-help-circle"></i></button>`)});
@@ -1362,6 +1402,7 @@ document.addEventListener('click',e=>{
   else if(a==='xgo')xferGo(b.dataset.m,b.dataset.to);
   else if(a==='rmpart'){const n=S.call.parts.splice(+b.dataset.i,1)[0];const ag=S.agents.find(x=>x.name===n);if(ag){ag.status='available';ag.since=Date.now()}toast(n+' left the call');render()}
   else if(a==='prof'){S.call.prof=!S.call.prof;render()}
+  else if(a==='dmode'){S.dial.mode=b.dataset.m;render()}
   else if(a==='more'){S.more[b.dataset.k]=!S.more[b.dataset.k];render()}
   else if(a==='unsel'){S.sel[b.dataset.k]=null;render()}
   else if(a==='ibxinfo'){S.ibxInfo=S.ibxInfo===false?true:false;render()}
