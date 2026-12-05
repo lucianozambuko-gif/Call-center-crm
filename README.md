@@ -6,8 +6,8 @@ A clickable demo of a contact centre CRM for NOSA, prepared by Cloud Uko (S.I.C 
 
 ## Open it
 
-- **Online:** once GitHub Pages is switched on (see below), the demo is at
-  `https://lucianozambuko-gif.github.io/Call-center-crm/`
+- **Online (main link):** https://nosa-contact-centre.vercel.app/ (Vercel, updates automatically on every push)
+- **Backup link:** https://lucianozambuko-gif.github.io/Call-center-crm/ (GitHub Pages)
 - **Offline:** download `index.html` and open it in Chrome or Edge. It needs no server or install. Without internet it uses a plainer font.
 
 ### Switching on GitHub Pages (one time)
