@@ -30,6 +30,10 @@ Repository **Settings → Pages → Build and deployment → Source: Deploy from
 | Roles | Switch between Agent, Supervisor (listen, whisper, join), Manager and Admin |
 | Dashboard and reports | Live agent board, calls, missed calls, sales, conversion per agent |
 
+## Quickest way in
+
+Click **Watch it run** in the demo bar: a one-minute automatic tour of the whole journey, from first call to a paid WhatsApp booking.
+
 ## Five-minute demo script
 
 The demo also has a built-in **Guide** (in the demo bar at the bottom) with 7 steps and "Show me" buttons.

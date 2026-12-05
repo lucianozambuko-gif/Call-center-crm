@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOSA Contact Centre Demo</title>
+<meta name="description" content="Calls, WhatsApp and leads in one place. A working demo of NOSA's contact centre CRM, prepared by Cloud Uko.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NOSA Contact Centre · Demo">
+<meta property="og:description" content="Calls, WhatsApp and leads in one place. Try the working demo, prepared by Cloud Uko.">
+<meta property="og:image" content="https://nosa-contact-centre.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nosa-contact-centre.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Cpath d='M9 18v-3a7 7 0 0 1 14 0v3' fill='none' stroke='%232dd4bf' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='17' width='5' height='7' rx='2' fill='%232dd4bf'/%3E%3Crect x='20' y='17' width='5' height='7' rx='2' fill='%232dd4bf'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
@@ -152,6 +162,9 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
     <button class="btn p" id="b-call"><i class="ti ti-phone-incoming"></i>Call in as customer</button>
     <button class="btn" id="b-rand"><i class="ti ti-arrows-shuffle"></i>Random call</button>
     <button class="btn" id="b-wa"><i class="ti ti-brand-whatsapp"></i>Customer WhatsApps</button>
+    <span class="dsep"></span>
+    <button class="btn" id="b-run"><i class="ti ti-player-play"></i>Watch it run</button>
+    <button class="btn" id="b-snd" aria-label="Sound on" title="Ring sound on/off"><i class="ti ti-volume"></i></button>
     <span class="dsep"></span>
     <button class="btn" id="b-phone" data-act="phopen"><i class="ti ti-device-mobile"></i>Phone <span class="bdg" id="phnew" hidden></span></button>
     <button class="btn" id="b-guide"><i class="ti ti-list-check"></i>Guide <span class="gp" id="gprog">0/7</span></button>
@@ -437,6 +450,22 @@ h2{display:flex;align-items:center;gap:8px}
 .slegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line2)}
 .slegend span{display:inline-flex;align-items:center;gap:6px}.slegend i{width:8px;height:8px;border-radius:50%;display:inline-block}.slegend b{color:var(--ink);font-weight:600}
 </style>
+<div id="runcap" role="status" aria-live="polite"></div>
+<style>
+#runcap{display:none;position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:60;align-items:center;gap:12px;max-width:min(720px,calc(100vw - 24px));background:#18181b;color:#fafafa;border:1px solid #3f3f46;border-radius:12px;padding:8px 8px 8px 14px;box-shadow:0 16px 40px -8px #0008;font-size:13.5px}
+#runcap .rn{font:600 12px "Geist Mono",monospace;color:#a1a1aa;flex:none}#runcap .rt{flex:1}
+#runcap .btn{background:#27272a;border-color:#3f3f46;color:#fafafa}#runcap .btn.p{background:#fafafa;color:#09090b}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--panel);color:var(--ink);border-radius:18px 18px 0 0;padding:16px 16px 18px;box-shadow:0 -10px 30px #0004;display:flex;flex-direction:column;gap:9px;max-height:92%;overflow:auto}
+.sheet .shh b{display:block;font-size:15px}.sheet .shh span{font-size:11.5px;color:var(--muted)}
+.sheet label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}.sheet label span{font-weight:400}
+.sheet input,.sheet select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:var(--bg);color:var(--ink);min-height:38px}
+.shb{border:0;border-radius:99px;background:var(--wa);color:#fff;font-weight:600;padding:11px;min-height:44px;display:flex;gap:6px;align-items:center;justify-content:center;font-size:14px;margin-top:4px}
+.shb.busy{opacity:.85}.shn{font-size:11.5px;color:var(--muted);margin:0}
+.amt{font-size:30px;font-weight:700;text-align:center;letter-spacing:-.02em;margin:6px 0}
+.card4{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}.card4 b{font:500 15px "Geist Mono",monospace;color:var(--ink)}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.nextcta .btn{width:100%;text-decoration:none}
+</style>
 <div id="spot"></div><div id="tip" role="dialog" aria-live="polite"></div><div id="hpop" role="tooltip"></div>
 <style>
 #spot{display:none;position:fixed;z-index:70;border-radius:10px;box-shadow:0 0 0 9999px #09090b99,0 0 0 2px var(--teal);pointer-events:none;transition:all .25s ease}
@@ -566,6 +595,10 @@ body.phone-open #b-phone{background:#27272a}
 
 <script>
 {
+/* Demo clock: opened outside office hours, the demo behaves as if it is 10:30 on a working day, so sample calls and charts look like a real day. */
+const RealDate=globalThis.Date;
+const OFF=(()=>{const n=new RealDate(),h=n.getHours()+n.getMinutes()/60;if(h>=7.5&&h<17.5)return 0;const t=new RealDate(n);t.setHours(10,30,0,0);return t-n})();
+class Date extends RealDate{constructor(...a){if(a.length)super(...a);else super(RealDate.now()+OFF)}static now(){return RealDate.now()+OFF}}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -697,13 +730,13 @@ const stTag={available:['ok','Available'],on_call:['red','On a call'],wrap:['amb
 const stDot={available:'#1c7a46',on_call:'#990f3d',wrap:'#d08a2a',break:'#8a969e',ringing:'#d08a2a'};
 
 /* ---------- nav ---------- */
-const ICON={dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
-const VIEWS=[['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['journey','WhatsApp journey'],['templates','Templates']];
+const ICON={next:'rocket',dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
+const VIEWS=[['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['next','What’s next'],['journey','WhatsApp journey'],['templates','Templates']];
 const ROLES={
-  agent:{who:'Thandi Mokoena',title:'Agent · English, isiZulu',views:['desk','dialer','inbox','leads','recordings'],home:'desk'},
-  supervisor:{who:'Nandi Zwane',title:'Team leader · listens in, scores calls',views:['dashboard','inbox','leads','recordings','reports','templates'],home:'dashboard'},
-  manager:{who:'Mr Pillay (sample)',title:'Contact centre manager · reports',views:['dashboard','reports','leads'],home:'reports'},
-  admin:{who:'Cloud Uko admin',title:'System admin · setup',views:['journey','templates','users','ivr','autos','dashboard','leads'],home:'journey'}};
+  agent:{who:'Thandi Mokoena',title:'Agent · English, isiZulu',views:['desk','dialer','inbox','leads','recordings','next'],home:'desk'},
+  supervisor:{who:'Nandi Zwane',title:'Team leader · listens in, scores calls',views:['dashboard','inbox','leads','recordings','reports','templates','next'],home:'dashboard'},
+  manager:{who:'Mr Pillay (sample)',title:'Contact centre manager · reports',views:['dashboard','reports','leads','next'],home:'reports'},
+  admin:{who:'Cloud Uko admin',title:'System admin · setup',views:['journey','templates','users','ivr','autos','dashboard','leads','next'],home:'journey'}};
 const can=v=>ROLES[S.role].views.includes(v);
 const isAgent=()=>S.role==='agent';
 const NAVG=[
@@ -712,7 +745,8 @@ const NAVG=[
  {k:'leads',items:['leads'],sub:'stage'},
  {k:'calls',n:'Calls',i:'phone',items:['dialer','recordings']},
  {k:'ins',items:['reports']},
- {k:'set',n:'Settings',i:'settings',items:['journey','templates','autos','ivr','users']}];
+ {k:'set',n:'Settings',i:'settings',items:['journey','templates','autos','ivr','users']},
+ {k:'next',items:['next']}];
 const CHS=[['All','All chats','inbox'],['WhatsApp','WhatsApp','brand-whatsapp'],['SMS','SMS','message'],['Email','Email','mail']];
 const LBL={inbox:'Inbox',leads:'Leads',recordings:'Recordings',dialer:'Auto-dialer',journey:'WhatsApp journey',templates:'Templates',autos:'Automations',ivr:'IVR and routing',users:'Users and roles'};
 const lbl=k=>LBL[k]||(VIEWS.find(v=>v[0]===k)||['',k])[1];
@@ -847,7 +881,7 @@ function vLeads(){
   <div class="row" style="gap:6px">${['All',...STAGES].map(s=>`<button class="fpill ${STC[s]||'c-slate'} ${f===s?'on':''}" data-act="filt" data-s="${s}"><span class="d"></span>${s==='All'?'All':s}<span class="c">${s==='All'?base.length:base.filter(c=>c.stage===s).length}</span></button>`).join('')}</div>
   <div class="grid ${sel?'split wide':''}">
   <div class="card scroll"><table class="stack"><thead><tr><th>Name</th><th>Course</th><th>Stage</th><th>Owner</th><th>Follow-up</th></tr></thead><tbody>
-  ${list.map(c=>`<tr data-act="lead" data-id="${c.id}" style="cursor:pointer;${S.sel.lead===c.id?'background:var(--teal2)':''}"><td><b>${esc(c.name)}</b>${c.optout?' <span class="tag red">Opted out</span>':''}<div class="small muted">${esc(c.company||c.type)} · ${esc(c.lang)}</div></td><td>${esc(c.course)}</td><td>${stageTag(c.stage)}</td><td><span class="ownr"><span class="av" style="background:${A(c.owner).color}">${ini(A(c.owner).name)}</span>${esc(A(c.owner).name.split(' ')[0])}</span></td><td>${c.follow?dueTag(c.follow):'<span class="muted small">None</span>'}</td></tr>`).join('')}
+  ${list.map(c=>`<tr data-act="lead" data-id="${c.id}" style="cursor:pointer;${S.sel.lead===c.id?'background:var(--teal2)':''}"><td><b>${esc(c.name)}</b>${c.paid?' <span class="tag c-green">Paid</span>':''}${c.optout?' <span class="tag red">Opted out</span>':''}<div class="small muted">${esc(c.company||c.type)} · ${esc(c.lang)}</div></td><td>${esc(c.course)}</td><td>${stageTag(c.stage)}</td><td><span class="ownr"><span class="av" style="background:${A(c.owner).color}">${ini(A(c.owner).name)}</span>${esc(A(c.owner).name.split(' ')[0])}</span></td><td>${c.follow?dueTag(c.follow):'<span class="muted small">None</span>'}</td></tr>`).join('')}
   </tbody></table></div>
   ${sel?`<div class="card"><div class="row"><h2 style="margin:0">${esc(sel.name)}</h2><span class="sp"></span><button class="btn s g" data-act="unsel" data-k="lead" aria-label="Close"><i class="ti ti-x"></i></button></div><p class="small muted" style="margin:4px 0 12px">${esc(sel.phone)} · ${esc(sel.company||sel.type)} · ${esc(sel.lang)} · owner ${esc(A(sel.owner).name)}</p>
    <div class="row"><select class="in" id="stagesel">${STAGES.map(s=>`<option ${s===sel.stage?'selected':''}>${s}</option>`).join('')}</select><button class="btn s" data-act="callnow" data-id="${sel.id}">Call</button></div>
@@ -986,6 +1020,22 @@ function qaBox(r){
    ${QAQ.map((q,i)=>`<label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" data-qa="${i}" ${got[i]?'checked':''} style="width:18px;height:18px">${q}</label>`).join('')}
    <div class="row" style="margin-top:8px"><button class="btn s p" data-act="qasave">Save score</button><span class="small muted">The agent sees the score and your coaching note.</span></div></div>`;
 }
+function vNext(){
+  const ph=[['1','Calls and customers','c-blue','phone',['Calls inside the CRM, no desk phone','Customer pop-up before answering','Every call logged and recorded','Leads, follow-ups and live dashboard']],
+   ['2','WhatsApp and automation','c-violet','brand-whatsapp',['IVR menu and smart routing','WhatsApp, SMS and email in one inbox','Automated WhatsApp journey and templates','Missed-call and follow-up automations']],
+   ['3','Scale and insight','c-green','chart-bar',['Power and predictive auto-dialer','Searchable call transcripts','Supervisor listen, whisper and scoring','Full reports and payment links']]];
+  const need=[['phone','A phone number for the contact centre','Keep 087 330 3790 (moved over) or a new number'],['brand-whatsapp','NOSA’s WhatsApp Business account','Connected to the system, verified by Meta'],['users','The agent list','Names, languages and which team each one handles'],['school','Course list and dates','So the WhatsApp journey can quote and book'],['credit-card','A payment provider','For example Yoco, PayFast or Ozow, if WhatsApp payments are wanted'],['shield-lock','Information Officer sign-off','Recording notice and how long recordings are kept (POPIA)']];
+  return `<div><h1>What’s next</h1><p class="sub">How this demo becomes NOSA’s working contact centre.</p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${ph.map(([n,t,c,ic,it])=>`<div class="card"><div class="row" style="gap:10px;margin-bottom:12px"><span class="ico ${c}"><i class="ti ti-${ic}"></i></span><div><div class="small muted">Phase ${n}</div><b style="font-size:15px">${t}</b></div></div>${it.map(x=>`<div class="li" style="padding:8px 0"><i class="ti ti-circle-check" style="color:var(--c)" aria-hidden="true"></i><div class="tx" style="font-size:13.5px">${x}</div></div>`).join('')}</div>`).join('')}</div>
+  <div class="grid split wide">
+   <div class="card"><h2><span class="hi c-amber"><i class="ti ti-checklist"></i></span>What we need from NOSA</h2>${need.map(([ic,t,d])=>`<div class="li"><span class="ico c-amber"><i class="ti ti-${ic}"></i></span><div class="tx"><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
+   <div class="card nextcta"><h2><span class="hi c-teal"><i class="ti ti-message-circle"></i></span>Talk to Cloud Uko</h2>
+    <p style="margin:0 0 14px;color:var(--muted)">Questions, changes to the demo, or ready to start Phase 1? Get in touch.</p>
+    <a class="btn p" href="https://wa.me/27740926666?text=Hi%20Cloud%20Uko%2C%20we%20tried%20the%20NOSA%20contact%20centre%20demo" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>WhatsApp 074 092 6666</a>
+    <a class="btn" href="mailto:antonio@sicgrowth.com?subject=NOSA%20contact%20centre%20demo" style="margin-top:8px"><i class="ti ti-mail"></i>antonio@sicgrowth.com</a>
+    <p class="small muted" style="margin-top:14px">S.I.C Growth (Pty) Ltd t/a Cloud Uko · Johannesburg</p></div>
+  </div>`;
+}
 function vUsers(){
   const team=[{name:'Nandi Zwane',role:'Supervisor',lang:['English','isiZulu'],skills:['All teams']},{name:'Mr Pillay (sample)',role:'Manager',lang:['English'],skills:['Reports']},...S.agents.map(a=>({name:a.name,role:'Agent',lang:a.lang,skills:a.skills}))];
   const perms=[['Take calls and chats','✓','','',''],['See only own leads and calls','✓','','',''],['Live board','','✓','✓','✓'],['Listen, whisper, join calls','','✓','',''],['Score recorded calls (QA)','','✓','',''],['Reports','','✓','✓',''],['Edit IVR, routing, automations','','','','✓'],['Manage users','','','','✓'],['Retention and POPIA requests','','','','✓ (Information Officer)']];
@@ -1010,15 +1060,17 @@ function startMon(aid){done('listen');
 
 /* ---------- guide ---------- */
 const TASKS=[
+ {k:'watch',t:'Watch it run',d:'A 1-minute automatic tour.',role:'agent',view:'desk',hl:'#b-run'},
  {k:'answer',t:'Take a call',d:'Call in, press 1, answer.',role:'agent',view:'desk',hl:'#b-call'},
  {k:'missed',t:'Miss a call',d:'Decline it. WhatsApp follows.',role:'agent',view:'desk',hl:'#b-call'},
  {k:'book',t:'Book on WhatsApp',d:'Tap the buttons on the phone.',role:'agent',view:'desk',hl:'#b-wa',phone:true},
  {k:'dialer',t:'Run the auto-dialer',d:'It dials the next customer.',role:'agent',view:'dialer',hl:'[data-act=dstart]'},
  {k:'listen',t:'Listen in',d:'Supervisor hears a live call.',role:'supervisor',view:'dashboard',hl:'[data-act=listen]'},
  {k:'journey',t:'Edit the WhatsApp flow',d:'Change a button, test it.',role:'admin',view:'journey',hl:'[data-act=jtest]'},
+ {k:'pay',t:'Pay on WhatsApp',d:'Book, accept the quote, pay.',role:'agent',view:'desk',hl:'#b-wa',phone:true},
  {k:'stop',t:'Opt out',d:'Type STOP on the phone.',role:'agent',view:'desk',hl:'#watext',phone:true}];
 let DONE={};try{DONE=JSON.parse(localStorage.getItem('nosaDone')||'{}')}catch(e){}
-function done(k){if(DONE[k])return;DONE[k]=1;try{localStorage.setItem('nosaDone',JSON.stringify(DONE))}catch(e){}const t=TASKS.find(x=>x.k===k);if(t)toast('✓ '+t.t);gprog()}
+function done(k){if(RUN&&k!=='watch')return;if(DONE[k])return;DONE[k]=1;try{localStorage.setItem('nosaDone',JSON.stringify(DONE))}catch(e){}const t=TASKS.find(x=>x.k===k);if(t)toast('✓ '+t.t);gprog()}
 function gprog(){$('#gprog').textContent=TASKS.filter(t=>DONE[t.k]).length+'/'+TASKS.length}
 function guide(first){
   const n=TASKS.filter(t=>DONE[t.k]).length;
@@ -1026,7 +1078,7 @@ function guide(first){
    ${first?'<p class="small muted" style="margin:4px 0 0">A working demo. Nothing here is real.</p>':''}
    <div class="gtrack"><i style="width:${n/TASKS.length*100}%"></i></div>
    ${TASKS.map((t,i)=>`<button class="gitem ${DONE[t.k]?'ok':''}" data-act="gshow" data-k="${t.k}"><span class="gn">${DONE[t.k]?'<i class="ti ti-check"></i>':i+1}</span><span class="tx"><b>${t.t}</b><span>${t.d}</span></span><i class="ti ti-arrow-right"></i></button>`).join('')}
-   <div class="row" style="margin-top:14px"><button class="btn s g" data-act="greset">Reset</button><span class="sp"></span><button class="btn" data-act="tour"><i class="ti ti-pointer"></i>Tour this screen</button><button class="btn p" data-act="closem">${first?'Start':'Close'}</button></div></div></div>`;
+   <div class="row" style="margin-top:14px"><button class="btn s g" data-act="greset">Reset</button><span class="sp"></span><button class="btn" data-act="tour"><i class="ti ti-pointer"></i>Tour this screen</button><button class="btn" data-act="runstart"><i class="ti ti-player-play"></i>Watch it run</button><button class="btn p" data-act="closem">${first?'Start':'Close'}</button></div></div></div>`;
 }
 function gshow(k){
   const t=TASKS.find(x=>x.k===k);$('#modal').innerHTML='';
@@ -1201,6 +1253,16 @@ function phone(){
     else if(c.stage==='ringing')over=`<div class="callscr"><div class="big">N</div><b>NOSA</b><div class="tm">Incoming call</div><div class="ivrtxt">${esc(C(c.cid).phone)} is ringing</div><div class="cbtns"><button style="background:#c0392b" data-act="custdecl">Decline</button><button style="background:#1c7a46" data-act="custans">Accept</button></div></div>`;
     else if(c.stage==='live')over=`<div class="callscr"><div class="big">N</div><b>NOSA · ${esc(A(c.agent).name.split(' ')[0])}${(c.parts||[]).length?' + '+c.parts.length:''}</b><div class="tm">${dur((Date.now()-c.start)/1000)}</div><div class="ivrtxt">${c.dir==='out'?'"This call is recorded for quality and training purposes." ':''}You are talking to the agent.</div><div class="cbtns"><button style="background:#c0392b" data-act="custhang">End</button></div></div>`;
   }
+  if(S.waForm)over=`<form class="sheet" id="wform"><div class="shh"><b>Booking details</b><span>NOSA (demo) · secure form</span></div>
+   <label>Full name<input name="name" value="Demo Customer" required></label><label>Email<input name="email" type="email" value="demo.customer@example.com" required></label>
+   <label>Company <span>(optional)</span><input name="company" placeholder="Leave blank if paying yourself"></label>
+   <label>Number of delegates<select name="n">${[1,2,3,4,5,8,12].map(n=>`<option>${n}</option>`).join('')}</select></label>
+   <button class="shb">Send details</button><p class="shn">5 or more delegates go to the corporate team.</p></form>`;
+  if(S.pay)over=`<div class="sheet pay"><div class="shh"><b>Pay NOSA (demo)</b><span>Secure payment link · sample, no money moves</span></div>
+   <div class="amt">${rand(S.checkout.total)}</div><div class="shn" style="text-align:center;margin-top:-6px">${esc(S.waVars.course||C(0).course)} · ${esc(S.waVars.date||'')}</div>
+   <div class="card4"><span>Card</span><b>4242 4242 4242 4242</b><span>12/29 · 123</span></div>
+   ${S.pay==='busy'?'<div class="shb busy"><i class="ti ti-loader-2 spin"></i>Processing…</div>':`<button class="shb" data-act="paynow"><i class="ti ti-lock"></i>Pay ${rand(S.checkout.total)}</button>`}
+   <p class="shn">Card, instant EFT or SnapScan through a South African gateway (e.g. Yoco, PayFast, Ozow).</p></div>`;
   if(!demo&&S.phoneMsg)over=`<div class="callscr"><div class="big">N</div><b>NOSA</b><div class="tm">Transferred</div><div class="ivrtxt">${esc(S.phoneMsg)}</div></div>`;
   const qr=S.waStep;
   $('#scr').innerHTML=`<div class="wah"><div class="av">N</div><div><b>NOSA (demo)</b><small>WhatsApp Business · automated + agents</small></div></div>
@@ -1219,25 +1281,27 @@ function syncThread(d,x,auto,a,btns,handoff){
   t.msgs.push({d,x,t:new Date(),auto,a,btns,handoff});if(d==='in'&&!(S.view==='inbox'&&S.threads[S.sel.thread]===t))t.unread++;
   tl(0,'wa',(d==='in'?'WhatsApp from customer: ':'WhatsApp sent: ')+x.split('\n')[0]);
 }
-const ACTIONS={'@agent':'Hand over to an agent','@callback':'Add to dialer callback queue','@book':'Save booking and schedule reminders','@end':'Say thanks and end'};
+const ACTIONS={'@checkout':'Details, quote and payment','@agent':'Hand over to an agent','@callback':'Add to dialer callback queue','@book':'Save booking and schedule reminders','@end':'Say thanks and end'};
 function J0(){return {start:'menu',nodes:{
   menu:{name:'Welcome menu',msg:'Hi {name}, thanks for contacting NOSA. How can we help today?',save:'',btns:[['Course enquiry','courses'],['Corporate or audits','@agent'],['Student support','@agent'],['Call me back','@callback']]},
   courses:{name:'Pick a course',msg:'Which course are you interested in?',save:'course',btns:[['SAMTRAC','format'],['NEBOSH','format'],['First Aid Level 1','format'],['Other compliance courses','format']]},
   format:{name:'Study format',msg:'How would you like to study {course}?',save:'format',btns:[['Classroom','dates'],['Webinar','dates'],['E-learning','dates']]},
   dates:{name:'Dates and pricelist',msg:'Next {course} {format} dates (sample):\n• 18 January 2027\n• 8 February 2027\n• 8 March 2027\n\n📄 Pricelist and course outline attached (PDF).',save:'',btns:[['Book a date','pick'],['Speak to an agent','@agent']]},
-  pick:{name:'Choose a date',msg:'Which date suits you?',save:'date',btns:[['18 January 2027','@book'],['8 February 2027','@book'],['8 March 2027','@book']]}}}}
+  pick:{name:'Choose a date',msg:'Which date suits you?',save:'date',btns:[['18 January 2027','@checkout'],['8 February 2027','@checkout'],['8 March 2027','@checkout']]}}}}
 const fillV=x=>x.replace(/\{(name|course|format|date)\}/g,(m,k)=>k==='name'?C(0).name.split(' ')[0]:(S.waVars[k]||k));
 function sendNode(id,intro){const n=S.journey.nodes[id];if(!n){waOut('Thank you for contacting NOSA.');return}waOut(intro||fillV(n.msg),n.btns.map(b=>b[0]),true,null,id)}
 function startJourney(intro,pro){if(pro&&C(0).optout){log('Skipped automated WhatsApp to Demo Customer: opted out.','red');toast('Customer opted out: no automated WhatsApp sent');return}S.waVars={};S.waStep='menu';sendNode(S.journey.start,intro)}
 function waBtn(b){
   const last=[...S.wa].reverse().find(m=>m.btns);if(last)last.used=true;
   waIn(b);
+  if(last&&last.node&&last.node[0]==='@'){setTimeout(()=>{sysBtn(last.node,b);render()},600);render();return}
   const node=last&&S.journey.nodes[last.node];const btn=node&&node.btns.find(x=>x[0]===b);
   if(node&&node.save)S.waVars[node.save]=b;
   if(node&&node.save==='course')C(0).course=b==='NEBOSH'?'NEBOSH International General Certificate':b;
   setTimeout(()=>{
     const to=btn?btn[1]:S.journey.start;
-    if(to==='@book')book(S.waVars.date||b);
+    if(to==='@checkout')startCheckout(b);
+    else if(to==='@book')book(S.waVars.date||b);
     else if(to==='@agent')handoff(b);
     else if(to==='@callback'){addQueue(0,'WhatsApp: call me back',new Date());waOut('Thank you. An agent will call you back shortly on '+C(0).phone+'.');log('Demo Customer asked for a callback on WhatsApp. Added to dialer queue.','amb');toast('Callback request added to the dialer queue')}
     else if(to==='@end')waOut('Thank you for contacting NOSA. Message us any time.');
@@ -1246,11 +1310,38 @@ function waBtn(b){
   },700);
   render();
 }
-function book(d){
-  done('book');const c=C(0),v=S.waVars;c.stage='Booked';S.waSales=(S.waSales||0)+1;
-  waOut(`✅ You're booked!\n${v.course||c.course} · ${v.format||'Classroom'} · ${d}\nReference NOSA-${ri(10000,99999)} (sample)\n\nWe'll remind you 7 days and 1 day before. An invoice will follow by email.`);
+function book(d,paid){
+  done('book');const c=C(0),v=S.waVars;c.stage='Booked';S.waSales=(S.waSales||0)+1;if(paid){c.paid=paid;done('pay')}
+  waOut(`${paid?'✅ Payment received: '+rand(paid)+'\n\n':'✅ '}You're booked!\n${v.course||c.course} · ${v.format||'Classroom'} · ${d}\nReference NOSA-${ri(10000,99999)} (sample)\n\n${paid?'Your invoice and receipt have been emailed. ':''}We'll remind you 7 days and 1 day before.`);
   S.sched.push({t:new Date(Date.now()+5*86400e3),x:'Template course_reminder_7d to Demo Customer'},{t:new Date(Date.now()+11*86400e3),x:'Template course_reminder_1d to Demo Customer + venue pin'});
-  auto('booked');log('Demo Customer booked '+(v.course||c.course)+' on WhatsApp. Reminders scheduled.','ok');toast('Booking saved. Reminders scheduled automatically.');
+  auto('booked');log('Demo Customer '+(paid?'paid '+rand(paid)+' and ':'')+'booked '+(v.course||c.course)+' on WhatsApp. No agent needed.','ok');toast(paid?'Paid and booked on WhatsApp. No agent needed.':'Booking saved. Reminders scheduled automatically.');tl(0,'wa',paid?'Paid '+rand(paid)+' on WhatsApp · Booked':'Booked on WhatsApp');
+}
+const rand=n=>'R '+Number(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const PRICE=4500;
+function startCheckout(date){
+  S.waVars.date=date;
+  waOut(`Great choice: ${date}. Please confirm a few details so we can send your quote.`,['Fill in my details'],true,null,'@form');
+}
+function sysBtn(node,b){
+  if(node==='@form'){S.waForm=true;return}
+  if(node==='@quote'){if(/^Accept/.test(b)){C(0).stage='Quote sent';tl(0,'wa','Accepted quote on WhatsApp');log('Demo Customer accepted the quote on WhatsApp.','ok');waOut('Thank you! Pay securely to confirm your seat. Your seat is held for 24 hours.',['Pay now · '+rand(S.checkout.total)],true,null,'@pay')}else handoff(b);return}
+  if(node==='@pay'){S.pay='sheet';return}
+}
+function submitForm(f){
+  const n=+f.n||1;S.waForm=false;S.checkout={name:f.name,email:f.email,company:f.company,n,total:n*PRICE};
+  const c=C(0);if(f.company)c.company=f.company;
+  waIn(`📝 Details sent\n${f.name} · ${f.email}${f.company?' · '+f.company:''} · ${n} delegate${n>1?'s':''}`);
+  setTimeout(()=>{
+    if(n>=5){waOut(`Thanks! Group bookings of ${n} people go to our corporate team for a tailored quote. I'm connecting you to an agent now.`);log('Group booking request ('+n+' delegates) handed to an agent.','amb');handoff('Group booking');render();return}
+    const v=S.waVars;
+    waOut(`📄 Quote NOSA-Q-${ri(1000,9999)} (sample)\n${v.course||c.course} · ${v.format||'Classroom'} · ${v.date}\n${n} delegate${n>1?'s':''} × ${rand(PRICE)}\nTotal: ${rand(n*PRICE)} incl. VAT\nSample price for the demo. Valid for 7 days.`,['Accept quote','Speak to an agent'],true,null,'@quote');
+    c.stage='Quote sent';log('Quote sent automatically to Demo Customer on WhatsApp ('+rand(n*PRICE)+').','amb');render();
+  },700);
+  render();
+}
+function payNow(){
+  S.pay='busy';render();
+  setTimeout(()=>{S.pay=null;book(S.waVars.date,S.checkout.total);render()},1600);
 }
 function handoff(b){
   const t=S.threads.find(t=>t.cid===0&&t.ch==='WhatsApp');
@@ -1364,7 +1455,7 @@ function dialNext(){
 }
 
 /* ---------- render ---------- */
-const VFN={journey:vJourney,templates:vTemplates,users:vUsers,dashboard:vDashboard,desk:vDesk,dialer:vDialer,inbox:vInbox,leads:vLeads,recordings:vRec,ivr:vIvr,autos:vAutos,reports:vReports};
+const VFN={next:vNext,journey:vJourney,templates:vTemplates,users:vUsers,dashboard:vDashboard,desk:vDesk,dialer:vDialer,inbox:vInbox,leads:vLeads,recordings:vRec,ivr:vIvr,autos:vAutos,reports:vReports};
 function render(){
   const keep=document.activeElement&&document.activeElement.id;
   const notes=$('#notes');if(notes&&S.call)S.call.notes=notes.value;
@@ -1439,6 +1530,9 @@ document.addEventListener('click',e=>{
   else if(a==='ibxinfo'){S.ibxInfo=S.ibxInfo===false?true:false;render()}
   else if(a==='focusreply'){$('#rtext')&&$('#rtext').focus()}
   else if(a==='tplpick'){const t=S.tpls.filter(x=>x.st==='Approved');$('#rtext').value=tplText(t[0]);$('#rtext').focus();toast('Approved template inserted. Templates work even after 24 hours.')}
+  else if(a==='paynow')payNow();
+  else if(a==='runstop'){if(RUN)RUN.stop=true;$('#runcap').style.display='none'}
+  else if(a==='runstart')runDemo();
   else if(a==='listen')startMon(+b.dataset.id);
   else if(a==='monmode'){S.mon.mode=b.dataset.m;if(b.dataset.m==='join')S.mon.shown.push(['You','(joined the call)']);render()}
   else if(a==='monstop'){S.mon=null;render()}
@@ -1465,6 +1559,7 @@ document.addEventListener('submit',e=>{
     setTimeout(()=>{t.st=t.cat==='Marketing'&&!/stop/i.test(t.body)?'Rejected':'Approved';if(t.st==='Rejected')t.why='Marketing templates must tell people how to opt out (e.g. "Reply STOP to opt out").';toast('Meta '+t.st.toLowerCase()+' '+t.id);render()},6000);return}
   if(e.target.id==='xext'){const v=$('#xnum').value.trim();if(digits(v).length<6){toast('Enter the full number');return}xferGo(e.target.dataset.m,'ext:'+v);return}
   if(e.target.id==='cnote'){const v=$('#ntext').value.trim();if(!v)return;const t=S.threads[S.sel.thread];C(t.cid).timeline.unshift({t:new Date(),k:'note',x:v});toast('Note saved to the customer');render();return}
+  if(e.target.id==='wform'){submitForm(Object.fromEntries(new FormData(e.target)));return}
   if(e.target.id==='monf'){const v=$('#montext').value.trim();if(!v)return;S.mon.shown.push(['You ('+S.mon.mode+')',v]);render();return}
   if(e.target.id==='leadf'){const f=new FormData(e.target);const name=f.get('name').trim();if(!name)return;
     const course=f.get('course'),lang=f.get('lang'),skill=f.get('type')==='Organisation'?'Corporate':'Courses';
@@ -1506,12 +1601,55 @@ $('#b-guide').onclick=()=>guide();
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='dpnum'){e.preventDefault();dpCall();return}if(e.key==='Enter'&&!e.shiftKey&&document.activeElement&&document.activeElement.id==='rtext'){e.preventDefault();$('#reply').requestSubmit();return}if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&can('leads')){e.preventDefault();$('#gsearch').focus()}});
 $('#b-reset').onclick=()=>{S=seed();toast('Demo reset');render()};
 
+/* ---------- ring sound ---------- */
+let AC=null,SND=true;try{SND=localStorage.getItem('nosaSnd')!=='0'}catch(e){}
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+document.addEventListener('pointerdown',()=>{if(SND)ac()},{capture:true});
+function ringBurst(){
+  const a=AC;if(!a||!SND)return;const t=a.currentTime,g=a.createGain();g.gain.value=0;g.connect(a.destination);
+  [440,480].forEach(f=>{const o=a.createOscillator();o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+2.1)});
+  [[0,.4],[.6,1],[1.2,1.6],[1.8,2.1]].forEach(([s0,s1],i)=>{if(i%2===0){g.gain.setValueAtTime(.06,t+s0);g.gain.setValueAtTime(0,t+s1)}else{g.gain.setValueAtTime(.06,t+s0);g.gain.setValueAtTime(0,t+s1)}});
+}
+function sndBtn(){$('#b-snd').innerHTML=`<i class="ti ti-volume${SND?'':'-off'}"></i>`;$('#b-snd').setAttribute('aria-label',SND?'Sound on':'Sound off')}
+$('#b-snd').onclick=()=>{SND=!SND;try{localStorage.setItem('nosaSnd',SND?'1':'0')}catch(e){}if(SND)ac();sndBtn();toast(SND?'Ring sound on':'Ring sound off')};
+sndBtn();
+
+/* ---------- watch it run ---------- */
+let RUN=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function cap(i,n,t){const c=$('#runcap');c.style.display='flex';c.innerHTML=`<span class="rn">${i}/${n}</span><span class="rt">${esc(t)}</span><button class="btn s" data-act="runstop"><i class="ti ti-player-stop"></i>Stop</button>`}
+async function runDemo(){
+  if(RUN)return;done('watch');RUN={stop:false};tourEnd();$('#modal').innerHTML='';
+  const STEPS=9;let i=0;const step=async(t,ms,fn)=>{if(RUN.stop)throw 0;cap(++i,STEPS,t);if(fn)fn();render();await sleep(ms);if(RUN.stop)throw 0};
+  const wa=async(b,ms=1300)=>{if(RUN.stop)throw 0;waBtn(b);await sleep(ms)};
+  try{
+    S=seed();S.role='agent';S.view='desk';render();window.scrollTo(0,0);
+    await step('A customer calls NOSA. The greeting plays, with the recording notice.',3200,()=>inbound(0));
+    await step('They press 1 for course bookings. Smart routing picks Thandi, who spoke to them before.',3800,()=>ivrKey(1));
+    await step('Thandi sees who is calling, and why it came to her, before she answers.',3200,()=>{S.call.prof=true});
+    await step('She answers. The call is recorded automatically.',3500,()=>{S.call.prof=false;answer()});
+    await step('She picks the outcome and saves. A WhatsApp summary goes to the customer by itself.',3800,()=>{S.call.out='Quote sent';hang();save();openPhone()});
+    await step('Later a call is missed. WhatsApp follows up instantly, with options to tap.',4200,()=>{inbound(0);ivrKey(1);missed()});
+    cap(++i,STEPS,'The customer books on WhatsApp by tapping buttons. No agent needed.');
+    await sleep(800);for(const b of ['Course enquiry','SAMTRAC','Classroom','Book a date','18 January 2027','Fill in my details'])await wa(b);
+    submitForm({name:'Demo Customer',email:'demo.customer@example.com',company:'',n:1});await sleep(1500);
+    await wa('Accept quote',1300);await wa('Pay now · '+rand(PRICE),1000);if(RUN.stop)throw 0;
+    cap(i,STEPS,'They pay through a secure link. The lead becomes Booked (paid) and reminders are scheduled.');payNow();await sleep(3600);
+    await step('The supervisor sees the whole team live, and can listen in to any call.',4500,()=>{S.role='supervisor';S.view='dashboard';document.body.classList.remove('phone-open')});
+    await step('The sale shows on the lead too: Booked and Paid, with the full history.',4000,()=>{S.view='leads';S.filt='All';S.sel.lead=0});
+    $('#runcap').innerHTML=`<span class="rt">That's the full journey. Now try it yourself.</span><button class="btn s p" data-act="runstop">Try it myself</button>`;
+  }catch(e){}
+  RUN=null;
+}
+$('#b-run').onclick=()=>runDemo();
+
 /* ---------- clock ---------- */
 let tick=0;
 setInterval(()=>{
   tick++;
   const c=S.call;
-  if(c&&c.stage==='ringing'&&c.dir==='in'&&c.agent===0){c.left--;if(c.left<=0){missed();return}}
+  if(c&&c.stage==='ringing'&&(c.agent===0||c.cid===0)&&tick%4===1)ringBurst();
+  if(c&&c.stage==='ringing'&&c.dir==='in'&&c.agent===0&&!RUN){c.left--;if(c.left<=0){missed();return}}
   if(S.dial.next!=null){S.dial.next--;if(S.dial.next<=0){S.dial.next=null;if(S.dial.on&&!S.call)dialNext()}}
   if(S.mon&&tick%3===0&&S.mon.lines.length){S.mon.shown.push(S.mon.lines.shift())}
   if(tick%7===0){const a=rnd(S.agents.slice(1));const nx={available:'on_call',on_call:'wrap',wrap:'available',break:'available'}[a.status]||'available';
