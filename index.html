@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("nosaTheme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOSA Contact Centre Demo</title>
@@ -142,13 +143,14 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko</p>
+    <p class="by">Built by Cloud Uko · v12 · 5 Dec 2026</p>
   </aside>
   <div class="col">
   <header class="top">
     <div class="crumb" id="crumb"></div>
     <span class="sp"></span>
     <label class="search" id="searchbox"><i class="ti ti-search"></i><input id="gsearch" placeholder="Search customers" autocomplete="off" aria-label="Search customers"><kbd>/</kbd></label>
+    <button class="btn s" id="themebtn" title="Switch light or dark mode" aria-label="Switch light or dark mode"><i class="ti ti-moon"></i></button>
     <button class="btn s" data-act="tour" title="Show me around this screen"><i class="ti ti-help"></i><span class="hl">Help</span></button>
     <span class="livebadge"><i></i>Live</span>
   </header>
@@ -778,6 +780,9 @@ function nav(){
     const open=(g.k in S.nopen)?S.nopen[g.k]:items.includes(S.view);
     h+=`<div class="ng"><button class="ngh" data-g="${g.k}" aria-expanded="${!!open}"><span><i class="ti ti-${g.i}"></i>${g.n}</span><i class="ti ti-chevron-${open?'down':'right'} chev"></i></button>${open?`<div class="ngi">${items.map(k=>navItem(k,'sub')).join('')}</div>`:''}</div>`;
   });
+  const others=[...new Set(Object.values(ROLES).flatMap(r=>r.views))].filter(v=>!can(v));
+  if(others.length){const oo=S.nopen.oth;
+    h+=`<div class="ng"><button class="ngh" data-g="oth" aria-expanded="${!!oo}" title="Screens for other roles. Click one to switch role."><span><i class="ti ti-lock-open"></i>Other roles</span><span class="cnt">${others.length}</span><i class="ti ti-chevron-${oo?'down':'right'} chev"></i></button>${oo?`<div class="ngi">${others.map(k=>{const r=Object.keys(ROLES).find(x=>ROLES[x].views.includes(k));return `<button class="sub" data-sw="${k}" data-r="${r}"><span><i class="ti ti-${ICON[k]}"></i>${lbl(k)}</span><span class="cnt">${r[0].toUpperCase()+r.slice(1)}</span></button>`}).join('')}</div>`:''}</div>`}
   S.lastView=S.view;
   const free=S.agents.filter(a=>a.status==='available').length,topen=S.nopen.team;
   h+=`<div class="ng team"><button class="ngh small" data-g="team" aria-expanded="${!!topen}"><span>Your team</span><span class="tsum"><span class="dot" style="background:${stDot.available}"></span>${free} free</span><i class="ti ti-chevron-${topen?'down':'right'} chev"></i></button>
@@ -785,6 +790,7 @@ function nav(){
   $('#nav').innerHTML=h;
 }
 $('#nav').addEventListener('click',e=>{
+  const sw=e.target.closest('[data-sw]');if(sw){S.role=sw.dataset.r;S.view=sw.dataset.sw;S.mon=null;S.nopen.oth=false;render();window.scrollTo(0,0);toast('Now viewing as '+ROLES[S.role].who.split(' (')[0]+' ('+S.role+')');return}
   const stg=e.target.closest('[data-stage]');if(stg){S.view='leads';S.filt=stg.dataset.stage;S.nopen.leads=true;render();window.scrollTo(0,0);return}
   const ch=e.target.closest('[data-ch]');if(ch){S.view='inbox';S.ch=ch.dataset.ch;const i=S.threads.findIndex(t=>S.ch==='All'||t.ch===S.ch);if(i>=0)S.sel.thread=i;render();return}
   const g=e.target.closest('[data-g]');
@@ -1602,6 +1608,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeEleme
 $('#b-reset').onclick=()=>{S=seed();toast('Demo reset');render()};
 
 /* ---------- ring sound ---------- */
+function themeBtn(){const d=document.documentElement.dataset.theme==='dark';$('#themebtn').innerHTML=`<i class="ti ti-${d?'sun':'moon'}"></i>`;$('#themebtn').title=d?'Switch to light mode':'Switch to dark mode'}
+$('#themebtn').onclick=()=>{const r=document.documentElement,d=r.dataset.theme!=='dark';r.dataset.theme=d?'dark':'light';try{localStorage.setItem('nosaTheme',r.dataset.theme)}catch(e){}themeBtn()};themeBtn();
 let AC=null,SND=true;try{SND=localStorage.getItem('nosaSnd')!=='0'}catch(e){}
 function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
 document.addEventListener('pointerdown',()=>{if(SND)ac()},{capture:true});
