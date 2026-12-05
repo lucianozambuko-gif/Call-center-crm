@@ -297,7 +297,7 @@ h1{font-size:20px}
 .ibx-comp{margin:10px 14px 14px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
 .ibx-comp:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 20%,transparent)}
 .ibx-comp textarea{width:100%;border:0;outline:0;resize:none;background:none;color:var(--ink);font:inherit;font-size:13.5px;padding:4px}
-.qrs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.qrs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:6px}
 .qr1{flex:none;border:1px solid var(--line);background:var(--line2);border-radius:99px;font-size:12px;padding:3px 10px;color:var(--ink)}
 .qr1:hover{border-color:var(--teal)}
 .ibx-info{border-left:1px solid var(--line);overflow:auto;padding:18px 16px}
@@ -311,9 +311,25 @@ h1{font-size:20px}
 .ncomp{display:flex;gap:4px;border:1px solid var(--line);border-radius:8px;padding:4px 4px 4px 10px;margin-top:8px}
 .ncomp input{flex:1;border:0;outline:0;background:none;color:var(--ink);font-size:13px;min-width:0}
 .ncomp button{border:0;background:none;color:var(--muted);width:28px;height:28px;border-radius:6px}.ncomp button:hover{color:var(--acc)}
+@media(max-width:1479px){body.phone-open .ibx,body.phone-open .ibx.noinfo{grid-template-columns:240px minmax(0,1fr)}body.phone-open .ibx-info{display:none}}
 @media(max-width:1180px){.ibx{grid-template-columns:250px minmax(0,1fr)}.ibx-info{display:none}.ibx.noinfo{grid-template-columns:250px minmax(0,1fr)}}
 @media(max-width:760px){.ibx{grid-template-columns:1fr;height:auto}.ibx-list{max-height:260px;border-right:0;border-bottom:1px solid var(--line)}.ibx-msgs{max-height:420px}
  .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto}.ng{display:contents}.ngi{flex-direction:row;margin:0;padding:0;border:0;flex:none}.ng.team{display:none}.ngh .chev{display:none}.nav button,.ngh{width:auto;flex:none;white-space:nowrap}}
+</style>
+<style>
+.legend{align-self:center;font-size:11.5px;color:var(--muted);display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.ab,.hb2{display:inline-flex;align-items:center;gap:3px;font-weight:500}
+.ab{color:light-dark(#6d28d9,#c4b5fd)}.hb2{color:var(--acc)}
+.ab i,.hb2 i{font-size:13px}
+.bub.out.auto .b{background:light-dark(#f5f3ff,#1e1533);border:1px dashed light-dark(#c4b5fd,#5b4b8a)}
+.bub .who{font-size:11.5px}
+.bbtns{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.bbtns span{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid light-dark(#ddd6fe,#4c3f75);border-radius:8px;padding:4px 8px;font-size:12.5px;color:light-dark(#5b21b6,#ddd6fe);background:light-dark(#fff,#140e22)}
+.bbtns span.picked{background:light-dark(#ede9fe,#3b2a66);font-weight:600}
+.hand{align-self:center;font-size:12px;color:var(--amber);background:var(--amber2);border-radius:99px;padding:3px 12px;margin:6px 0;display:flex;gap:4px;align-items:center}
+.ibx-row .st{display:inline-block;font-size:11px;font-weight:500;border-radius:5px;padding:0 6px;margin:2px 0}
+.st.need{background:var(--amber2);color:var(--amber)}.st.bot{background:light-dark(#f5f3ff,#1e1533);color:light-dark(#6d28d9,#c4b5fd)}
+.ibx-row .pv{font-size:13px;color:light-dark(#6d28d9,#c4b5fd);vertical-align:-2px;margin-right:2px}
 </style>
 <div id="spot"></div><div id="tip" role="dialog" aria-live="polite"></div><div id="hpop" role="tooltip"></div>
 <style>
@@ -503,10 +519,20 @@ function seed(){
   contacts[11].optout={t:new Date(now-2*86400e3),how:'replied STOP'};
   const queue=contacts.filter(c=>c.stage==='New'||c.stage==='Quote sent').slice(0,7).map((c,i)=>({cid:c.id,reason:c.stage==='New'?'New lead':'Quote follow-up',due:new Date(now.getTime()-ri(0,60)*60e3+(i>4?2*3600e3:0)),tries:0}));
   const threads=[
-    {cid:1,ch:'WhatsApp',unread:1,msgs:[{d:'in',x:'Hi, is the SAMTRAC classroom course in January still open?',t:new Date(now-50*60e3)}]},
+    {cid:1,ch:'WhatsApp',unread:1,msgs:(()=>{const m=(d,x,mins,o)=>({d,x,t:new Date(now-mins*60e3),...o}),A={auto:true};return [
+      m('in','Hi, is the SAMTRAC classroom course in January still open?',52),
+      m('out','Hi Bongani, thanks for contacting NOSA. How can we help today?',52,{...A,btns:['Course enquiry','Corporate or audits','Student support','Call me back'],pick:'Course enquiry'}),
+      m('in','Course enquiry',51),
+      m('out','Which course are you interested in?',51,{...A,btns:['SAMTRAC','NEBOSH','First Aid Level 1','Other compliance courses'],pick:'SAMTRAC'}),
+      m('in','SAMTRAC',51),
+      m('out','How would you like to study SAMTRAC?',51,{...A,btns:['Classroom','Webinar','E-learning'],pick:'Classroom'}),
+      m('in','Classroom',50),
+      m('out','Next SAMTRAC classroom dates (sample):\n• 18 January 2027\n• 8 February 2027\n\n📄 Pricelist and course outline attached (PDF).',50,{...A,btns:['Book a date','Speak to an agent'],pick:'Speak to an agent'}),
+      m('in','Speak to an agent',49),
+      m('out','Thanks! I\u2019m connecting you to an agent for "Speak to an agent". Average reply time is under 5 minutes.',49,{...A,handoff:true})]})()},
     {cid:4,ch:'Email',unread:0,msgs:[{d:'in',x:'Please send a quote for First Aid Level 1 for 12 staff.',t:new Date(now-3*3600e3)},{d:'out',x:'Quote attached. Valid for 30 days.',t:new Date(now-2*3600e3),a:'Sipho Dlamini'}]},
     {cid:9,ch:'SMS',unread:0,msgs:[{d:'out',x:'Reminder: your quote for Incident Investigation expires Friday. Reply YES to book.',t:new Date(now-26*3600e3),auto:true}]},
-    {cid:12,ch:'WhatsApp',unread:2,msgs:[{d:'in',x:'Good day, we need NEBOSH for 5 supervisors.',t:new Date(now-20*60e3)},{d:'in',x:'Can it be done on site in Rustenburg?',t:new Date(now-19*60e3)}]}
+    {cid:12,ch:'WhatsApp',unread:2,msgs:[{d:'in',x:'Good day, we need NEBOSH for 5 supervisors.',t:new Date(now-20*60e3)},{d:'in',x:'Can it be done on site in Rustenburg?',t:new Date(now-19*60e3)},{d:'out',x:'Thanks Thabo. Group and on-site training goes to our corporate team. An agent will reply within 5 minutes.',t:new Date(now-19*60e3),auto:true,handoff:true}]}
   ];
   const autos=[
     {id:'missed',on:true,n:'Missed call',tr:'Inbound call not answered',ac:['Send WhatsApp "Sorry we missed you" with menu','Create callback task','Add to dialer queue (due now)'],runs:6},
@@ -683,10 +709,10 @@ function vInbox(){
   const notes=ct?ct.timeline.filter(x=>x.k==='note'):[];
   return `<div class="ibx ${S.ibxInfo===false?'noinfo':''}">
    <section class="ibx-list"><div class="ibx-h"><b>${S.ch==='All'?'All chats':S.ch}</b><span class="muted small">${list.length}</span></div>
-    ${list.map(({t,i})=>{const c=C(t.cid),l=t.msgs[t.msgs.length-1];return `<button class="ibx-row ${t===cur?'on':''}" data-act="thread" data-i="${i}"><span class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}<i class="ti ti-${chIcon[t.ch]} chb"></i></span><span class="tx"><span class="r1"><b>${esc(c.name)}</b><time>${when(l.t)}</time></span><span class="r2"><span>${l.d==='out'?'You: ':''}${esc(l.x.split('\n')[0])}</span>${t.unread?`<span class="bdg">${t.unread}</span>`:''}</span></span></button>`}).join('')||'<p class="muted small" style="padding:16px">No chats here.</p>'}
+    ${list.map(({t,i})=>{const c=C(t.cid),l=t.msgs[t.msgs.length-1];return `<button class="ibx-row ${t===cur?'on':''}" data-act="thread" data-i="${i}"><span class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}<i class="ti ti-${chIcon[t.ch]} chb"></i></span><span class="tx"><span class="r1"><b>${esc(c.name)}</b><time>${when(l.t)}</time></span>${t.msgs.some(m=>m.handoff)&&l.d!=='out'||l.handoff?'<span class="st need">Needs an agent</span>':t.msgs.some(m=>m.auto)&&!t.msgs.some(m=>m.d==='out'&&!m.auto)?'<span class="st bot">Bot handled</span>':''}<span class="r2"><span>${l.d==='out'?(l.auto?'<i class="ti ti-robot pv"></i>':'You: '):''}${esc(l.x.split('\n')[0])}</span>${t.unread?`<span class="bdg">${t.unread}</span>`:''}</span></span></button>`}).join('')||'<p class="muted small" style="padding:16px">No chats here.</p>'}
    </section>
    <section class="ibx-chat">${cur?`<div class="ibx-h"><span class="av sm" style="background:${COLORS[ct.id%8]}">${ini(ct.name)}</span><b>${esc(ct.name)}</b><span class="tag">${cur.ch}</span>${ct.optout?'<span class="tag red">Opted out</span>':''}<span class="sp"></span><button class="btn s" data-act="callnow" data-id="${ct.id}" ${S.call||!isAgent()?'disabled':''}><i class="ti ti-phone"></i>Call</button><button class="btn s g" data-act="ibxinfo" aria-label="Toggle customer details"><i class="ti ti-layout-sidebar-right"></i></button></div>
-    <div class="ibx-msgs" id="ibxmsgs"><div class="day">Today</div>${cur.msgs.map(m=>`<div class="bub ${m.d}">${m.d==='out'?`<span class="who">${m.auto?'Automated':esc(m.a||'NOSA')}</span>`:''}<div class="b">${esc(m.x)}</div><time>${hm(m.t)}${m.d==='out'?' <i class="ti ti-checks"></i>':''}</time></div>`).join('')}</div>
+    <div class="ibx-msgs" id="ibxmsgs"><div class="day">Today</div>${cur.msgs.some(m=>m.auto)?`<div class="legend"><span class="ab"><i class="ti ti-robot"></i>Automated</span> sent by the system · <span class="hb2"><i class="ti ti-user"></i>Agent</span> typed by a person</div>`:''}${cur.msgs.map(m=>`<div class="bub ${m.d} ${m.auto?'auto':''}">${m.d==='out'?(m.auto?`<span class="who ab"><i class="ti ti-robot"></i>Automated${m.handoff?' · handed to an agent':''}</span>`:`<span class="who hb2"><i class="ti ti-user"></i>${esc(m.a||'Agent')}</span>`):''}<div class="b">${esc(m.x)}${m.btns?`<div class="bbtns">${m.btns.map(b=>`<span class="${m.pick===b?'picked':''}">${m.pick===b?'<i class="ti ti-check"></i>':''}${esc(b)}</span>`).join('')}</div>`:''}</div><time>${hm(m.t)}${m.d==='out'?' <i class="ti ti-checks"></i>':''}</time></div>${m.handoff?`<div class="hand"><i class="ti ti-arrow-down"></i> Handed to an agent. Reply below.</div>`:''}`).join('')}</div>
     <form id="reply" class="ibx-comp"><div class="qrs">${['I will send the pricelist now.','Our next SAMTRAC intake starts in January.','An agent will call you shortly.'].map(q=>`<button type="button" class="qr1" data-act="quick" data-x="${esc(q)}">${esc(q)}</button>`).join('')}</div>
      <textarea id="rtext" rows="2" placeholder="Reply on ${cur.ch}…"></textarea>
      <div class="row" style="gap:4px"><button type="button" class="btn s g" aria-label="Emoji (demo)"><i class="ti ti-mood-smile"></i></button><button type="button" class="btn s g" aria-label="Attach (demo)"><i class="ti ti-paperclip"></i></button>${cur.ch==='WhatsApp'?'<button type="button" class="btn s g" data-act="tplpick"><i class="ti ti-template"></i>Template</button>':''}<span class="sp"></span><button class="btn s p"><i class="ti ti-send"></i>Send</button></div></form>`:'<p class="muted" style="padding:24px">Pick a chat.</p>'}</section>
@@ -1057,12 +1083,13 @@ function phone(){
 }
 
 /* ---------- WhatsApp journey ---------- */
-function waOut(x,btns,auto=true,a,node){if(!document.body.classList.contains('phone-open'))S.phNew=(S.phNew||0)+1;S.wa.push({d:'out',x,btns,auto,a,node,t:new Date()});syncThread('out',x,auto,a);}
+function waOut(x,btns,auto=true,a,node){if(!document.body.classList.contains('phone-open'))S.phNew=(S.phNew||0)+1;S.wa.push({d:'out',x,btns,auto,a,node,t:new Date()});syncThread('out',x,auto,a,btns,/connecting you to an agent/i.test(x));}
 function waIn(x){S.wa.push({d:'in',x,t:new Date()});syncThread('in',x)}
-function syncThread(d,x,auto,a){
+function syncThread(d,x,auto,a,btns,handoff){
   let t=S.threads.find(t=>t.cid===0&&t.ch==='WhatsApp');
   if(!t){t={cid:0,ch:'WhatsApp',unread:0,msgs:[]};S.threads.unshift(t)}
-  t.msgs.push({d,x,t:new Date(),auto,a});if(d==='in'&&!(S.view==='inbox'&&S.threads[S.sel.thread]===t))t.unread++;
+  const prev=[...t.msgs].reverse().find(m=>m.btns&&!m.pick);if(d==='in'&&prev&&prev.btns.includes(x))prev.pick=x;
+  t.msgs.push({d,x,t:new Date(),auto,a,btns,handoff});if(d==='in'&&!(S.view==='inbox'&&S.threads[S.sel.thread]===t))t.unread++;
   tl(0,'wa',(d==='in'?'WhatsApp from customer: ':'WhatsApp sent: ')+x.split('\n')[0]);
 }
 const ACTIONS={'@agent':'Hand over to an agent','@callback':'Add to dialer callback queue','@book':'Save booking and schedule reminders','@end':'Say thanks and end'};
@@ -1346,7 +1373,7 @@ function leadForm(){
 }
 $('#b-call').onclick=()=>inbound(0);
 $('#b-rand').onclick=()=>inbound(ri(1,S.contacts.length-1));
-$('#b-wa').onclick=()=>{waIn('Hi, I would like information about your courses.');if(!S.waStep)setTimeout(()=>{startJourney('Hi! Thanks for messaging NOSA. How can we help today?');render()},700);render()};
+$('#b-wa').onclick=()=>{openPhone();waIn('Hi, I would like information about your courses.');if(!S.waStep)setTimeout(()=>{startJourney('Hi! Thanks for messaging NOSA. How can we help today?');render()},700);render()};
 $('#b-guide').onclick=()=>guide();
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='dpnum'){e.preventDefault();dpCall();return}if(e.key==='Enter'&&!e.shiftKey&&document.activeElement&&document.activeElement.id==='rtext'){e.preventDefault();$('#reply').requestSubmit();return}if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&can('leads')){e.preventDefault();$('#gsearch').focus()}});
 $('#b-reset').onclick=()=>{S=seed();toast('Demo reset');render()};
