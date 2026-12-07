@@ -144,7 +144,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v14 · 7 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v15 · 7 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -1268,6 +1268,9 @@ function tourShow(tries){
     tourNext();return}
   if(isMob()){const inSide=!!el.closest('.side');if(inSide!==document.body.classList.contains('nav-open')){setNav(inSide);setTimeout(()=>{if(TOUR)place()},260)}}
   el.scrollIntoView({block:'center',behavior:'instant'});
+  if(innerWidth<1480){const pw=$('.phonewrap'),inPh=pw&&pw.contains(el),po=document.body.classList.contains('phone-open');
+    if(inPh&&!po){openPhone();render();setTimeout(()=>{if(TOUR)tourShow(1)},280);return}
+    if(!inPh&&po&&pw){const r=el.getBoundingClientRect(),q=pw.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top){document.body.classList.remove('phone-open');setTimeout(()=>{if(TOUR)place()},280)}}}
   requestAnimationFrame(place);
 }
 function place(){
