@@ -134,7 +134,8 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
 
 <div class="demo">Demo prepared by Cloud Uko for NOSA. All calls, people and messages are simulated sample data. No real calls or messages are made.</div>
 <div class="app">
-  <aside class="side">
+  <aside class="side" id="sidenav" aria-label="Menu">
+    <button class="btn s g navx" id="navx" aria-label="Close menu"><i class="ti ti-x"></i></button>
     <div class="brand"><span class="lg"><i class="ti ti-headset"></i></span><span>NOSA<small>Contact centre</small></span></div>
     <nav class="nav" id="nav" aria-label="Main menu"></nav>
     <div class="me">
@@ -143,13 +144,17 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v13 · 5 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v14 · 7 Dec 2026</p>
   </aside>
+  <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
   <header class="top">
+    <button class="btn s menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidenav"><i class="ti ti-menu-2"></i></button>
     <div class="crumb" id="crumb"></div>
+    <b class="mtitle" id="mtitle"></b>
     <span class="sp"></span>
     <label class="search" id="searchbox"><i class="ti ti-search"></i><input id="gsearch" placeholder="Search customers" autocomplete="off" aria-label="Search customers"><kbd>/</kbd></label>
+    <button class="btn s searchbtn" id="searchbtn" aria-label="Search customers" aria-expanded="false"><i class="ti ti-search"></i></button>
     <button class="btn s" id="themebtn" title="Switch light or dark mode" aria-label="Switch light or dark mode"><i class="ti ti-moon"></i></button>
     <button class="btn s" data-act="help" title="Help: tours and walkthroughs"><i class="ti ti-help"></i><span class="hl">Help</span></button>
     <span class="livebadge"><i></i>Live</span>
@@ -161,15 +166,15 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
   </div>
   <div class="bar" id="demobar" role="toolbar" aria-label="Demo controls">
     <b>Demo</b>
-    <button class="btn p" id="b-call"><i class="ti ti-phone-incoming"></i>Call in as customer</button>
-    <button class="btn" id="b-rand"><i class="ti ti-arrows-shuffle"></i>Random call</button>
-    <button class="btn" id="b-wa"><i class="ti ti-brand-whatsapp"></i>Customer WhatsApps</button>
+    <button class="btn p" id="b-call" title="Call in as customer"><i class="ti ti-phone-incoming"></i>Call in as customer</button>
+    <button class="btn" id="b-rand" title="Random call"><i class="ti ti-arrows-shuffle"></i>Random call</button>
+    <button class="btn" id="b-wa" title="Customer WhatsApps"><i class="ti ti-brand-whatsapp"></i>Customer WhatsApps</button>
     <span class="dsep"></span>
-    <button class="btn" id="b-run"><i class="ti ti-player-play"></i>Watch it run</button>
+    <button class="btn" id="b-run" title="Watch it run"><i class="ti ti-player-play"></i>Watch it run</button>
     <button class="btn" id="b-snd" aria-label="Sound on" title="Ring sound on/off"><i class="ti ti-volume"></i></button>
     <span class="dsep"></span>
-    <button class="btn" id="b-phone" data-act="phopen"><i class="ti ti-device-mobile"></i>Phone <span class="bdg" id="phnew" hidden></span></button>
-    <button class="btn" id="b-guide"><i class="ti ti-list-check"></i>Guide <span class="gp" id="gprog">0/7</span></button>
+    <button class="btn" id="b-phone" title="Phone" data-act="phopen"><i class="ti ti-device-mobile"></i>Phone <span class="bdg" id="phnew" hidden></span></button>
+    <button class="btn" id="b-guide" title="Guide"><i class="ti ti-list-check"></i>Guide <span class="gp" id="gprog">0/7</span></button>
     <button class="btn" id="b-reset" title="Reset demo" aria-label="Reset demo"><i class="ti ti-refresh"></i></button>
   </div>
   <style>
@@ -599,6 +604,46 @@ body.phone-open #b-phone{background:#27272a}
  #demobar{left:8px;right:8px;transform:none;max-width:none;bottom:8px}#demobar b{display:none}
  .main{padding-bottom:110px}.toast{top:auto;bottom:76px;right:8px;left:8px;width:auto}}
 @media(max-width:600px){.phonewrap{bottom:0}}
+
+/* ── mobile: hamburger drawer ── */
+.menubtn,.searchbtn,.navx,.navov,.mtitle{display:none}
+@media(max-width:760px){
+ .demo{font-size:11px;padding:4px 12px;line-height:1.35}
+ .side{position:fixed!important;inset:0 auto 0 0;z-index:56;width:min(300px,86vw);height:100dvh!important;overflow-y:auto;flex-direction:column!important;flex-wrap:nowrap!important;padding:14px 12px 16px!important;border-right:1px solid var(--line)!important;border-bottom:0!important;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility .22s;box-shadow:0 0 40px #0000004d;overscroll-behavior:contain}
+ body.nav-open .side{transform:none;visibility:visible}
+ .navov{display:block;position:fixed;inset:0;z-index:55;background:#09090b80;opacity:0;pointer-events:none;transition:opacity .22s}
+ body.nav-open .navov{opacity:1;pointer-events:auto}
+ body.nav-open{overflow:hidden}
+ .navx{display:grid;place-items:center;position:absolute;top:12px;right:10px;width:36px;height:36px;padding:0}
+ .navx i{font-size:20px}
+ .side .brand{order:0;width:auto;padding:4px 44px 14px 6px}
+ .side .navlab{display:block}
+ .side .nav{order:1;display:block!important;overflow:visible!important;width:auto!important}
+ .side .nav button{width:100%!important;min-height:44px;font-size:15px;white-space:normal}
+ .side .me{order:2;margin:14px 0 0!important;display:flex!important;flex-direction:column}
+ .side .me .mehead,.side .me .melab{display:flex}
+ .side .me #whoami{display:block}
+ .side .me select{min-height:42px;font-size:15px}
+ .side .by{order:3;display:block}
+ .top{position:sticky!important;top:0;height:56px!important;padding:0 10px!important;gap:6px;flex-wrap:wrap}
+ .menubtn{display:grid;place-items:center;width:42px;height:42px;padding:0}
+ .menubtn i,.searchbtn i{font-size:21px}
+ .mtitle{display:block;flex:1;min-width:0;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .top>.sp{display:none}
+ .searchbtn{display:grid;place-items:center;width:42px;height:42px;padding:0}
+ #themebtn,.top [data-act=help]{width:42px;height:42px;padding:0;justify-content:center}
+ .top .search{display:none!important;order:9;width:100%!important;height:42px;margin:0 0 10px}
+ body.search-open .top{height:auto!important}
+ body.search-open .top .search{display:flex!important}
+ body.search-open .top .search kbd{display:none}
+ .main{padding-top:16px}
+ #demobar .btn:not(.p){font-size:0;gap:0;min-width:42px;min-height:42px;justify-content:center}
+ #demobar .btn:not(.p) i{font-size:20px}
+ #demobar .btn.p{min-height:42px}
+ #demobar .dsep{margin:0 2px}
+ #demobar{justify-content:space-between}
+}
+@media(max-width:380px){#demobar .btn.p{font-size:0;gap:0;min-width:42px}#demobar .btn.p i{font-size:20px}}
 </style>
 
 <script>
@@ -795,6 +840,17 @@ function nav(){
    ${topen?`<div class="ngi">${S.agents.map(a=>`<div class="tm"><span class="av" style="background:${a.color}">${ini(a.name)}<i style="background:${stDot[a.status]}"></i></span><span>${esc(a.name)}</span></div>`).join('')}</div>`:''}</div>`;
   $('#nav').innerHTML=h;
 }
+
+/* mobile hamburger drawer */
+const isMob=()=>matchMedia('(max-width:760px)').matches;
+function setNav(o){document.body.classList.toggle('nav-open',!!o);$('#menubtn').setAttribute('aria-expanded',!!o);$('#menubtn').setAttribute('aria-label',o?'Close menu':'Open menu');if(o)setTimeout(()=>{const f=$('#nav button.on')||$('#nav button');if(f&&isMob())f.focus({preventScroll:true})},230)}
+$('#menubtn').addEventListener('click',()=>setNav(!document.body.classList.contains('nav-open')));
+$('#navx').addEventListener('click',()=>{setNav(false);$('#menubtn').focus()});
+$('#navov').addEventListener('click',()=>setNav(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open')&&!TOUR){setNav(false);$('#menubtn').focus()}});
+$('#nav').addEventListener('click',e=>{if(isMob()&&e.target.closest('[data-v],[data-ch],[data-stage],[data-sw]'))setNav(false)});
+$('#searchbtn').addEventListener('click',()=>{const o=document.body.classList.toggle('search-open');$('#searchbtn').setAttribute('aria-expanded',o);if(o)$('#gsearch').focus()});
+addEventListener('resize',()=>{if(!isMob()&&document.body.classList.contains('nav-open'))setNav(false)});
 $('#nav').addEventListener('click',e=>{
   const sw=e.target.closest('[data-sw]');if(sw){S.role=sw.dataset.r;S.view=sw.dataset.sw;S.mon=null;S.nopen.oth=false;render();window.scrollTo(0,0);toast('Now viewing as '+ROLES[S.role].who.split(' (')[0]+' ('+S.role+')');return}
   const stg=e.target.closest('[data-stage]');if(stg){S.view='leads';S.filt=stg.dataset.stage;S.nopen.leads=true;render();window.scrollTo(0,0);return}
@@ -1210,6 +1266,7 @@ function tourShow(tries){
     if(TOUR.walk&&(tries||0)<6){$('#spot').style.display='none';$('#tip').style.display='none';setTimeout(()=>tourShow((tries||0)+1),200);return}
     if(TOUR.walk&&st.go&&!st._g){st._g=1;st.go();setTimeout(()=>tourShow(),300);return}
     tourNext();return}
+  if(isMob()){const inSide=!!el.closest('.side');if(inSide!==document.body.classList.contains('nav-open')){setNav(inSide);setTimeout(()=>{if(TOUR)place()},260)}}
   el.scrollIntoView({block:'center',behavior:'instant'});
   requestAnimationFrame(place);
 }
@@ -1234,7 +1291,7 @@ function place(){
 }
 addEventListener('scroll',()=>{if(TOUR)place()},{passive:true});
 function tourNext(){if(!TOUR)return;TOUR.i++;if(TOUR.i>=TOUR.steps.length)tourEnd();else tourShow()}
-function tourEnd(){if(TOUR&&TOUR.walk&&TOUR.i>=TOUR.steps.length)toast('✓ '+WALKS[TOUR.walk].n+' walkthrough finished');TOUR=null;$('#spot').style.display='none';$('#tip').style.display='none'}
+function tourEnd(){if(isMob())setNav(false);if(TOUR&&TOUR.walk&&TOUR.i>=TOUR.steps.length)toast('✓ '+WALKS[TOUR.walk].n+' walkthrough finished');TOUR=null;$('#spot').style.display='none';$('#tip').style.display='none'}
 addEventListener('resize',()=>{if(TOUR)place()});
 setInterval(()=>{if(!TOUR||!TOUR.walk)return;const st=TOUR.steps[TOUR.i];if(st.until&&!st._w&&st.until()){st._w=true;setTimeout(()=>{if(TOUR&&TOUR.steps[TOUR.i]===st)tourNext()},450);place();return}if(pick(st.sel))place()},300);
 addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape')tourEnd();if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();tourNext()}if(e.key==='ArrowLeft'&&TOUR.i){TOUR.i--;tourShow()}});
@@ -1571,7 +1628,7 @@ function render(){
   nav();$('#callbox').innerHTML=isAgent()?callBox():S.role==='supervisor'&&S.mon?monBox():(S.call&&S.call.agent===0&&S.call.stage!=='ivr'?`<div class="bar"><span class="tag amb">Call for Thandi</span><span class="small">${esc(C(S.call.cid).name)} is ${S.call.stage==='ringing'?'ringing':'on a call'}. Switch to the agent view to handle it.</span><span class="sp"></span><button class="btn s p" data-act="toagent">Agent view</button></div>`:'');
   {const b=$('#phnew');b.hidden=!S.phNew;b.textContent=S.phNew||''}
   $('#whoami').innerHTML=`<b>${esc(ROLES[S.role].who)}</b><span>${esc(ROLES[S.role].title.split(' · ')[0])}</span>`;$('#avt').textContent=ini(ROLES[S.role].who);
-  $('#crumb').innerHTML=`<span>${esc(ROLES[S.role].title.split(' · ')[0])}</span><i class="ti ti-chevron-right"></i><b>${esc((VIEWS.find(v=>v[0]===S.view)||['',''])[1])}</b>`;
+  $('#mtitle').textContent=(VIEWS.find(v=>v[0]===S.view)||['',''])[1];$('#crumb').innerHTML=`<span>${esc(ROLES[S.role].title.split(' · ')[0])}</span><i class="ti ti-chevron-right"></i><b>${esc((VIEWS.find(v=>v[0]===S.view)||['',''])[1])}</b>`;
   $('#searchbox').style.display=can('leads')?'':'none';$('#rolesel').value=S.role;$('#mystatus').style.display=isAgent()?'':'none';$('#view').innerHTML=VFN[S.view]();phone();
   $('#mystatus').value=A(0).status==='break'?'break':'available';
   $('#mystatus').disabled=!!S.call;
