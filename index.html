@@ -144,7 +144,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v15 · 7 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v16 · 7 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -1267,7 +1267,7 @@ function tourShow(tries){
     if(TOUR.walk&&st.go&&!st._g){st._g=1;st.go();setTimeout(()=>tourShow(),300);return}
     tourNext();return}
   if(isMob()){const inSide=!!el.closest('.side');if(inSide!==document.body.classList.contains('nav-open')){setNav(inSide);setTimeout(()=>{if(TOUR)place()},260)}}
-  el.scrollIntoView({block:'center',behavior:'instant'});
+  st._sc=0;if(!isMob())el.scrollIntoView({block:'center',behavior:'instant'});
   if(innerWidth<1480){const pw=$('.phonewrap'),inPh=pw&&pw.contains(el),po=document.body.classList.contains('phone-open');
     if(inPh&&!po){openPhone();render();setTimeout(()=>{if(TOUR)tourShow(1)},280);return}
     if(!inPh&&po&&pw){const r=el.getBoundingClientRect(),q=pw.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top){document.body.classList.remove('phone-open');setTimeout(()=>{if(TOUR)place()},280)}}}
@@ -1275,14 +1275,30 @@ function tourShow(tries){
 }
 function place(){
   if(!TOUR)return;const st=TOUR.steps[TOUR.i],el=pick(st.sel);if(!el)return;
+  const mob=isMob(),pw=$('.phonewrap');
+  if(innerWidth<1480&&pw&&!pw.contains(el)&&document.body.classList.contains('phone-open')){const a=el.getBoundingClientRect(),q=pw.getBoundingClientRect();if(a.left<q.right&&a.right>q.left&&a.top<q.bottom&&a.bottom>q.top)document.body.classList.remove('phone-open')}
   {
-    const r=el.getBoundingClientRect(),pad=6,sp=$('#spot'),tp=$('#tip');
+    let r=el.getBoundingClientRect(),pad=6,sp=$('#spot'),tp=$('#tip');
     sp.style.cssText=`display:block;left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
     if(TOUR.walk){const w=WALKS[TOUR.walk],act=st.until&&!st.until();tp.classList.add('walk');
       tp.innerHTML=`<div class="wtop"><span class="tag ${w.c}" style="background:var(--cb);color:var(--c)">${esc(w.n)}</span><span class="small muted">${esc(st.ch||'')}</span><span class="sp"></span><span class="small muted">${TOUR.i+1}/${TOUR.steps.length}</span></div><div class="gtrack" style="margin:8px 0"><i style="width:${(TOUR.i+1)/TOUR.steps.length*100}%"></i></div><b>${esc(st.t)}</b><p>${esc(st.x)}</p>${act?'<div class="yt"><i class="ti ti-hand-finger"></i>Your turn: click the highlighted part</div>':''}<div class="row" style="gap:6px">${TOUR.i?'<button class="btn s" data-act="tprev">Back</button>':''}<span class="sp"></span><button class="btn s g" data-act="tend">Close</button>${act?'<button class="btn s p" data-act="tdo">Do it for me</button>':`<button class="btn s p" data-act="tnext">${TOUR.i===TOUR.steps.length-1?'Finish':'Next'}</button>`}</div>`;}
     else{tp.classList.remove('walk');
     tp.innerHTML=`<div class="row" style="gap:6px"><b>${esc(st.t)}</b><span class="sp"></span><span class="small muted">${TOUR.i+1}/${TOUR.steps.length}</span></div><p>${esc(st.x)}</p><div class="row" style="gap:6px">${TOUR.i?'<button class="btn s" data-act="tprev">Back</button>':''}<span class="sp"></span><button class="btn s g" data-act="tend">Close</button><button class="btn s p" data-act="tnext">${TOUR.i===TOUR.steps.length-1?'Done':'Next'}</button></div>`;}
+    tp.style.width=mob?(innerWidth-24)+'px':'';
     tp.style.display='block';const tw=tp.offsetWidth,th=tp.offsetHeight;
+    if(mob){
+      const tb=$('.top').getBoundingClientRect(),db=$('#demobar').getBoundingClientRect();
+      const fixedCtx=!!el.closest('.phonewrap,#demobar,.side,.ov,.toast,.top');
+      const hi=Math.max(tb.bottom,0)+10,lo=(db.top>0&&!el.closest('#demobar')?db.top:innerHeight)-10;
+      if(!fixedCtx&&!st._sc){st._sc=1;const want=(r.height+th+24<=lo-hi)?hi+6:hi;window.scrollBy(0,r.top-want);r=el.getBoundingClientRect();sp.style.cssText=`display:block;left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`}
+      const lo2=el.closest('#demobar')?r.top-10:lo,below=lo2-r.bottom-pad,above=r.top-pad-hi;
+      let top;
+      if(below>=th+12)top=r.bottom+pad+12;
+      else if(above>=th+12)top=r.top-pad-12-th;
+      else top=(el.closest('.phonewrap')||r.top<hi-4)?hi:Math.max(hi,lo2-th);
+      tp.style.left='12px';tp.style.top=Math.max(8,top)+'px';
+      return;
+    }
     const cl=(v,a,b)=>Math.min(Math.max(v,a),b);
     let left=cl(r.left+r.width/2-tw/2,12,innerWidth-tw-12),top;
     if(r.bottom+14+th<innerHeight-12)top=r.bottom+14;
@@ -1294,7 +1310,7 @@ function place(){
 }
 addEventListener('scroll',()=>{if(TOUR)place()},{passive:true});
 function tourNext(){if(!TOUR)return;TOUR.i++;if(TOUR.i>=TOUR.steps.length)tourEnd();else tourShow()}
-function tourEnd(){if(isMob())setNav(false);if(TOUR&&TOUR.walk&&TOUR.i>=TOUR.steps.length)toast('✓ '+WALKS[TOUR.walk].n+' walkthrough finished');TOUR=null;$('#spot').style.display='none';$('#tip').style.display='none'}
+function tourEnd(){if(isMob())setNav(false);$('#tip').style.width='';if(TOUR&&TOUR.walk&&TOUR.i>=TOUR.steps.length)toast('✓ '+WALKS[TOUR.walk].n+' walkthrough finished');TOUR=null;$('#spot').style.display='none';$('#tip').style.display='none'}
 addEventListener('resize',()=>{if(TOUR)place()});
 setInterval(()=>{if(!TOUR||!TOUR.walk)return;const st=TOUR.steps[TOUR.i];if(st.until&&!st._w&&st.until()){st._w=true;setTimeout(()=>{if(TOUR&&TOUR.steps[TOUR.i]===st)tourNext()},450);place();return}if(pick(st.sel))place()},300);
 addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape')tourEnd();if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();tourNext()}if(e.key==='ArrowLeft'&&TOUR.i){TOUR.i--;tourShow()}});
