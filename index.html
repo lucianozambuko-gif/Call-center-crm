@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v28 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v29 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -716,6 +716,20 @@ details.card summary{cursor:pointer}
 .printhead{display:none}
 @media(max-width:900px){.cw,.tc{grid-template-columns:1fr}.cw-list{max-height:none;border-right:0}.cw{min-height:0}.cw-row{position:relative}.cw-chev{align-self:center;font-size:18px;color:var(--muted);flex:none}.cw-drop{padding:14px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line);background:var(--panel);box-shadow:inset 3px 0 0 var(--teal)}.cw-drop .cw-acts .btn{flex:1 1 auto}.cw-drop .cw-head>.av,.cw-drop .cw-head .tx{display:none}.cw-drop .cw-head{justify-content:flex-end}.cw-drop .bio dl{grid-template-columns:1fr 1fr;gap:10px 12px}.cw-drop .psteps{gap:4px}.cw-drop .pln{min-width:6px}.cw-drop .comms{max-height:60vh}}
 @media print{.side,.top,#demobar,.phonewrap,#callbox,.noprint,.toast,#hpop,.btn,.seg,.notice{display:none!important}.app{display:block}.main{padding:0}.printhead{display:block;margin-bottom:12px}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
+
+/* clear dropdowns in the menu (desktop + phone drawer) */
+.ngh[aria-expanded=true]{color:var(--ink);font-weight:600}
+.ngh .chev{transition:transform .15s}
+.ngi .sub{color:var(--muted)}.ngi .sub.on{color:var(--ink);background:var(--teal2)}
+@media(max-width:760px){
+ .side .ng{display:block!important}
+ .side .ngh{width:100%!important;min-height:46px;font-size:15px}
+ .side .ngh .chev{display:inline-block!important;font-size:18px;opacity:.8;margin-left:8px}
+ .side .ngi{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:2px;margin:2px 0 8px 22px!important;padding:2px 0 2px 12px!important;border-left:2px solid var(--line)!important;flex:none}
+ .side .ngi .sub{width:100%!important;min-height:40px!important;font-size:14px!important;padding:6px 10px!important}
+ .side .ngi .ngsep{padding:10px 10px 2px}
+ .side .ng.team{display:none}
+}
 </style>
 
 <script>
