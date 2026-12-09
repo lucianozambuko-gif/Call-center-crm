@@ -148,7 +148,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v30 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v31 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -379,6 +379,12 @@ h1{font-size:20px}
 .alist{display:flex;flex-direction:column}
 .arow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line2)}
 .arow:last-child{border-bottom:0}
+.arow.sel{grid-template-columns:auto minmax(0,1fr) auto auto auto;cursor:pointer;border-radius:10px;padding-left:8px;padding-right:8px}.arow.sel:hover{background:var(--line2)}.arow.sel.open{background:var(--teal2);border-bottom-color:transparent}.arow.sel:focus-visible{outline:2px solid var(--teal);outline-offset:1px}.dchev{color:var(--muted);font-size:16px}
+.dpanel{margin:4px 0 12px 22px;padding:12px 14px;border-left:3px solid var(--teal);background:var(--panel);border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.dnow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dnow .tx{flex:1;min-width:180px;line-height:1.35}.dnow .tx b{display:block;font-weight:600}.dnow .tx span{font-size:12.5px;color:var(--muted)}.dnow.live{background:light-dark(#fef2f2,#2a0e10);border-radius:8px;padding:10px 12px}
+.dstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.dstats div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.dstats span{display:block;font-size:11.5px;color:var(--muted)}.dstats b{font-size:17px;font-weight:600}
+.dcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.dl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}.dli{display:flex;gap:8px;font-size:13px;padding:3px 0}.dli time{color:var(--muted);flex:none;min-width:44px;font-size:12px;padding-top:1px}
+@media(max-width:600px){.dpanel{margin-left:0}.dstats{grid-template-columns:repeat(2,minmax(0,1fr))}.dcols{grid-template-columns:1fr}.arow.sel{grid-template-columns:auto minmax(0,1fr) auto}.arow.sel .pill,.arow.sel .btn{grid-column:2/3;justify-self:start}.arow.sel .dchev{grid-row:1;grid-column:3}}
 .arow .tx{line-height:1.3}.arow .tx b{display:block;font-weight:500}.arow .tx span{font-size:12px;color:var(--muted)}
 .lsp{width:84px}
 .av[class*=ring-]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--rc)}
@@ -939,6 +945,7 @@ function setNav(o){document.body.classList.toggle('nav-open',!!o);$('#menubtn').
 $('#menubtn').addEventListener('click',()=>setNav(!document.body.classList.contains('nav-open')));
 $('#navx').addEventListener('click',()=>{setNav(false);$('#menubtn').focus()});
 $('#navov').addEventListener('click',()=>setNav(false));
+addEventListener('keydown',e=>{const r=document.activeElement;if((e.key==='Enter'||e.key===' ')&&r&&r.classList&&r.classList.contains('arow')&&r.dataset.act==='dsel'){e.preventDefault();r.click()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open')&&!TOUR){setNav(false);$('#menubtn').focus()}});
 $('#nav').addEventListener('click',e=>{if(isMob()&&e.target.closest('[data-v],[data-ch],[data-stage],[data-sw]'))setNav(false)});
 $('#searchbtn').addEventListener('click',()=>{const o=document.body.classList.toggle('search-open');$('#searchbtn').setAttribute('aria-expanded',o);if(o)$('#gsearch').focus()});
@@ -970,11 +977,35 @@ function vDashboard(){
   </div></div>`:''}
   <div class="grid split wide">
    <div class="card"><h2>Agents</h2>${(()=>{const ks=['on_call','wrap','available','break'],tot=S.agents.length;return `<div class="sbar">${ks.map(k=>{const n=S.agents.filter(a=>a.status===k||(k==='wrap'&&a.status==='ringing')).length;return n?`<i class="b-${k}" style="flex:${n}"></i>`:''}).join('')}</div><div class="slegend">${ks.map(k=>{const n=S.agents.filter(a=>a.status===k||(k==='wrap'&&a.status==='ringing')).length;return `<span><i class="b-${k}"></i>${stTag[k][1]} <b>${n}</b></span>`}).join('')}</div>`})()}
-    <div class="alist">${[...S.agents].filter(a=>!a.off).sort((a,b)=>['on_call','ringing','wrap','available','break'].indexOf(a.status)-['on_call','ringing','wrap','available','break'].indexOf(b.status)).map(a=>`<div class="arow"><span class="av ring-${a.status}" style="background:${a.color}">${ini(a.name)}</span><span class="tx"><b>${esc(a.name)}${a.id===0?' <span class="muted">(you)</span>':''}</b><span>${a.lang.join(' · ')}</span></span><span class="sp-${a.status} pill">${stTag[a.status][1]}<em>${dur((Date.now()-a.since)/1000)}</em></span>${S.role==='supervisor'?(a.status==='on_call'&&a.id!==0?`<button class="btn s" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen</button>`:'<span class="lsp"></span>'):''}</div>`).join('')}</div></div>
+    <div class="alist">${[...S.agents].filter(a=>!a.off).sort((a,b)=>['on_call','ringing','wrap','available','break'].indexOf(a.status)-['on_call','ringing','wrap','available','break'].indexOf(b.status)).map(a=>{const op=S.sel.dag===a.id;return `<div class="arow sel ${op?'open':''}" data-act="dsel" data-id="${a.id}" role="button" tabindex="0" aria-expanded="${op}" title="See what ${esc(a.name.split(' ')[0])} is doing"><span class="av ring-${a.status}" style="background:${a.color}">${ini(a.name)}</span><span class="tx"><b>${esc(a.name)}${a.id===0?' <span class="muted">(you)</span>':''}</b><span>${esc(aNowLine(a))}</span></span><span class="sp-${a.status} pill">${stTag[a.status][1]}<em>${dur((Date.now()-a.since)/1000)}</em></span>${['supervisor','manager','admin'].includes(S.role)&&a.status==='on_call'&&a.id!==0&&!op?`<button class="btn s" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen</button>`:''}<i class="ti ti-chevron-${op?'up':'down'} dchev" aria-hidden="true"></i></div>${op?aPanel(a):''}`}).join('')}</div></div>
    <div class="card"><h2>Live activity</h2><div class="act">${S.feed.length?S.feed.map(f=>{const [ic,c]=fIcon(f);return `<div class="ev"><span class="ei ${c}"><i class="ti ti-${ic}"></i></span><span class="et">${esc(f.x)}</span><time>${hm(f.t)}</time></div>`}).join(''):'<div class="empty" style="border:0;padding:8px 0"><i class="ti ti-activity"></i><div>Nothing yet. Use the demo bar at the bottom and events appear here live.</div></div>'}</div></div>
   </div>
   ${more?`<div class="card"><h2>Missed calls by hour</h2>${hourBars()}</div>`:''}`;
 }
+/* ---------- dashboard: click an agent to see what they are doing ---------- */
+function aNow(a){
+  if(a.id===0&&S.call&&S.call.cid!=null&&!S.call.mgr){a.cur=S.call.cid;a.curSince=a.since}
+  if(['on_call','ringing'].includes(a.status)){if(a.cur==null||a.curSince!==a.since){const own=S.contacts.filter(c=>c.owner===a.id),pool=own.length?own:S.contacts;a.cur=pool[Math.floor(a.since/1000)%pool.length].id;a.curSince=a.since}return C(a.cur)}
+  return null}
+const aLast=a=>allCalls().filter(c=>c.agent===a.id&&c.secs).sort((x,y)=>y.t-x.t)[0];
+function aNowLine(a){const c=aNow(a),l=aLast(a);
+  if(a.status==='on_call')return 'Talking to '+c.name;
+  if(a.status==='ringing')return 'Phone ringing: '+c.name;
+  if(a.status==='wrap')return l?'Writing notes: '+C(l.cid).name:'Writing call notes';
+  if(a.status==='break')return 'On break';
+  return l?'Waiting for a call · last one '+ago(l.t):'Waiting for a call'}
+function aPanel(a){
+  const c=aNow(a),l=aLast(a),st=aStats(a,'day'),boss=['supervisor','manager','admin'].includes(S.role);
+  const feed=S.feed.filter(f=>f.x.includes(a.name)).slice(0,4);
+  const due=x=>x.sched&&!x.sched.done?x.sched.t:x.follow,nx=S.contacts.filter(x=>x.owner===a.id&&due(x)).sort((x,y)=>due(x)-due(y))[0];
+  const pend=S.quotes.filter(q=>q.agent===a.id&&q.status==='Pending approval').length,mins=st.mins;
+  const now=a.status==='on_call'||a.status==='ringing'?`<div class="dnow live"><span class="rec">${a.status==='ringing'?'Ringing':'Live call'}</span><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.company||c.type)} · ${esc(c.course)} · ${esc(c.lang)} · ${dur((Date.now()-a.since)/1000)}</span></div><div class="row" style="gap:6px;flex-wrap:wrap">${boss&&a.status==='on_call'&&a.id!==0?`<button class="btn s p" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen in</button>`:''}<button class="btn s" data-act="qopen" data-id="${c.id}"><i class="ti ti-user"></i>Open customer</button></div></div>`
+   :`<div class="dnow"><span class="ico ${a.status==='wrap'?'c-amber':a.status==='break'?'c-slate':'c-green'}"><i class="ti ti-${a.status==='wrap'?'notes':a.status==='break'?'coffee':'phone-check'}"></i></span><div class="tx"><b>${a.status==='wrap'?'Writing notes after a call':a.status==='break'?'On break':'Free to take the next call'}</b><span>${l?`Last call: ${esc(C(l.cid).name)} · ${dur(l.secs)} · ${esc(l.out)} · ${ago(l.t)}`:'No calls yet today'}</span></div>${l?`<button class="btn s" data-act="qopen" data-id="${l.cid}"><i class="ti ti-user"></i>Open customer</button>`:''}</div>`;
+  return `<div class="dpanel" aria-label="What ${esc(a.name)} is doing">${now}
+   <div class="dstats">${[['Calls today',st.calls],['Talk time',mins+' min'],['Quotes',st.quotes],['Booked',st.booked+st.paid]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>
+   <div class="dcols"><div><div class="dl">Latest</div>${(()=>{const it=[...feed.map(f=>({t:f.t,x:f.x.replace(a.name+' ','')})),...allCalls().filter(k=>k.agent===a.id).sort((x,y)=>y.t-x.t).slice(0,4).map(k=>({t:k.t,x:(k.dir==='in'?'Took a call from ':'Called ')+C(k.cid).name+(k.secs?' · '+dur(k.secs):'')+' · '+k.out}))].sort((x,y)=>y.t-x.t).slice(0,4);return it.map(f=>`<div class="dli"><time>${hm(f.t)}</time><span>${esc(f.x)}</span></div>`).join('')||'<p class="small muted" style="margin:0">Nothing yet today.</p>'})()}</div>
+   <div><div class="dl">Next up</div>${nx?`<div class="dli"><time>${dshort(due(nx))} ${hm(due(nx))}</time><span>Call ${esc(nx.name)}${due(nx)<new Date()?' <span class="tag red">Overdue</span>':''}</span></div>`:'<p class="small muted" style="margin:0">No follow-ups booked.</p>'}${pend?`<div class="dli"><time>Quotes</time><span>${pend} waiting for approval</span></div>`:''}</div></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn s" data-act="agent" data-id="${a.id}"><i class="ti ti-user"></i>Full agent page</button>${a.id!==0&&S.role!=='manager'?`<button class="btn s" data-act="tchat" data-id="${a.id}"><i class="ti ti-messages"></i>Message</button>`:''}</div></div>`}
 function hourBars(){
   const h={};for(let i=8;i<=17;i++)h[i]=0;
   S.calls.filter(c=>c.out==='Missed').forEach(c=>{const k=c.t.getHours();if(k in h)h[k]++});
@@ -1712,7 +1743,7 @@ function ivrKey(k){
   c.agent=r.agent;c.why=r.why;
   log(ct.name+' pressed '+k+' ('+QUEUES[k].n+'). Routed to '+A(r.agent).name+'.');
   if(r.agent!==0){
-    const a=A(r.agent);a.status='on_call';a.since=Date.now();toast('Call routed to '+a.name+': '+r.why.slice(-2).join(', '));
+    const a=A(r.agent);a.status='on_call';a.since=Date.now();a.cur=c.cid;a.curSince=a.since;toast('Call routed to '+a.name+': '+r.why.slice(-2).join(', '));
     const secs=ri(60,200),cid=c.cid;S.call=null;
     setTimeout(()=>{a.status='wrap';a.since=Date.now();const o=rnd(OUTCOMES.slice(0,4));S.calls.unshift(mkCall(C(cid),a.id,'in',secs,o,new Date(),k));C(cid).lastAgent=a.id;log(a.name+' finished a call with '+C(cid).name+': '+o+'.',o.startsWith('Booked')?'ok':'');if(auto('after'))log('Automation: WhatsApp summary sent to '+C(cid).name+'.','ok');setTimeout(()=>{a.status='available';a.since=Date.now();render()},5000);render()},12000);
     render();return;
@@ -2420,6 +2451,7 @@ document.addEventListener('click',e=>{
   else if(a==='paynow')payNow();
   else if(a==='runstop'){if(RUN)RUN.stop=true;$('#runcap').style.display='none'}
   else if(a==='runstart')runDemo();
+  else if(a==='dsel'){const id=+b.dataset.id;S.sel.dag=S.sel.dag===id?null:id;render()}
   else if(a==='listen')startMon(+b.dataset.id);
   else if(a==='monmode'){S.mon.mode=b.dataset.m;if(b.dataset.m==='join')S.mon.shown.push(['You','(joined the call)']);render()}
   else if(a==='monstop'){S.mon=null;render()}
