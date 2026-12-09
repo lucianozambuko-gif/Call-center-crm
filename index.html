@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v20 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v21 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -654,6 +654,9 @@ body.phone-open #b-phone{background:#27272a}
 .pst>i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:600;background:var(--line2);border:1px solid var(--line)}
 .pst.on{color:var(--ink);font-weight:500}.pst.on>i{background:var(--teal);border-color:var(--teal);color:#fff}.pst.on>i i{font-size:13px}
 .comms{display:flex;flex-direction:column}.cm{display:flex;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line2);border-radius:8px}.cm[data-act]{cursor:pointer}.cm[data-act]:hover{background:var(--line2)}.cm .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cm time{font-size:12px;color:var(--muted);white-space:nowrap}
+.xlist{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}.xopt{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.xopt:has(input:checked){border-color:var(--teal);background:var(--teal2)}.xopt .tx{flex:1;display:flex;flex-direction:column}
+.seg.scope button{display:inline-flex;align-items:center;gap:6px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:900px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .pln{flex:1;min-width:12px;height:2px;background:var(--line)}
 .cw{display:grid;grid-template-columns:300px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-height:max(520px,calc(100vh - 260px));overflow:hidden}
 .cw-list{border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 200px)}
@@ -1787,7 +1790,7 @@ function custWS(c,mine){
   else if(tb==='quotes'){const qs=S.quotes.filter(q=>q.cid===c.id).sort((a,b)=>b.t-a.t);body=qs.length?quoteTable(qs,{cust:false}):'<p class="muted small">No quotes yet. Click Generate quote.</p>'}
   return `<div class="cw-head"><span class="av lg" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><div class="tx"><h2 style="margin:0">${esc(c.name)}</h2><span class="small muted">${esc(c.phone)} · ${esc(c.company||c.type)} · ${esc(c.lang)} · ${esc(c.course)}</span></div><span class="sp"></span>${stageTag(c.stage)}${c.optout?'<span class="tag red">Opted out</span>':''}</div>
    ${progBar(c)}
-   ${mine?`<div class="cw-acts"><button class="btn p" data-act="callnow" data-id="${c.id}" ${S.call?'disabled':''}><i class="ti ti-phone"></i>Call now</button><button class="btn" data-act="ctab" data-t="WhatsApp"><i class="ti ti-brand-whatsapp"></i>Chat</button><button class="btn" data-act="ctab" data-t="Email"><i class="ti ti-mail"></i>Email</button><button class="btn" data-act="sched" data-id="${c.id}"><i class="ti ti-calendar-plus"></i>Schedule call</button><button class="btn" data-act="newquote" data-id="${c.id}"><i class="ti ti-file-invoice"></i>Generate quote</button></div>`:''}
+   ${mine?`<div class="cw-acts"><button class="btn p" data-act="callnow" data-id="${c.id}" ${S.call?'disabled':''}><i class="ti ti-phone"></i>Call now</button><button class="btn" data-act="ctab" data-t="WhatsApp"><i class="ti ti-brand-whatsapp"></i>Chat</button><button class="btn" data-act="ctab" data-t="Email"><i class="ti ti-mail"></i>Email</button><button class="btn" data-act="sched" data-id="${c.id}"><i class="ti ti-calendar-plus"></i>Schedule call</button><button class="btn" data-act="newquote" data-id="${c.id}"><i class="ti ti-file-invoice"></i>Generate quote</button><button class="btn" data-act="xferc" data-id="${c.id}"><i class="ti ti-arrows-exchange"></i>Transfer</button></div>`:['supervisor','manager','admin'].includes(S.role)?`<div class="cw-acts"><button class="btn" data-act="xferc" data-id="${c.id}"><i class="ti ti-arrows-exchange"></i>Transfer to another agent</button><span class="small muted" style="align-self:center">Owner: ${esc(A(c.owner).name)}</span></div>`:''}
    <div class="cw-flag"><span class="small muted">Flag</span>${mine?`<select class="in" id="flagsel" data-id="${c.id}">${FLAGS.filter(x=>x!=='Overdue').map(x=>`<option ${x===c.flag?'selected':''}>${x}</option>`).join('')}</select><input class="in" id="flagnote" data-id="${c.id}" placeholder="Why? e.g. good conversation, call after payday" value="${esc(c.flagNote||'')}" autocomplete="off"><button class="btn s" data-act="flagsave" data-id="${c.id}">Save</button>`:`${flagTag(fl)}<span class="small">${esc(c.flagNote||'')}</span>`}${fl==='Overdue'?flagTag('Overdue'):''}</div>
    ${c.sched&&!c.sched.done?`<div class="cw-sched ${fl==='Overdue'?'late':''}"><i class="ti ti-calendar-time"></i><span><b>Call scheduled ${dshort(c.sched.t)} at ${hm(c.sched.t)}</b>${c.sched.note?' · '+esc(c.sched.note):''}<span class="small muted"> · reminder 10 minutes before</span></span><span class="sp"></span>${mine?`<span class="row" style="gap:6px;flex:none"><button class="btn s" data-act="sched" data-id="${c.id}">Change</button><button class="btn s g" data-act="unsched" data-id="${c.id}">Clear</button></span>`:''}</div>`:''}
    <div class="aisum"><span class="ail"><i class="ti ti-sparkles"></i>Last conversation, summarised</span><p>${esc(convSummary(c))}</p></div>
@@ -1924,32 +1927,65 @@ function vAgent(){
     <div class="card scroll"><div class="row"><h2 style="margin:0">Paid bookings</h2><span class="sp"></span>${adm&&m.bal>0?`<button class="btn p" data-act="paycomm" data-id="${a.id}"><i class="ti ti-cash"></i>Mark ${rand(m.bal)} as paid</button>`:''}</div>${m.qs.length?quoteTable(m.qs):'<p class="muted small">No paid bookings yet.</p>'}<p class="small muted">Rate: ${S.comm.basis==='percent'?S.comm.rate+'% of the quote total':rand(S.comm.fixed)+' per paid booking'}. Change it in Settings › Commission.</p></div>`}
   return `<div class="row"><button class="btn s g" data-act="v" data-v="agents"><i class="ti ti-arrow-left"></i>All agents</button></div>
   <div class="ahead"><span class="av lg" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><div class="tx"><h1 style="margin:0">${esc(a.name)}</h1><span class="small muted">${a.lang.join(' · ')} · ${a.skills.join(', ')}</span></div><span class="pill sp-${a.status}">${stName[a.status]}<em>${dur((Date.now()-a.since)/1000)}</em></span><span class="sp"></span>
-   ${sup&&a.status==='on_call'&&a.id!==0?`<button class="btn" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen live</button>`:''}<button class="btn" data-act="tchat" data-id="${a.id}"><i class="ti ti-messages"></i>Message</button>${perSeg()}</div>
+   ${sup&&a.status==='on_call'&&a.id!==0?`<button class="btn" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen live</button>`:''}${can('tchat')?`<button class="btn" data-act="tchat" data-id="${a.id}"><i class="ti ti-messages"></i>Message</button>`:''}<button class="btn" data-act="areport" data-id="${a.id}"><i class="ti ti-report"></i>Report</button>${perSeg()}</div>
   <div class="ctabs wide" role="tablist">${tabs.map(([k,n,ic])=>`<button role="tab" aria-selected="${tb===k}" class="${tb===k?'on':''}" data-act="atab" data-t="${k}"><i class="ti ti-${ic}"></i>${n}</button>`).join('')}</div>
   ${body}`;
 }
 
 /* ---------- reports ---------- */
 function vReports2(){
-  const tabs=[['performance','Performance'],['quotes','Quotes'],['leads','Leads'],['recordings','Recordings'],['chats','Chats'],['emails','Emails'],['commission','Commission']];
-  const tb=S.rtab,ag=S.rag,st=perStart(S.per),agSel=`<select class="in" id="ragsel" aria-label="Agent"><option value="all">All agents</option>${S.agents.map(a=>`<option value="${a.id}" ${String(a.id)===String(ag)?'selected':''}>${esc(a.name)}</option>`).join('')}</select>`;
+  const one=S.rscope==='agent',tabs=[one?['summary','Agent summary']:['performance','Team summary'],['quotes','Quotes'],['leads','Leads'],['recordings','Recordings'],['chats','Chats'],['emails','Emails'],['commission','Commission']];
+  if(!tabs.some(t=>t[0]===S.rtab))S.rtab=tabs[0][0];
+  const tb=S.rtab,ag=one?String(S.ragent??0):'all',st=perStart(S.per),agSel=one?`<select class="in" id="ragsel" aria-label="Agent">${S.agents.map(a=>`<option value="${a.id}" ${String(a.id)===ag?'selected':''}>${esc(a.name)}</option>`).join('')}</select>`:'';
   const okA=id=>ag==='all'||String(id)===String(ag);
   let body='';
   if(tb==='performance')body=vReports();
+  else if(tb==='summary')body=agentReport(A(+ag));
   else if(tb==='quotes'){const f=S.qf||'All',qs=S.quotes.filter(q=>okA(q.agent)&&q.t>=st),l=qs.filter(q=>f==='All'||q.status===f);
     body=`<div class="row" style="gap:6px">${['All','Pending approval','Sent','Paid','Cancelled'].map(x=>`<button class="fpill ${x==='All'?'c-slate':QST[x]} ${f===x?'on':''}" data-act="qf" data-f="${x}"><span class="d"></span>${x==='Sent'?'Awaiting payment':x}<span class="c">${x==='All'?qs.length:qs.filter(q=>q.status===x).length}</span></button>`).join('')}<span class="sp"></span><b>${rand(l.reduce((s,q)=>s+q.total,0))}</b></div><div class="card scroll" style="margin-top:12px">${l.length?quoteTable(l,{agent:true}):'<p class="muted">No quotes.</p>'}</div>`}
   else if(tb==='leads'){const rows=S.contacts.filter(c=>okA(c.owner));
-    body=`<div class="card scroll"><table class="stack"><thead><tr><th>Customer</th><th>Agent</th><th>Course</th><th>Flag</th><th>Stage</th><th>Last activity</th></tr></thead><tbody>${rows.sort((x,y)=>lastAct(y)-lastAct(x)).map(c=>`<tr><td><b>${esc(c.name)}</b><div class="small muted">${esc(c.phone)}</div></td><td>${esc(A(c.owner).name)}</td><td>${esc(c.course)}</td><td>${flagTag(effFlag(c))}</td><td>${stageTag(c.stage)}</td><td>${dshort(lastAct(c))}</td></tr>`).join('')}</tbody></table></div>`}
+    body=`<div class="card scroll"><table class="stack"><thead><tr><th>Customer</th><th>Agent</th><th>Course</th><th>Flag</th><th>Stage</th><th>Last activity</th><th class="noprint"></th></tr></thead><tbody>${rows.sort((x,y)=>lastAct(y)-lastAct(x)).map(c=>`<tr><td><b>${esc(c.name)}</b><div class="small muted">${esc(c.phone)}</div></td><td>${esc(A(c.owner).name)}</td><td>${esc(c.course)}</td><td>${flagTag(effFlag(c))}</td><td>${stageTag(c.stage)}</td><td>${dshort(lastAct(c))}</td><td class="noprint"><button class="btn s" data-act="xferc" data-id="${c.id}"><i class="ti ti-arrows-exchange"></i>Transfer</button></td></tr>`).join('')}</tbody></table></div>`}
   else if(tb==='recordings'){const ks=allCalls().filter(k=>k.secs>0&&k.agent!=null&&okA(k.agent)&&k.t>=st).sort((x,y)=>y.t-x.t),r=ks.find(x=>x.id===S.sel.rec);
     body=`<div class="card scroll"><table class="stack"><thead><tr><th>When</th><th>Agent</th><th>Customer</th><th>Outcome</th><th class="n">Length</th><th></th></tr></thead><tbody>${ks.slice(0,80).map(k=>`<tr><td>${dshort(k.t)} ${hm(k.t)}</td><td>${esc(A(k.agent).name)}</td><td>${esc(k.name)}</td><td>${outTag(k.out)}</td><td class="n">${dur(k.secs)}</td><td><button class="btn s" data-act="arec" data-id="${k.id}">${r===k?'Hide':'Listen'}</button></td></tr>${r===k?`<tr><td colspan="6">${recPanel(k)}</td></tr>`:''}`).join('')||'<tr><td colspan="6" class="muted">No recordings in this period.</td></tr>'}</tbody></table><p class="small muted">${ks.length} recordings.</p></div>`}
   else if(tb==='chats'||tb==='emails'){const chs=tb==='emails'?['Email']:['WhatsApp','SMS'],ths=S.threads.filter(t=>chs.includes(t.ch)&&okA(C(t.cid).owner));
     body=`<div class="card scroll"><table class="stack"><thead><tr><th>Customer</th><th>Agent</th><th>Channel</th><th class="n">Messages</th><th>Last message</th></tr></thead><tbody>${ths.map(t=>{const l=t.msgs[t.msgs.length-1];return `<tr data-act="rthread" data-cid="${t.cid}" data-a="${C(t.cid).owner}" data-ch="${t.ch}" style="cursor:pointer"><td><b>${esc(C(t.cid).name)}</b></td><td>${esc(A(C(t.cid).owner).name)}</td><td><span class="tag">${t.ch}</span></td><td class="n">${t.msgs.length}</td><td class="small">${esc(l.x.split('\n')[0].slice(0,70))}<div class="muted">${dshort(l.t)} ${hm(l.t)}</div></td></tr>`}).join('')||'<tr><td colspan="5" class="muted">None.</td></tr>'}</tbody></table><p class="small muted">Click a row to open it on the agent's page.</p></div>`}
   else if(tb==='commission'){body=`<div class="card scroll"><table class="stack"><thead><tr><th>Agent</th><th class="n">Paid bookings</th><th class="n">Earned</th><th class="n">Paid out</th><th class="n">Balance</th><th></th></tr></thead><tbody>${S.agents.filter(a=>okA(a.id)).map(a=>{const m=commOf(a.id);return `<tr><td>${esc(a.name)}</td><td class="n">${m.qs.length}</td><td class="n">${rand(m.earned)}</td><td class="n">${rand(m.paid)}</td><td class="n"><b>${rand(m.bal)}</b></td><td>${S.role==='admin'&&m.bal>0?`<button class="btn s" data-act="paycomm" data-id="${a.id}">Mark paid</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`}
-  return `<div class="row noprint"><div><h1>Reports</h1><p class="sub">Pick a report, an agent and a period. Download any report as a PDF.</p></div><span class="sp"></span><button class="btn" data-act="pdf"><i class="ti ti-file-type-pdf"></i>Download PDF</button></div>
-  <div class="printhead"><b>NOSA Contact Centre · ${tabs.find(t=>t[0]===tb)[1]} report</b> · ${ag==='all'?'All agents':esc(A(+ag).name)} · ${PER[S.per]} · printed ${new Date().toLocaleString('en-ZA')}</div>
+  return `<div class="row noprint"><div><h1>Reports</h1><p class="sub">${one?'One agent\u2019s report: pick the agent and the period.':'Overall reports for the whole team.'} Download any report as a PDF.</p></div><span class="sp"></span><button class="btn" data-act="pdf"><i class="ti ti-file-type-pdf"></i>Download PDF</button></div>
+  <div class="printhead"><b>NOSA Contact Centre · ${tabs.find(t=>t[0]===tb)[1]} report</b> · ${one?esc(A(+ag).name):'Whole team'} · ${PER[S.per]} · printed ${new Date().toLocaleString('en-ZA')}</div>
+  <div class="row noprint"><div class="seg scope" role="radiogroup" aria-label="Report for"><button role="radio" aria-checked="${!one}" class="${!one?'on':''}" data-act="rscope" data-s="overall"><i class="ti ti-users-group"></i>Overall (team)</button><button role="radio" aria-checked="${one}" class="${one?'on':''}" data-act="rscope" data-s="agent"><i class="ti ti-user"></i>Individual agent</button></div>${agSel}${tb!=='performance'?perSeg():''}</div>
   <div class="ctabs wide noprint" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${tb===k}" class="${tb===k?'on':''}" data-act="rtab" data-t="${k}">${n}</button>`).join('')}</div>
-  ${tb!=='performance'?`<div class="row noprint">${agSel}${perSeg()}</div>`:''}
   ${body}`;
+}
+
+function agentReport(a){
+  const s=aStats(a),m=commOf(a.id),st=perStart(S.per),ans=s.cs.filter(c=>c.secs>0),conv=ans.length?Math.round(s.booked/ans.length*100):0;
+  const qv=s.qs.reduce((x,q)=>x+q.total,0),pv=s.qs.filter(q=>q.status==='Paid').reduce((x,q)=>x+q.total,0);
+  const outs={};s.cs.forEach(c=>outs[c.out]=(outs[c.out]||0)+1);const mo=Math.max(1,...Object.values(outs));
+  const qa=s.cs.filter(c=>S.qa[c.id]!=null).map(c=>S.qa[c.id]),qav=qa.length?Math.round(qa.reduce((x,y)=>x+y,0)/qa.length):null;
+  const custs=myCustomers(a.id),ths=S.threads.filter(t=>C(t.cid).owner===a.id),msgs=ch=>ths.filter(t=>t.ch===ch).reduce((x,t)=>x+t.msgs.filter(mm=>mm.t>=st).length,0);
+  return `<div class="ahead" style="margin-top:4px"><span class="av lg" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><div class="tx"><h2 style="margin:0">${esc(a.name)}</h2><span class="small muted">${a.lang.join(' · ')} · ${a.skills.join(', ')} · ${PER[S.per].toLowerCase()}</span></div><span class="sp"></span><button class="btn s noprint" data-act="agent" data-id="${a.id}"><i class="ti ti-user"></i>Open agent page</button></div>
+  <div class="kpis k4">${[['Calls',s.calls,s.mins+' min talk time','phone','c-blue'],['Conversion',conv+'%',s.booked+' booked on calls','trending-up','c-violet'],['Quotes sent',s.quotes,rand(qv),'file-invoice','c-amber'],['Paid bookings',s.paid,rand(pv),'circle-check','c-green'],['Commission owed',rand(m.bal),'earned '+rand(m.earned),'coins','c-slate'],['Quality score',qav!=null?qav+'%':'–',qa.length?qa.length+' calls scored':'no calls scored yet','star','c-amber'],['WhatsApp',msgs('WhatsApp'),'messages','brand-whatsapp','c-green'],['Email',msgs('Email'),'messages','mail','c-blue']].map(k=>`<div class="kpi ${k[4]}"><div class="kh"><span class="ic"><i class="ti ti-${k[3]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('')}</div>
+  <div class="grid g2"><div class="card"><h2>Call outcomes</h2>${Object.entries(outs).sort((x,y)=>y[1]-x[1]).map(([o,n])=>`<div class="hb"><span>${esc(o)}</span><span class="t"><i style="width:${n/mo*100}%"></i></span><span>${n}</span></div>`).join('')||'<p class="muted small">No calls in this period.</p>'}</div>
+   <div class="card"><h2>Customers by flag</h2>${FLAGS.map(f=>{const n=custs.filter(({c})=>effFlag(c)===f).length;return `<div class="hb"><span>${f}</span><span class="t"><i class="${FLC[f]}" style="width:${n/Math.max(1,custs.length)*100}%;background:var(--c)"></i></span><span>${n}</span></div>`}).join('')}</div></div>
+  <div class="card scroll"><h2>Quotes</h2>${s.qs.length?quoteTable(s.qs.sort((x,y)=>y.t-x.t)):'<p class="muted small">No quotes in this period.</p>'}</div>`;
+}
+
+/* ---------- transfer a client to another agent ---------- */
+function xferClientForm(cid){
+  const c=C(cid),cur=A(c.owner);
+  $('#modal').innerHTML=`<div class="ov"><form class="dlg" id="xcf" data-id="${cid}" style="max-width:480px"><div class="row"><h2 style="margin:0">Transfer ${esc(c.name)}</h2><span class="sp"></span><button type="button" class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <p class="small muted" style="margin:4px 0 12px">Now with ${esc(cur.name)}. The new agent gets the customer with all calls, chats, quotes and notes. ${c.lang} speaker${c.course?', interested in '+esc(c.course):''}.</p>
+   <div class="xlist">${S.agents.filter(a=>a.id!==c.owner).sort((x,y)=>(y.lang.includes(c.lang)?1:0)-(x.lang.includes(c.lang)?1:0)).map((a,i)=>`<label class="xopt"><input type="radio" name="to" value="${a.id}" ${i===0?'checked':''}><span class="av" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><span class="tx"><b>${esc(a.name)}</b><span class="small muted">${a.lang.join(', ')} · ${a.skills.join(', ')}</span></span>${a.lang.includes(c.lang)?'<span class="tag c-green">Speaks '+esc(c.lang)+'</span>':''}</label>`).join('')}</div>
+   <label class="field" style="margin-top:10px">Reason (the new agent sees this)<input name="why" placeholder="e.g. corporate group, needs Afrikaans, I am on leave" required></label>
+   <div class="row" style="margin-top:14px"><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p"><i class="ti ti-arrows-exchange"></i>Transfer</button></div></form></div>`;
+}
+function xferClient(cid,to,why){
+  const c=C(cid),from=c.owner,by=isAgent()?A(0).name:ROLES[S.role].who.split(' (')[0];
+  c.owner=to;c.lastAgent=to;tl(cid,'note',`Transferred from ${A(from).name} to ${A(to).name} by ${by}: ${why}`);
+  (S.tchat[to]=S.tchat[to]||[]).push({from:isAgent()?'sup':'sup',x:`${by} transferred ${c.name} to you: ${why}`,t:new Date()});if(to===0)S.tread.me=(S.tread.me||0)+1;else S.tread[to]=(S.tread[to]||0)+1;
+  S.queue.forEach(q=>{if(q.cid===cid)q.agent=to});
+  log(`${by} transferred ${c.name} from ${A(from).name} to ${A(to).name}.`,'amb');
+  $('#modal').innerHTML='';toast(c.name+' transferred to '+A(to).name);if(isAgent()&&from===0)S.sel.cust=null;if(S.sel.acust===cid)S.sel.acust=null;render();
 }
 
 /* ---------- settings: VoIP + commission ---------- */
@@ -1989,9 +2025,9 @@ function vCommSet(){
 
 /* ---------- user guide per role ---------- */
 const GUIDE={
- agent:[['headset','Take calls','Set yourself Available. When a call rings, the customer details pop up. Click Answer.'],['users','My leads','Your customers, most recent first. Open one to call, chat, email or see past calls.'],['flag','Flag customers','Mark them Potential, Pending, Cancelled or Invalid with a short note.'],['calendar-time','Schedule calls','Agree a time with the customer. You get a reminder 10 minutes before.'],['file-invoice','Quotes','Generate a quote. Your supervisor approves it, then it goes to the customer.'],['coins','Commission','See what you earned from paid bookings.'],['messages','Team chat','Ask your supervisor for help or approvals.']],
- supervisor:[['layout-dashboard','Live dashboard','Who is available, on a call or on break.'],['users','Agents','Open an agent to see their calls, recordings, chats, emails and quotes.'],['headphones','Listen in','Listen, whisper or join a live call.'],['file-invoice','Approve quotes','Agents’ quotes wait for you in Team chat.'],['star','Score calls','Open a recording on the agent page and tick the checklist.'],['chart-bar','Reports','Quotes, leads, recordings and chats per agent. Download as PDF.']],
- manager:[['layout-dashboard','Live dashboard','The whole team at a glance.'],['users','Agents','Each agent’s numbers and customers.'],['chart-bar','Reports','Pick a report and period. Download as PDF.']],
+ agent:[['headset','Take calls','Set yourself Available. When a call rings, the customer details pop up. Click Answer.'],['users','My leads','Your customers, most recent first. Open one to call, chat, email or see past calls.'],['flag','Flag customers','Mark them Potential, Pending, Cancelled or Invalid with a short note.'],['calendar-time','Schedule calls','Agree a time with the customer. You get a reminder 10 minutes before.'],['file-invoice','Quotes','Generate a quote. Your supervisor approves it, then it goes to the customer.'],['arrows-exchange','Transfer a client','Hand a customer to another agent, with a reason. Everything moves with them.'],['coins','Commission','See what you earned from paid bookings.'],['messages','Team chat','Ask your supervisor for help or approvals.']],
+ supervisor:[['layout-dashboard','Live dashboard','Who is available, on a call or on break.'],['users','Agents','Open an agent to see their calls, recordings, chats, emails and quotes.'],['headphones','Listen in','Listen, whisper or join a live call.'],['file-invoice','Approve quotes','Agents’ quotes wait for you in Team chat.'],['star','Score calls','Open a recording on the agent page and tick the checklist.'],['arrows-exchange','Transfer clients','Move a customer to another agent from the agent page or the Leads report.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
+ manager:[['layout-dashboard','Live dashboard','The whole team at a glance.'],['users','Agents','Each agent’s numbers and customers.'],['arrows-exchange','Transfer clients','Rebalance customers between agents.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
  admin:[['plug-connected','Phone line','Enter the VoIP details from your provider.'],['coins','Commission','Set the rate. It is calculated automatically.'],['users','Agents','See every agent and pay commission.'],['route','WhatsApp journey','Change what customers get on WhatsApp.'],['user-shield','Users and roles','Add agents and set who can do what.']]};
 function vGuide(){
   const r=S.role,w=WALKS[r];
@@ -2063,6 +2099,9 @@ document.addEventListener('click',e=>{
   else if(a==='per'){S.per=b.dataset.p;render()}
   else if(a==='rtab'){S.rtab=b.dataset.t;S.sel.rec=null;render()}
   else if(a==='qf'){S.qf=b.dataset.f;render()}
+  else if(a==='rscope'){S.rscope=b.dataset.s;S.rtab=S.rscope==='agent'?'summary':'performance';S.sel.rec=null;render()}
+  else if(a==='xferc')xferClientForm(+b.dataset.id);
+  else if(a==='areport'){S.view='reports';S.rscope='agent';S.ragent=+b.dataset.id;S.rtab='summary';render();window.scrollTo(0,0)}
   else if(a==='rthread'){S.view='agent';S.sel.agent=+b.dataset.a;S.atab=b.dataset.ch;S.sel.ath2=+b.dataset.cid;render();window.scrollTo(0,0)}
   else if(a==='pdf'){window.print()}
   else if(a==='vtest'){S._vt=1;S.voip.state='Testing…';render();setTimeout(()=>{const ok=!!(S.voip.host&&S.voip.user);S.voip.state=ok?'Connected':'Failed';S.voip.lat=ri(18,45);toast(ok?'Registered with '+S.voip.provider+' ✓':'Could not register. Check the server and username.');render()},1400)}
@@ -2120,6 +2159,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
+  if(e.target.id==='xcf'){const f=new FormData(e.target);xferClient(+e.target.dataset.id,+f.get('to'),(f.get('why')||'').trim());return}
   if(e.target.id==='qform'){makeQuote(+e.target.dataset.id,Object.fromEntries(new FormData(e.target)));return}
   if(e.target.id==='sform'){const f=new FormData(e.target),[y,mo,d]=f.get('d').split('-').map(Number),[h,mi]=f.get('t').split(':').map(Number);setSched(+e.target.dataset.id,new Date(y,mo-1,d,h,mi),f.get('note')||'',!!f.get('pot'));return}
   if(e.target.id==='cwreply'){const v=$('#cwtext').value.trim();if(!v)return;const cid=+e.target.dataset.id,ch=e.target.dataset.ch;let t=S.threads.find(x=>x.cid===cid&&x.ch===ch);if(!t){t={cid,ch,unread:0,msgs:[]};S.threads.push(t)}t.msgs.push({d:'out',x:v,t:new Date(),a:'Thandi Mokoena'});if(cid===0&&ch==='WhatsApp')S.wa.push({d:'out',x:v,a:'Thandi (NOSA)',t:new Date()});tl(cid,'wa',ch+' sent: '+v);if(C(cid).flag==='Potential'||C(cid).flag==='Active')C(cid).flag='Active';render();return}
@@ -2159,7 +2199,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   if(e.target.id==='dmode'){S.dial.mode=e.target.value;render()}
   if(e.target.id==='qcourse'){qprev()}
-  if(e.target.id==='ragsel'){S.rag=e.target.value;S.sel.rec=null;render()}
+  if(e.target.id==='ragsel'){S.ragent=+e.target.value;S.sel.rec=null;render()}
   if(e.target.id==='vprov'){const h=document.querySelector('#voipf [name=host]');if(h&&VPRE[e.target.value]!=null)h.value=VPRE[e.target.value]}
   if(e.target.id==='cbasis'){S.comm.basis=e.target.value;render()}
   if(e.target.id==='stagesel'){const c=C(S.sel.lead);c.stage=e.target.value;tl(c.id,'call','Stage changed to '+c.stage);render()}
