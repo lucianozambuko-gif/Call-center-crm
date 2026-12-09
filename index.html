@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v19 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v20 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -648,6 +648,13 @@ body.phone-open #b-phone{background:#27272a}
 }
 @media(max-width:380px){#demobar .btn.p{font-size:0;gap:0;min-width:42px}#demobar .btn.p i{font-size:20px}}
 /* v14: customer workspace, agents, team chat */
+.li.lic{cursor:pointer;border-radius:8px;margin:0 -8px;padding-left:8px;padding-right:8px}.li.lic:hover{background:var(--line2)}
+.prog{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.psteps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pst{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.pst>i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:600;background:var(--line2);border:1px solid var(--line)}
+.pst.on{color:var(--ink);font-weight:500}.pst.on>i{background:var(--teal);border-color:var(--teal);color:#fff}.pst.on>i i{font-size:13px}
+.comms{display:flex;flex-direction:column}.cm{display:flex;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line2);border-radius:8px}.cm[data-act]{cursor:pointer}.cm[data-act]:hover{background:var(--line2)}.cm .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cm time{font-size:12px;color:var(--muted);white-space:nowrap}
+.pln{flex:1;min-width:12px;height:2px;background:var(--line)}
 .cw{display:grid;grid-template-columns:300px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-height:max(520px,calc(100vh - 260px));overflow:hidden}
 .cw-list{border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 200px)}
 .cw-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.cw-search i{color:var(--muted)}.cw-search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none;min-width:0}
@@ -939,8 +946,8 @@ function vDesk(){
   <div class="kpis">${[['My calls today',S.calls.filter(c=>c.agent===0).length,'phone','c-blue'],['Courses booked',S.calls.filter(c=>c.agent===0&&c.out==='Booked (sale)').length,'circle-check','c-green'],['Follow-ups due',tasks.filter(c=>due(c)<=new Date(Date.now()+864e5)).length,'bell','c-amber'],['My commission',rand(commOf(0).bal),'coins','c-violet']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
   ${S.call?'':`<div class="empty"><i class="ti ti-phone-call"></i><div>No call right now. Click <b>Call in as customer</b> in the demo bar below, then press a number on the customer's phone.</div></div>`}
   <div class="grid g2">
-   <div class="card"><h2>My follow-ups (${tasks.length})</h2>${tasks.length?tasks.map(c=>`<div class="li"><div class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</div><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.course)}</span></div><div class="rt">${c.sched&&!c.sched.done?'<span class="tag c-blue" title="Scheduled call"><i class="ti ti-calendar-time"></i></span>':''}${dueTag(due(c))}<button class="btn s" data-act="callnow" data-id="${c.id}"><i class="ti ti-phone"></i>Call</button></div></div>`).join(''):'<p class="muted">No follow-ups. You are all caught up.</p>'}</div>
-   <div class="card"><h2>My recent calls</h2>${mine.map(c=>`<div class="li"><div class="tx"><b>${esc(c.name)}</b><span>${hm(c.t)} · ${c.dir==='in'?'Inbound':'Outbound'} · ${dur(c.secs)}</span></div><div class="rt">${outTag(c.out)}</div></div>`).join('')||'<p class="muted">No calls yet today.</p>'}</div>
+   <div class="card"><h2>My follow-ups (${tasks.length})</h2>${tasks.length?tasks.map(c=>`<div class="li lic" data-act="cust" data-id="${c.id}" title="Open ${esc(c.name)}"><div class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</div><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.course)} · ${esc(c.stage)}${c.sched&&!c.sched.done&&c.sched.note?' · '+esc(c.sched.note):''}</span></div><div class="rt">${c.sched&&!c.sched.done?'<span class="tag c-blue" title="Scheduled call"><i class="ti ti-calendar-time"></i></span>':''}${dueTag(due(c))}<button class="btn s" data-act="callnow" data-id="${c.id}"><i class="ti ti-phone"></i>Call</button></div></div>`).join(''):'<p class="muted">No follow-ups. You are all caught up.</p>'}</div>
+   <div class="card"><h2>My recent calls</h2>${mine.map(c=>`<div class="li lic" data-act="cust" data-id="${c.cid}" title="Open ${esc(c.name)}"><div class="tx"><b>${esc(c.name)}</b><span>${hm(c.t)} · ${c.dir==='in'?'Inbound':'Outbound'} · ${dur(c.secs)}</span></div><div class="rt">${outTag(c.out)}</div></div>`).join('')||'<p class="muted">No calls yet today.</p>'}</div>
   </div>`;
 }
 function dueTag(d){const m=(d-new Date())/60e3;return m<0?`<span class="tag red">Overdue ${hm(d)}</span>`:m<120?`<span class="tag amb">Today ${hm(d)}</span>`:`<span class="tag gr">${d.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'})} ${hm(d)}</span>`}
@@ -1737,6 +1744,7 @@ function myCustomers(aid){return S.contacts.filter(c=>c.owner===aid).map(c=>({c,
 function vMyLeads(){
   const all=myCustomers(0),f=S.lflag,q=(S.lq||'').toLowerCase();
   const list=all.filter(({c})=>(f==='All'?effFlag(c)!=='Invalid'&&effFlag(c)!=='Cancelled':effFlag(c)===f)&&(!q||(c.name+' '+c.phone+' '+c.course).toLowerCase().includes(q)));
+  if(S.sel.cust!=null&&S.contacts[S.sel.cust]&&!list.some(x=>x.c.id===S.sel.cust)&&S.keepCust===S.sel.cust)list.unshift({c:C(S.sel.cust),t:lastAct(C(S.sel.cust))});
   if(S.sel.cust==null||!list.some(x=>x.c.id===S.sel.cust))S.sel.cust=list[0]?list[0].c.id:null;
   const cur=S.sel.cust!=null?C(S.sel.cust):null;
   const unread=c=>S.threads.filter(t=>t.cid===c.id).reduce((x,t)=>x+t.unread,0);
@@ -1760,23 +1768,38 @@ function convSummary(c){
   return parts.length?parts.join(' '):'No conversations yet. This is a new lead.';
 }
 function custWS(c,mine){
-  const tabs=[['activity','Activity','history'],['WhatsApp','WhatsApp','brand-whatsapp'],['Email','Email','mail'],['SMS','SMS','message'],['calls','Calls','phone'],['quotes','Quotes','file-invoice']];
+  const tabs=[['activity','All communication','history'],['WhatsApp','WhatsApp','brand-whatsapp'],['Email','Email','mail'],['SMS','SMS','message'],['calls','Calls','phone'],['quotes','Quotes','file-invoice']];
   const tb=S.ctab||'activity',fl=effFlag(c);
   const cnt=k=>k==='calls'?allCalls().filter(x=>x.cid===c.id&&x.agent!=null).length:k==='quotes'?S.quotes.filter(q=>q.cid===c.id).length:['WhatsApp','Email','SMS'].includes(k)?(S.threads.find(t=>t.cid===c.id&&t.ch===k)?.msgs.length||0):0;
   let body='';
-  if(tb==='activity')body=`<div class="feed">${c.timeline.map(t=>`<div class="${t.k==='wa'?'ok':t.k==='miss'?'red':''}"><time>${dshort(t.t)} ${hm(t.t)}</time>${esc(t.x)}</div>`).join('')}</div>`;
+  if(tb==='activity'){const ev=[];const CI={WhatsApp:['brand-whatsapp','c-green'],Email:['mail','c-blue'],SMS:['message','c-slate']};
+    S.threads.filter(t=>t.cid===c.id).forEach(th=>th.msgs.forEach(m=>ev.push({t:m.t,ic:CI[th.ch],h:`${th.ch} ${m.d==='in'?'from '+esc(c.name.split(' ')[0]):m.auto?'sent automatically':'from '+esc((m.a||'Agent').split(' ')[0])}`,x:esc(m.x.split('\n').slice(0,3).join(' · ')),tab:th.ch})));
+    allCalls().filter(k=>k.cid===c.id).forEach(k=>ev.push({t:k.t,ic:k.secs?[k.dir==='in'?'phone-incoming':'phone-outgoing','c-teal']:['phone-x','c-rose'],h:`${k.dir==='in'?'Inbound':'Outbound'} call${k.agent!=null?' with '+esc(A(k.agent).name.split(' ')[0]):''}${k.secs?' · '+dur(k.secs):''}`,x:outTag(k.out),tab:'calls',raw:1}));
+    S.quotes.filter(q=>q.cid===c.id).forEach(q=>ev.push({t:q.t,ic:['file-invoice','c-violet'],h:`Quote ${q.id} · ${rand(q.total)}`,x:qTag(q.status),tab:'quotes',raw:1}));
+    c.timeline.filter(t=>(t.k==='call'||t.k==='miss')&&!allCalls().some(k=>k.cid===c.id&&Math.abs(k.t-t.t)<5*60e3)).forEach(t=>ev.push({t:t.t,ic:t.k==='miss'?['phone-x','c-rose']:['phone','c-teal'],h:t.k==='miss'?'Missed call':'Call',x:esc(t.x)}));
+    c.timeline.filter(t=>t.k==='note').forEach(t=>ev.push({t:t.t,ic:['notes','c-amber'],h:'Note',x:esc(t.x)}));
+    ev.sort((a,b)=>b.t-a.t);
+    body=`<div class="comms">${ev.slice(0,40).map(e=>`<div class="cm"${e.tab?` data-act="ctab" data-t="${e.tab}" title="Open"`:''}><span class="ico ${e.ic[1]}"><i class="ti ti-${e.ic[0]}"></i></span><div class="tx"><div class="row" style="gap:8px"><b>${e.h}</b><span class="sp"></span><time>${dshort(e.t)} ${hm(e.t)}</time></div><div class="small ${e.raw?'':'muted'}">${e.x}</div></div></div>`).join('')||'<p class="muted small">No communication yet.</p>'}</div>`}
   else if(['WhatsApp','Email','SMS'].includes(tb)){const th=S.threads.find(t=>t.cid===c.id&&t.ch===tb);if(th)th.unread=0;
     body=`<div class="ibx-msgs cwm" id="ibxmsgs">${th?bubbles(th.msgs):`<p class="muted small">No ${tb} messages yet.</p>`}</div>${mine?`<form id="cwreply" class="ibx-comp" data-ch="${tb}" data-id="${c.id}"><textarea id="cwtext" rows="2" placeholder="${tb==='Email'?'Write an email to':'Message'} ${esc(c.name.split(' ')[0])} on ${tb}…"></textarea><div class="row" style="gap:4px"><button type="button" class="btn s g" aria-label="Attach (demo)"><i class="ti ti-paperclip"></i></button>${tb==='WhatsApp'?'<button type="button" class="btn s g" data-act="tplpick"><i class="ti ti-template"></i>Template</button>':''}<span class="sp"></span><button class="btn s p"><i class="ti ti-send"></i>Send</button></div></form>`:''}`}
   else if(tb==='calls'){const ks=allCalls().filter(x=>x.cid===c.id&&x.agent!=null).sort((a,b)=>b.t-a.t);const r=ks.find(x=>x.id===S.sel.rec);
     body=ks.length?`${ks.map(k=>`<div class="li"><span class="ico ${k.dir==='in'?'c-blue':'c-teal'}"><i class="ti ti-phone-${k.dir==='in'?'incoming':'outgoing'}"></i></span><div class="tx"><b>${dshort(k.t)} ${hm(k.t)} · ${dur(k.secs)}</b><span>${k.dir==='in'?'Inbound':'Outbound'} · ${esc(A(k.agent).name)}</span></div><div class="rt">${outTag(k.out)}${k.secs?`<button class="btn s" data-act="crec" data-id="${k.id}"><i class="ti ti-player-play"></i>${r===k?'Hide':'Listen'}</button>`:''}</div></div>${r===k?recPanel(k):''}`).join('')}`:'<p class="muted small">No calls yet.</p>'}
   else if(tb==='quotes'){const qs=S.quotes.filter(q=>q.cid===c.id).sort((a,b)=>b.t-a.t);body=qs.length?quoteTable(qs,{cust:false}):'<p class="muted small">No quotes yet. Click Generate quote.</p>'}
   return `<div class="cw-head"><span class="av lg" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><div class="tx"><h2 style="margin:0">${esc(c.name)}</h2><span class="small muted">${esc(c.phone)} · ${esc(c.company||c.type)} · ${esc(c.lang)} · ${esc(c.course)}</span></div><span class="sp"></span>${stageTag(c.stage)}${c.optout?'<span class="tag red">Opted out</span>':''}</div>
+   ${progBar(c)}
    ${mine?`<div class="cw-acts"><button class="btn p" data-act="callnow" data-id="${c.id}" ${S.call?'disabled':''}><i class="ti ti-phone"></i>Call now</button><button class="btn" data-act="ctab" data-t="WhatsApp"><i class="ti ti-brand-whatsapp"></i>Chat</button><button class="btn" data-act="ctab" data-t="Email"><i class="ti ti-mail"></i>Email</button><button class="btn" data-act="sched" data-id="${c.id}"><i class="ti ti-calendar-plus"></i>Schedule call</button><button class="btn" data-act="newquote" data-id="${c.id}"><i class="ti ti-file-invoice"></i>Generate quote</button></div>`:''}
    <div class="cw-flag"><span class="small muted">Flag</span>${mine?`<select class="in" id="flagsel" data-id="${c.id}">${FLAGS.filter(x=>x!=='Overdue').map(x=>`<option ${x===c.flag?'selected':''}>${x}</option>`).join('')}</select><input class="in" id="flagnote" data-id="${c.id}" placeholder="Why? e.g. good conversation, call after payday" value="${esc(c.flagNote||'')}" autocomplete="off"><button class="btn s" data-act="flagsave" data-id="${c.id}">Save</button>`:`${flagTag(fl)}<span class="small">${esc(c.flagNote||'')}</span>`}${fl==='Overdue'?flagTag('Overdue'):''}</div>
    ${c.sched&&!c.sched.done?`<div class="cw-sched ${fl==='Overdue'?'late':''}"><i class="ti ti-calendar-time"></i><span><b>Call scheduled ${dshort(c.sched.t)} at ${hm(c.sched.t)}</b>${c.sched.note?' · '+esc(c.sched.note):''}<span class="small muted"> · reminder 10 minutes before</span></span><span class="sp"></span>${mine?`<span class="row" style="gap:6px;flex:none"><button class="btn s" data-act="sched" data-id="${c.id}">Change</button><button class="btn s g" data-act="unsched" data-id="${c.id}">Clear</button></span>`:''}</div>`:''}
    <div class="aisum"><span class="ail"><i class="ti ti-sparkles"></i>Last conversation, summarised</span><p>${esc(convSummary(c))}</p></div>
    <div class="ctabs" role="tablist">${tabs.map(([k,n,ic])=>{const x=cnt(k);return `<button role="tab" aria-selected="${tb===k}" class="${tb===k?'on':''}" data-act="ctab" data-t="${k}"><i class="ti ti-${ic}"></i>${n}${x?`<span class="cnt">${x}</span>`:''}</button>`}).join('')}</div>
    <div class="cw-body">${body}</div>`;
+}
+function progBar(c){
+  const st=['New','Contacted','Quote sent','Booked'],q=S.quotes.filter(x=>x.cid===c.id).sort((a,b)=>b.t-a.t)[0];
+  const paid=c.paid||(q&&q.status==='Paid');let i=st.indexOf(c.stage);if(q&&q.status!=='Cancelled')i=Math.max(i,q.status==='Pending approval'?1:2);if(paid)i=3;if(c.stage==='Lost')i=-1;
+  const steps=[...st.map((n,k)=>({n:n==='Quote sent'&&q?'Quote '+(q.status==='Pending approval'?'(awaiting approval)':'sent'):n,on:i>=k})),{n:'Paid',on:!!paid}];
+  const nxt=c.stage==='Lost'?'Lost: not going ahead.':paid?'Done: booked and paid.':i<1?'Next: make first contact.':i<2?'Next: send a quote.':q&&q.status==='Pending approval'?'Next: wait for supervisor approval.':i<3?'Next: follow up for payment or booking.':'Next: confirm payment.';
+  return `<div class="prog" aria-label="How far along"><div class="psteps">${steps.map((x,k)=>`<span class="pst ${x.on?'on':''}"><i>${x.on?'<i class="ti ti-check"></i>':k+1}</i>${esc(x.n)}</span>`).join('<span class="pln"></span>')}</div><span class="small muted">${nxt}</span></div>`;
 }
 function bubbles(msgs){return msgs.map(m=>`<div class="bub ${m.d} ${m.auto?'auto':''}">${m.d==='out'?(m.auto?`<span class="who ab"><i class="ti ti-robot"></i>Automated</span>`:`<span class="who hb2"><i class="ti ti-user"></i>${esc(m.a||'Agent')}</span>`):''}<div class="b">${esc(m.x)}${m.btns?`<div class="bbtns">${m.btns.map(b=>`<span class="${m.pick===b?'picked':''}">${esc(b)}</span>`).join('')}</div>`:''}</div><time>${dshort(m.t)} ${hm(m.t)}</time></div>`).join('')}
 function recPanel(r){return `<div class="recp"><div class="row"><button class="btn s p" data-act="play">Play</button><div class="wave sp" id="wave">${Array.from({length:40},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*1.7+r.secs))*80}%"></i>`).join('')}</div></div><p class="small muted" style="margin:6px 0">Demo: playback is simulated, no audio.</p>${['supervisor','admin'].includes(S.role)?qaBox(r):''}<div class="small" style="display:flex;flex-direction:column;gap:6px">${r.lines.map(l=>`<div><b>${l[0]==='Agent'?esc(A(r.agent).name.split(' ')[0]):esc(r.name.split(' ')[0])}:</b> ${esc(l[1])}</div>`).join('')}</div></div>`}
@@ -2018,7 +2041,7 @@ document.addEventListener('click',e=>{
   else if(a==='save')save();
   else if(a==='v'){S.view=b.dataset.v;render();window.scrollTo(0,0)}
   else if(a==='lflag'){S.lflag=b.dataset.f;S.sel.cust=null;render()}
-  else if(a==='cust'){$('#modal').innerHTML='';if(S.view!=='leads'){S.view='leads';S.lflag='All'}S.sel.cust=+b.dataset.id;if(S.lflag!=='All'&&effFlag(C(+b.dataset.id))!==S.lflag)S.lflag='All';S.ctab='activity';S.sel.rec=null;render();window.scrollTo(0,0)}
+  else if(a==='cust'){$('#modal').innerHTML='';if(S.view!=='leads'){S.view='leads';S.lflag='All'}S.sel.cust=+b.dataset.id;S.keepCust=S.sel.cust;S.lq='';if(S.lflag!=='All'&&effFlag(C(+b.dataset.id))!==S.lflag)S.lflag='All';S.ctab='activity';S.sel.rec=null;render();window.scrollTo(0,0)}
   else if(a==='ctab'){S.ctab=b.dataset.t;render();if(['WhatsApp','Email','SMS'].includes(S.ctab)){const t=$('#cwtext');if(t)t.focus()}}
   else if(a==='crec'||a==='arec'){S.sel.rec=S.sel.rec===b.dataset.id?null:b.dataset.id;render()}
   else if(a==='flagsave'){const c=C(+b.dataset.id);c.flag=$('#flagsel').value;c.flagNote=$('#flagnote').value.trim();tl(c.id,'note','Flagged '+c.flag+(c.flagNote?': '+c.flagNote:''));log('Thandi flagged '+c.name+' as '+c.flag+'.');toast('Flag saved: '+c.flag);render()}
