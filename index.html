@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v23 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v24 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -672,6 +672,9 @@ body.phone-open #b-phone{background:#27272a}
 .seg.scope button{display:inline-flex;align-items:center;gap:6px}
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:900px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .chks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.chks label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:400}.deact{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.deact summary{cursor:pointer;font-size:13.5px;color:var(--claret)}
+.bio{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}.bioh{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+.bio dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 18px;margin:0}.bio dt{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}.bio dt i{font-size:14px}.bio dd{margin:2px 0 0;font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
+.cw-head .tx{flex:1 1 200px}
 .pln{flex:1;min-width:12px;height:2px;background:var(--line)}
 .cw{display:grid;grid-template-columns:300px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-height:max(520px,calc(100vh - 260px));overflow:hidden}
 .cw-list{border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 200px)}
@@ -1059,7 +1062,8 @@ function vIvr(){
     <li class="c-blue"><span class="n">2</span><span><b>Language</b>: the caller's language on their record must match the agent's.</span></li>
     <li class="c-violet"><span class="n">3</span><span><b>Skill</b>: the menu option picks the team (Courses, Corporate, Students, Accounts).</span></li>
     <li class="c-amber"><span class="n">4</span><span><b>Longest idle</b>: among the agents left, whoever has waited longest.</span></li>
-    <li class="c-rose"><span class="n">5</span><span><b>Nobody free</b>: the caller waits with a position update; after 2 minutes, they're offered a WhatsApp callback.</span></li></ol>
+    <li class="c-violet"><span class="n">5</span><span><b>Overflow to a manager</b>: if no agent is free, the call rings the supervisor or manager on duty, who can answer from any screen. <button class="toggle ${v.overflow!==false?'on':''}" ${S.role==='admin'?'':'disabled'} data-act="ovf" aria-label="Overflow to manager on or off" style="vertical-align:middle"></button></span></li>
+    <li class="c-rose"><span class="n">6</span><span><b>Still nobody free</b>: the caller waits with a position update; after 2 minutes, they're offered a WhatsApp callback.</span></li></ol>
     <h2 style="margin-top:16px">Recording retention</h2>
     <table><tbody><tr><td>General and no-sale calls</td><td class="n">${k.general} months</td></tr><tr><td>Calls with a booking, quote or payment</td><td class="n">${k.sales/12} years after the course</td></tr><tr><td>Complaints and disputes</td><td class="n">Legal hold</td></tr></tbody></table>
     <p class="small muted">Deleted automatically when due. Final periods to be approved by NOSA's Information Officer.</p></div>
@@ -1177,7 +1181,7 @@ function vUsers(){
   const ed=S.role==='admin',RC={Agent:'c-blue',Supervisor:'c-violet',Manager:'c-amber',Admin:'c-rose'};
   const team=[...S.staff.map(u=>({...u,k:'s:'+u.id})),...S.agents.map(a=>({name:a.name,role:'Agent',lang:a.lang,skills:a.skills,email:a.email||a.name.toLowerCase().replace(/[^a-z]+/g,'.')+'@nosa.co.za',off:a.off,k:'a:'+a.id,ext:201+a.id}))];
   const f=S.uf||'All',list=team.filter(u=>f==='All'||u.role===f).sort((x,y)=>(x.off?1:0)-(y.off?1:0));
-  const perms=[['Take calls and chats, own customers and quotes','✓','','',''],['Live dashboard and agents’ pages','','✓','✓','✓'],['Listen, whisper, join and score calls','','✓','',''],['Approve quotes','','✓','','✓'],['Transfer clients between agents','✓','✓','✓','✓'],['Reports and PDFs','','✓','✓','✓'],['Phone line, commission, IVR, automations','','','','✓'],['Add and manage users','','','','✓']];
+  const perms=[['Take calls and chats, own customers and quotes','✓','','',''],['Live dashboard and agents’ pages','','✓','✓','✓'],['Listen, whisper, join and score calls','','✓','',''],['Approve quotes','','✓','','✓'],['Transfer clients between agents','✓','✓','✓','✓'],['Take calls when no agent is free (overflow)','✓','✓','✓',''],['Reports and PDFs','','✓','✓','✓'],['Phone line, commission, IVR, automations','','','','✓'],['Add and manage users','','','','✓']];
   return `<div class="row"><div><h1>Users and roles</h1><p class="sub">Add agents, supervisors, managers and admins, change roles, or deactivate someone who has left.</p></div><span class="sp"></span>${ed?'<button class="btn p" data-act="adduser"><i class="ti ti-user-plus"></i>Add user</button>':''}</div>
   <div class="row" style="gap:6px">${['All','Agent','Supervisor','Manager','Admin'].map(r=>`<button class="fpill ${r==='All'?'c-slate':RC[r]} ${f===r?'on':''}" data-act="uf" data-f="${r}"><span class="d"></span>${r==='All'?'Everyone':r+'s'}<span class="c">${r==='All'?team.filter(u=>!u.off).length:team.filter(u=>u.role===r&&!u.off).length}</span></button>`).join('')}</div>
   <div class="card scroll"><h2 style="margin:0 0 6px">Team</h2><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Languages</th><th>Teams</th><th>Status</th><th></th></tr></thead><tbody>${list.map(u=>`<tr style="${u.off?'opacity:.55':''}"><td><b>${esc(u.name)}</b>${u.ext?`<div class="small muted">Ext ${u.ext}</div>`:''}</td><td><span class="tag ${RC[u.role]}">${u.role}</span></td><td class="small">${esc(u.email||'')}</td><td class="small">${esc((u.lang||[]).join(', '))}</td><td class="small">${esc((u.skills||[]).join(', '))}</td><td>${u.off?'<span class="tag c-slate">Deactivated</span>':'<span class="tag c-green">Active</span>'}</td><td style="white-space:nowrap">${ed?`<button class="btn s" data-act="edituser" data-k="${u.k}">Edit</button>`:''}</td></tr>`).join('')}</tbody></table></div>
@@ -1455,9 +1459,9 @@ function openPhone(){document.body.classList.add('phone-open');S.phNew=0}
 
 /* ---------- call panel ---------- */
 function callBox(){
-  const c=S.call;if(!c||c.agent!==0||c.stage==='ivr')return '';
+  const c=S.call;if(!c||c.agent!==0||c.stage==='ivr')return '';if(c.mgr&&isAgent())return `<div class="bar"><span class="tag c-violet">Overflow</span><span class="small">${esc(C(c.cid).name)} is ringing the ${c.mgrRole}: no agent was free.</span></div>`;
   const ct=C(c.cid),hist=ct.timeline.slice(0,4);
-  if(c.stage==='ringing')return `<div class="pop ring"><div><div class="row"><span class="tag amb">${c.dir==='in'?'Incoming call':'Outbound call'}</span><span class="small muted">${c.dir==='in'?esc(QUEUES[c.opt].n)+' queue':'Auto-dialer'}</span></div>
+  if(c.stage==='ringing')return `<div class="pop ring"><div><div class="row"><span class="tag amb">${c.dir==='in'?'Incoming call':'Outbound call'}</span>${c.mgr?`<span class="tag c-violet">Overflow to ${esc(c.mgrRole)}</span>`:''}<span class="small muted">${c.dir==='in'?esc(QUEUES[c.opt].n)+' queue':'Auto-dialer'}</span></div>
      <h1 style="margin:8px 0 2px">${esc(ct.name)}</h1><div class="small muted">${esc(ct.phone)} · ${esc(ct.company||ct.type)} · ${esc(ct.lang)}</div>
      <p class="small" style="margin:10px 0 4px"><b>Interested in:</b> ${esc(ct.course)} · ${stageTag(ct.stage)}</p>
      ${c.why?`<div class="small"><b>Why this call came to you:</b><ul class="why">${c.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
@@ -1540,9 +1544,9 @@ function phone(){
   if(demo){
     if(c.stage==='ivr')over=`<div class="callscr"><div class="big">N</div><b>NOSA</b><div class="tm">Calling… IVR</div><div class="ivrtxt">${esc(S.ivr.greet)}<br><br>Press 1 for course bookings. 2 for corporate training and audits. 3 for current students. 4 for accounts.</div>
       <div class="keys">${[1,2,3,4].map(n=>`<button data-act="key" data-k="${n}">${n}<small>${['Courses','Corporate','Students','Accounts'][n-1]}</small></button>`).join('')}<button disabled>5</button><button disabled>6</button></div></div>`;
-    else if(c.stage==='ringing'&&c.dir==='in')over=`<div class="callscr"><div class="big">N</div><b>NOSA</b><div class="tm">Connecting you to ${esc(A(c.agent).name.split(' ')[0])}…</div><div class="ivrtxt">Hold music playing. Option ${c.opt}: ${esc(QUEUES[c.opt].n)}</div><div class="cbtns"><button style="background:#c0392b" data-act="custhang">End</button></div></div>`;
+    else if(c.stage==='ringing'&&c.dir==='in')over=`<div class="callscr"><div class="big">N</div><b>NOSA</b><div class="tm">Connecting you to ${c.mgr?'a manager':esc(A(c.agent).name.split(' ')[0])}…</div><div class="ivrtxt">Hold music playing. Option ${c.opt}: ${esc(QUEUES[c.opt].n)}</div><div class="cbtns"><button style="background:#c0392b" data-act="custhang">End</button></div></div>`;
     else if(c.stage==='ringing')over=`<div class="callscr"><div class="big">N</div><b>NOSA</b><div class="tm">Incoming call</div><div class="ivrtxt">${esc(C(c.cid).phone)} is ringing</div><div class="cbtns"><button style="background:#c0392b" data-act="custdecl">Decline</button><button style="background:#1c7a46" data-act="custans">Accept</button></div></div>`;
-    else if(c.stage==='live')over=`<div class="callscr"><div class="big">N</div><b>NOSA · ${esc(A(c.agent).name.split(' ')[0])}${(c.parts||[]).length?' + '+c.parts.length:''}</b><div class="tm">${dur((Date.now()-c.start)/1000)}</div><div class="ivrtxt">${c.dir==='out'?'"This call is recorded for quality and training purposes." ':''}You are talking to the agent.</div><div class="cbtns"><button style="background:#c0392b" data-act="custhang">End</button></div></div>`;
+    else if(c.stage==='live')over=`<div class="callscr"><div class="big">N</div><b>NOSA · ${c.mgr?esc(c.mgr.split(' ').slice(0,2).join(' ')):esc(A(c.agent).name.split(' ')[0])}${(c.parts||[]).length?' + '+c.parts.length:''}</b><div class="tm">${dur((Date.now()-c.start)/1000)}</div><div class="ivrtxt">${c.dir==='out'?'"This call is recorded for quality and training purposes." ':''}You are talking to the agent.</div><div class="cbtns"><button style="background:#c0392b" data-act="custhang">End</button></div></div>`;
   }
   if(S.waForm)over=`<form class="sheet" id="wform"><div class="shh"><b>Booking details</b><span>NOSA (demo) · secure form</span></div>
    <label>Full name<input name="name" value="Demo Customer" required></label><label>Email<input name="email" type="email" value="demo.customer@example.com" required></label>
@@ -1671,6 +1675,13 @@ function inbound(cid){
 function ivrKey(k){
   const c=S.call;if(!c)return;c.opt=k;
   const ct=C(c.cid);
+  {const boss=['manager','supervisor'].includes(S.role),free=S.agents.filter(a=>!a.off&&a.status==='available');
+   if(S.ivr.overflow!==false&&(boss||!free.length)){
+    if(boss)free.forEach(a=>{a.status='on_call';a.since=Date.now()});
+    const who=boss?ROLES[S.role].who:'the manager on duty';c.mgr=who;c.mgrRole=boss?S.role:'manager';c.agent=0;
+    c.why=['No agent free: all '+S.agents.filter(a=>!a.off).length+' agents are busy',`Overflow rule: rings the ${c.mgrRole} on duty`,'Language: '+ct.lang];
+    c.stage='ringing';c.left=20;c.ringAt=Date.now();log(`${ct.name} pressed ${k} (${QUEUES[k].n}). No agent free, so the call rings ${who} (${c.mgrRole}).`,'amb');
+    toast('No agent free: call goes to the '+c.mgrRole);render();return}}
   let r=route(ct,k);
   if(c.cid===0&&A(0).status==='available'){r={agent:0,why:['Last agent: you spoke to this customer recently','Language: English','Skill: '+QUEUES[k].skill]}}
   if(r.agent==null){log(ct.name+' is waiting in the '+QUEUES[k].n+' queue.','amb');r.agent=0;r.why.push('Demo: sent to you')}
@@ -1685,9 +1696,9 @@ function ivrKey(k){
   c.stage='ringing';c.left=20;c.ringAt=Date.now();A(0).status='ringing';
   render();
 }
-function answer(){const c=S.call;if(!c)return;c.wait=c.ringAt?(Date.now()-c.ringAt)/1000:0;c.stage='live';c.start=Date.now();A(0).status='on_call';A(0).since=Date.now();log('You answered '+C(c.cid).name+'. Recording started.');render()}
+function answer(){const c=S.call;if(!c)return;c.wait=c.ringAt?(Date.now()-c.ringAt)/1000:0;c.stage='live';c.start=Date.now();if(!c.mgr){A(0).status='on_call';A(0).since=Date.now()}log((c.mgr?c.mgr+' ('+c.mgrRole+')':'You')+' answered '+C(c.cid).name+'. Recording started.');render()}
 function missed(){
-  const c=S.call;if(!c)return;const ct=C(c.cid);S.call=null;A(0).status='available';A(0).since=Date.now();
+  const c=S.call;if(!c)return;const ct=C(c.cid);S.call=null;if(!c.mgr){A(0).status='available';A(0).since=Date.now()}
   S.calls.unshift({...mkCall(ct,null,'in',0,'Missed',new Date(),c.opt||1),lines:[]});
   tl(ct.id,'miss','Missed call');log('Missed call from '+ct.name+'.','red');if(ct.id===0)done('missed');
   if(auto('missed')){
@@ -1697,13 +1708,13 @@ function missed(){
   }
   render();
 }
-function hang(){const c=S.call;if(!c||c.stage!=='live')return;c.secs=Math.max(5,(Date.now()-c.start)/1000);c.wrapAt=Date.now();c.stage='wrap';A(0).status='wrap';A(0).since=Date.now();render()}
+function hang(){const c=S.call;if(!c||c.stage!=='live')return;c.secs=Math.max(5,(Date.now()-c.start)/1000);c.wrapAt=Date.now();c.stage='wrap';if(!c.mgr){A(0).status='wrap';A(0).since=Date.now()}render()}
 function save(){
   const c=S.call;if(!c||!c.out)return;done('answer');const ct=C(c.cid);
   const n=$('#notes');if(n)c.notes=n.value;
-  const rec=mkCall(ct,0,c.dir,c.secs,c.out,new Date(),c.opt||1);rec.wait=c.dir==='in'?Math.round(c.wait||0):0;rec.wrap=c.wrapAt?Math.max(1,Math.round((Date.now()-c.wrapAt)/1000)):0;S.calls.unshift(rec);(c.parts||[]).forEach(n=>{const a=S.agents.find(x=>x.name===n);if(a){a.status='available';a.since=Date.now()}});
+  const rec=mkCall(ct,c.mgr?null:0,c.dir,c.secs,c.out,new Date(),c.opt||1);if(c.mgr){rec.by=c.mgr;rec.byRole=c.mgrRole}rec.wait=c.dir==='in'?Math.round(c.wait||0):0;rec.wrap=c.wrapAt?Math.max(1,Math.round((Date.now()-c.wrapAt)/1000)):0;S.calls.unshift(rec);(c.parts||[]).forEach(n=>{const a=S.agents.find(x=>x.name===n);if(a){a.status='available';a.since=Date.now()}});
   if(ct.sched&&!ct.sched.done){ct.sched.done=true;if(ct.flag==='Overdue')ct.flag='Potential'}
-  ct.lastAgent=0;tl(ct.id,'call',(c.dir==='in'?'Inbound':'Outbound')+' call with Thandi · '+c.out+(c.notes?' · '+c.notes:''));
+  if(!c.mgr)ct.lastAgent=0;tl(ct.id,'call',(c.dir==='in'?'Inbound':'Outbound')+' call with '+(c.mgr?c.mgr+' ('+c.mgrRole+', overflow)':'Thandi')+' · '+c.out+(c.notes?' · '+c.notes:''));
   const map={'Booked (sale)':'Booked','Quote sent':'Quote sent','Not interested':'Lost','Wrong number':'Lost'};if(map[c.out])ct.stage=map[c.out];else if(ct.stage==='New')ct.stage='Contacted';
   S.queue=S.queue.filter(q=>q.cid!==ct.id||c.out==='Callback requested');
   if(c.out==='Callback requested')addQueue(ct.id,'Callback requested',new Date(Date.now()+86400e3));
@@ -1848,7 +1859,10 @@ function custWS(c,mine){
   else if(tb==='calls'){const ks=allCalls().filter(x=>x.cid===c.id&&x.agent!=null).sort((a,b)=>b.t-a.t);const r=ks.find(x=>x.id===S.sel.rec);
     body=ks.length?`${ks.map(k=>`<div class="li"><span class="ico ${k.dir==='in'?'c-blue':'c-teal'}"><i class="ti ti-phone-${k.dir==='in'?'incoming':'outgoing'}"></i></span><div class="tx"><b>${dshort(k.t)} ${hm(k.t)} · ${dur(k.secs)}</b><span>${k.dir==='in'?'Inbound':'Outbound'} · ${esc(A(k.agent).name)}</span></div><div class="rt">${outTag(k.out)}${k.secs?`<button class="btn s" data-act="crec" data-id="${k.id}"><i class="ti ti-player-play"></i>${r===k?'Hide':'Listen'}</button>`:''}</div></div>${r===k?recPanel(k):''}`).join('')}`:'<p class="muted small">No calls yet.</p>'}
   else if(tb==='quotes'){const qs=S.quotes.filter(q=>q.cid===c.id).sort((a,b)=>b.t-a.t);body=qs.length?quoteTable(qs,{cust:false}):'<p class="muted small">No quotes yet. Click Generate quote.</p>'}
-  return `<div class="cw-head"><span class="av lg" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><div class="tx"><h2 style="margin:0">${esc(c.name)}</h2><span class="small muted">${esc(c.phone)} · ${esc(c.company||c.type)} · ${esc(c.lang)} · ${esc(c.course)}</span></div><span class="sp"></span>${stageTag(c.stage)}${c.optout?'<span class="tag red">Opted out</span>':''}</div>
+  const first=[...c.timeline].sort((a,b)=>a.t-b.t)[0],lc=lastAct(c);
+  const bio=[['phone','Phone',esc(c.phone)],['mail','Email',esc(c.email||'Not captured yet')],['user','Type',esc(c.type)],['building','Company',esc(c.company||'—')],['language','Language',esc(c.lang)],['school','Interested in',esc(c.course)],['headset','Assigned agent',esc(A(c.owner).name)],['calendar','Client since',first?dshort(first.t):'Today'],['clock','Last contact',ago(lc)]];
+  return `<div class="cw-head"><span class="av lg" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><div class="tx"><h2 style="margin:0">${esc(c.name)}</h2><span class="small muted">${esc(c.company||c.type)}</span></div><span class="sp"></span>${stageTag(c.stage)}${c.optout?'<span class="tag red">Opted out</span>':''}</div>
+   <section class="bio" aria-label="Client details"><div class="bioh"><i class="ti ti-id"></i>Client details</div><dl>${bio.map(([ic,k,v])=>`<div><dt><i class="ti ti-${ic}"></i>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
    ${progBar(c)}
    ${mine?`<div class="cw-acts"><button class="btn p" data-act="callnow" data-id="${c.id}" ${S.call?'disabled':''}><i class="ti ti-phone"></i>Call now</button><button class="btn" data-act="ctab" data-t="WhatsApp"><i class="ti ti-brand-whatsapp"></i>Chat</button><button class="btn" data-act="ctab" data-t="Email"><i class="ti ti-mail"></i>Email</button><button class="btn" data-act="sched" data-id="${c.id}"><i class="ti ti-calendar-plus"></i>Schedule call</button><button class="btn" data-act="newquote" data-id="${c.id}"><i class="ti ti-file-invoice"></i>Generate quote</button><button class="btn" data-act="xferc" data-id="${c.id}"><i class="ti ti-arrows-exchange"></i>Transfer</button></div>`:['supervisor','manager','admin'].includes(S.role)?`<div class="cw-acts"><button class="btn" data-act="xferc" data-id="${c.id}"><i class="ti ti-arrows-exchange"></i>Transfer to another agent</button><span class="small muted" style="align-self:center">Owner: ${esc(A(c.owner).name)}</span></div>`:''}
    <div class="cw-flag"><span class="small muted">Flag</span>${mine?`<select class="in" id="flagsel" data-id="${c.id}">${FLAGS.filter(x=>x!=='Overdue').map(x=>`<option ${x===c.flag?'selected':''}>${x}</option>`).join('')}</select><input class="in" id="flagnote" data-id="${c.id}" placeholder="Why? e.g. good conversation, call after payday" value="${esc(c.flagNote||'')}" autocomplete="off"><button class="btn s" data-act="flagsave" data-id="${c.id}">Save</button>`:`${flagTag(fl)}<span class="small">${esc(c.flagNote||'')}</span>`}${fl==='Overdue'?flagTag('Overdue'):''}</div>
@@ -2086,8 +2100,8 @@ function vCommSet(){
 /* ---------- user guide per role ---------- */
 const GUIDE={
  agent:[['headset','Take calls','Set yourself Available. When a call rings, the customer details pop up. Click Answer.'],['users','My leads','Your customers, most recent first. Open one to call, chat, email or see past calls.'],['flag','Flag customers','Mark them Potential, Pending, Cancelled or Invalid with a short note.'],['calendar-time','Schedule calls','Agree a time with the customer. You get a reminder 10 minutes before.'],['file-invoice','Quotes','Generate a quote. Your supervisor approves it, then it goes to the customer.'],['arrows-exchange','Transfer a client','Hand a customer to another agent, with a reason. Everything moves with them.'],['coins','Commission','See what you earned from paid bookings.'],['messages','Team chat','Ask your supervisor for help or approvals.']],
- supervisor:[['layout-dashboard','Live dashboard','Who is available, on a call or on break.'],['users','Agents','Open an agent to see their calls, recordings, chats, emails and quotes.'],['headphones','Listen in','Listen, whisper or join a live call.'],['file-invoice','Approve quotes','Agents’ quotes wait for you in Team chat.'],['star','Score calls','Open a recording on the agent page and tick the checklist.'],['arrows-exchange','Transfer clients','Move a customer to another agent from the agent page or the Leads report.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
- manager:[['layout-dashboard','Live dashboard','The whole team at a glance.'],['users','Agents','Each agent’s numbers and customers.'],['arrows-exchange','Transfer clients','Rebalance customers between agents.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
+ supervisor:[['layout-dashboard','Live dashboard','Who is available, on a call or on break.'],['users','Agents','Open an agent to see their calls, recordings, chats, emails and quotes.'],['headphones','Listen in','Listen, whisper or join a live call.'],['file-invoice','Approve quotes','Agents’ quotes wait for you in Team chat.'],['star','Score calls','Open a recording on the agent page and tick the checklist.'],['arrows-exchange','Transfer clients','Move a customer to another agent from the agent page or the Leads report.'],['phone-incoming','Overflow calls','If no agent is free, calls ring you. Answer from any screen.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
+ manager:[['layout-dashboard','Live dashboard','The whole team at a glance.'],['users','Agents','Each agent’s numbers and customers.'],['arrows-exchange','Transfer clients','Rebalance customers between agents.'],['phone-incoming','Overflow calls','If no agent is free, calls ring you. Answer from any screen.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
  admin:[['plug-connected','Phone line','Enter the VoIP details from your provider.'],['coins','Commission','Set the rate. It is calculated automatically.'],['users','Agents','See every agent and pay commission.'],['route','WhatsApp journey','Change what customers get on WhatsApp.'],['user-shield','Users and roles','Add agents and set who can do what.']]};
 function vGuide(){
   const r=S.role,w=WALKS[r];
@@ -2101,7 +2115,7 @@ function render(){
   const keep=document.activeElement&&document.activeElement.id;
   const notes=$('#notes');if(notes&&S.call)S.call.notes=notes.value;
   if(!can(S.view))S.view=ROLES[S.role].home;
-  nav();$('#callbox').innerHTML=isAgent()?callBox():S.role==='supervisor'&&S.mon?monBox():(S.call&&S.call.agent===0&&S.call.stage!=='ivr'?`<div class="bar"><span class="tag amb">Call for Thandi</span><span class="small">${esc(C(S.call.cid).name)} is ${S.call.stage==='ringing'?'ringing':'on a call'}. Switch to the agent view to handle it.</span><span class="sp"></span><button class="btn s p" data-act="toagent">Agent view</button></div>`:'');
+  nav();$('#callbox').innerHTML=isAgent()||(S.call&&S.call.mgr&&['manager','supervisor'].includes(S.role))?callBox():S.role==='supervisor'&&S.mon?monBox():(S.call&&S.call.agent===0&&S.call.stage!=='ivr'?`<div class="bar"><span class="tag amb">Call for Thandi</span><span class="small">${esc(C(S.call.cid).name)} is ${S.call.stage==='ringing'?'ringing':'on a call'}. Switch to the agent view to handle it.</span><span class="sp"></span><button class="btn s p" data-act="toagent">Agent view</button></div>`:'');
   {const b=$('#phnew');b.hidden=!S.phNew;b.textContent=S.phNew||''}
   $('#whoami').innerHTML=`<b>${esc(ROLES[S.role].who)}</b><span>${esc(ROLES[S.role].title.split(' · ')[0])}</span>`;$('#avt').textContent=ini(ROLES[S.role].who);
   $('#mtitle').textContent=(VIEWS.find(v=>v[0]===S.view)||['',''])[1];$('#crumb').innerHTML=`<span>${esc(ROLES[S.role].title.split(' · ')[0])}</span><i class="ti ti-chevron-right"></i><b>${esc((VIEWS.find(v=>v[0]===S.view)||['',''])[1])}</b>`;
@@ -2159,6 +2173,7 @@ document.addEventListener('click',e=>{
   else if(a==='per'){S.per=b.dataset.p;render()}
   else if(a==='rtab'){S.rtab=b.dataset.t;S.sel.rec=null;render()}
   else if(a==='qf'){S.qf=b.dataset.f;render()}
+  else if(a==='ovf'){S.ivr.overflow=S.ivr.overflow===false;toast('Overflow to manager '+(S.ivr.overflow?'on':'off'));render()}
   else if(a==='cmf'){S.cmf=b.dataset.f;render()}
   else if(a==='rscope'){S.rscope=b.dataset.s;S.rtab=S.rscope==='agent'?'summary':'performance';S.sel.rec=null;render()}
   else if(a==='xferc')xferClientForm(+b.dataset.id);
