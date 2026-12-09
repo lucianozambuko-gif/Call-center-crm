@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v21 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v23 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -653,10 +653,25 @@ body.phone-open #b-phone{background:#27272a}
 .psteps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pst{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
 .pst>i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:600;background:var(--line2);border:1px solid var(--line)}
 .pst.on{color:var(--ink);font-weight:500}.pst.on>i{background:var(--teal);border-color:var(--teal);color:#fff}.pst.on>i i{font-size:13px}
-.comms{display:flex;flex-direction:column}.cm{display:flex;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line2);border-radius:8px}.cm[data-act]{cursor:pointer}.cm[data-act]:hover{background:var(--line2)}.cm .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cm time{font-size:12px;color:var(--muted);white-space:nowrap}
+/* communication timeline, colour-coded */
+.k-wa{--k:#16a34a;--kb:light-dark(#f0fdf4,#0c2416)}.k-em{--k:#2563eb;--kb:light-dark(#eff6ff,#0d1a33)}.k-sms{--k:#64748b;--kb:light-dark(#f8fafc,#1a1d22)}.k-call{--k:#0d9488;--kb:light-dark(#f0fdfa,#0a2421)}.k-miss{--k:#e11d48;--kb:light-dark(#fff1f2,#2a0a12)}.k-q{--k:#7c3aed;--kb:light-dark(#f5f3ff,#1a1230)}.k-note{--k:#d97706;--kb:light-dark(#fffbeb,#261a06)}.k-all{--k:#52525b;--kb:var(--line2)}
+.cmf{display:flex;gap:6px;flex-wrap:wrap}
+.cmc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:3px 10px;font:500 12.5px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.cmc .d{width:8px;height:8px;border-radius:50%;background:var(--k)}.cmc .c{color:var(--muted)}.cmc.on{background:var(--kb);border-color:var(--k)}
+.comms{display:flex;flex-direction:column;gap:6px;max-height:min(520px,calc(100vh - 300px));overflow-y:auto;padding:2px 6px 8px 2px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.cmday{position:sticky;top:-10px;z-index:1;background:var(--bg);font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 2px 4px}
+.cm{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:9px;background:var(--kb);border-left:3px solid var(--k);flex:none}
+.cm[data-act]{cursor:pointer}.cm[data-act]:hover{filter:brightness(.97)}
+.cm.din{margin-right:48px}.cm.dout{margin-left:48px}
+.cmi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--panel);color:var(--k);flex:none;border:1px solid color-mix(in srgb,var(--k) 25%,transparent)}.cmi i{font-size:15px}
+.cm .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cmh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.cmh b{font-size:13.5px}.cmh time{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.cmt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--k)}
+.cmx{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:700px){.cm.din,.cm.dout{margin:0}}
 .xlist{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}.xopt{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.xopt:has(input:checked){border-color:var(--teal);background:var(--teal2)}.xopt .tx{flex:1;display:flex;flex-direction:column}
 .seg.scope button{display:inline-flex;align-items:center;gap:6px}
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:900px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.chks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.chks label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:400}.deact{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.deact summary{cursor:pointer;font-size:13.5px;color:var(--claret)}
 .pln{flex:1;min-width:12px;height:2px;background:var(--line)}
 .cw{display:grid;grid-template-columns:300px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-height:max(520px,calc(100vh - 260px));overflow:hidden}
 .cw-list{border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 200px)}
@@ -674,8 +689,8 @@ body.phone-open #b-phone{background:#27272a}
 .cw-sched>span:not(.sp):not(.row){flex:1;min-width:200px}.cw-sched{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:light-dark(#eff6ff,#0f1d33);border:1px solid light-dark(#bfdbfe,#1e3a5f);font-size:13.5px;flex-wrap:wrap}.cw-sched>i{font-size:18px;color:#2563eb}
 .cw-sched.late{background:light-dark(#fff1f2,#2a0a12);border-color:light-dark(#fecdd3,#5b1a2a)}.cw-sched.late>i{color:var(--claret)}
 .aisum{border:1px dashed light-dark(#c4b5fd,#5b4b8a);background:light-dark(#faf8ff,#17112a);border-radius:10px;padding:10px 12px}.aisum .ail{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:600;color:light-dark(#6d28d9,#c4b5fd)}.aisum p{margin:4px 0 0;font-size:13.5px;line-height:1.5}
-.ctabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}.ctabs button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:9px 12px;font:500 13.5px inherit;font-family:inherit;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
-.ctabs button.on{color:var(--ink);border-bottom-color:var(--teal)}.ctabs button .cnt{font-size:11px;background:var(--line2);border-radius:99px;padding:0 6px}.ctabs.wide{margin-bottom:2px}
+.ctabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}.ctabs button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:9px 12px;font-size:13.5px;font-weight:500;font-family:inherit;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.ctabs button.on{color:var(--ink);border-bottom-color:var(--teal)}.ctabs button{flex:none}.ctabs{scrollbar-width:thin}.ctabs button>i{flex:none;display:inline-block;width:16px;font-size:15px;line-height:1;text-align:center}.cmf .cmc,.seg button>i{flex:none}.seg button>i{display:inline-block;width:15px}.ctabs button .cnt{font-size:11px;background:var(--line2);border-radius:99px;padding:0 6px}.ctabs.wide{margin-bottom:2px}
 .cw-body{display:flex;flex-direction:column;gap:8px;min-width:0}.cwm{max-height:360px;min-height:180px;border:1px solid var(--line);border-radius:10px}
 .cw-body .ibx-comp{border:1px solid var(--line);border-radius:10px}
 .recp{border:1px solid var(--line);border-radius:10px;padding:12px;margin:4px 0 8px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
@@ -890,7 +905,7 @@ function nav(){
   S.lastView=S.view;
   const free=S.agents.filter(a=>a.status==='available').length,topen=S.nopen.team;
   if(isAgent())h+=`<div class="ng team"><button class="ngh small" data-g="team" aria-expanded="${!!topen}"><span>Your team</span><span class="tsum"><span class="dot" style="background:${stDot.available}"></span>${free} free</span><i class="ti ti-chevron-${topen?'down':'right'} chev"></i></button>
-   ${topen?`<div class="ngi">${S.agents.map(a=>`<div class="tm"><span class="av" style="background:${a.color}">${ini(a.name)}<i style="background:${stDot[a.status]}"></i></span><span>${esc(a.name)}</span></div>`).join('')}</div>`:''}</div>`;
+   ${topen?`<div class="ngi">${S.agents.filter(a=>!a.off).map(a=>`<div class="tm"><span class="av" style="background:${a.color}">${ini(a.name)}<i style="background:${stDot[a.status]}"></i></span><span>${esc(a.name)}</span></div>`).join('')}</div>`:''}</div>`;
   $('#nav').innerHTML=h;
 }
 
@@ -921,7 +936,7 @@ function vDashboard(){
   const kp=[['Calls today',s.total,Math.round(s.ans/Math.max(1,s.total)*100)+'% answered','phone','c-blue'],['Missed',s.missed,'WhatsApp sent to each','phone-x','c-rose'],['Avg wait',dur(s.avgWait),s.sl+'% answered in 20s','clock','c-amber'],['Sales today',s.sales,(S.waSales?S.waSales+' via WhatsApp':'courses booked'),'circle-check','c-green'],
    ...(more?[['Answered',s.ans,'calls','phone-check','c-teal'],['Avg call length',dur(s.aht),'minutes','hourglass','c-slate'],['Conversion',s.conv+'%','of answered calls','trending-up','c-violet'],['Avg wrap-up',dur(s.avgWrap),'after each call','notes','c-slate']]:[])];
   const busy=S.agents.filter(a=>a.status==='on_call').length,av=S.agents.filter(a=>a.status==='available').length;
-  return `<div class="row"><div><h1>${busy} of 8 agents on calls, ${s.sales} courses booked today</h1><p class="sub">Live. Sample data.</p></div><span class="sp"></span><button class="btn s" data-act="more" data-k="dash"><i class="ti ti-${more?'chevron-up':'adjustments-horizontal'}"></i>${more?'Fewer details':'More details'}</button></div>
+  return `<div class="row"><div><h1>${busy} of ${S.agents.filter(a=>!a.off).length} agents on calls, ${s.sales} courses booked today</h1><p class="sub">Live. Sample data.</p></div><span class="sp"></span><button class="btn s" data-act="more" data-k="dash"><i class="ti ti-${more?'chevron-up':'adjustments-horizontal'}"></i>${more?'Fewer details':'More details'}</button></div>
   <div class="kpis">${kp.map(k=>`<div class="kpi ${k[4]}"><div class="kh"><span class="ic"><i class="ti ti-${k[3]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('')}</div>
   ${more?`<div class="card"><h2>Queue performance</h2><div class="qstats">
    <div><span class="l">Waiting now</span><b class="${s.waiting?'hot':''}">${s.waiting}</b><span class="d">${s.waiting?'longest '+dur(s.waitNow):'nobody waiting'}</span></div>
@@ -931,7 +946,7 @@ function vDashboard(){
   </div></div>`:''}
   <div class="grid split wide">
    <div class="card"><h2>Agents</h2>${(()=>{const ks=['on_call','wrap','available','break'],tot=S.agents.length;return `<div class="sbar">${ks.map(k=>{const n=S.agents.filter(a=>a.status===k||(k==='wrap'&&a.status==='ringing')).length;return n?`<i class="b-${k}" style="flex:${n}"></i>`:''}).join('')}</div><div class="slegend">${ks.map(k=>{const n=S.agents.filter(a=>a.status===k||(k==='wrap'&&a.status==='ringing')).length;return `<span><i class="b-${k}"></i>${stTag[k][1]} <b>${n}</b></span>`}).join('')}</div>`})()}
-    <div class="alist">${[...S.agents].sort((a,b)=>['on_call','ringing','wrap','available','break'].indexOf(a.status)-['on_call','ringing','wrap','available','break'].indexOf(b.status)).map(a=>`<div class="arow"><span class="av ring-${a.status}" style="background:${a.color}">${ini(a.name)}</span><span class="tx"><b>${esc(a.name)}${a.id===0?' <span class="muted">(you)</span>':''}</b><span>${a.lang.join(' · ')}</span></span><span class="sp-${a.status} pill">${stTag[a.status][1]}<em>${dur((Date.now()-a.since)/1000)}</em></span>${S.role==='supervisor'?(a.status==='on_call'&&a.id!==0?`<button class="btn s" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen</button>`:'<span class="lsp"></span>'):''}</div>`).join('')}</div></div>
+    <div class="alist">${[...S.agents].filter(a=>!a.off).sort((a,b)=>['on_call','ringing','wrap','available','break'].indexOf(a.status)-['on_call','ringing','wrap','available','break'].indexOf(b.status)).map(a=>`<div class="arow"><span class="av ring-${a.status}" style="background:${a.color}">${ini(a.name)}</span><span class="tx"><b>${esc(a.name)}${a.id===0?' <span class="muted">(you)</span>':''}</b><span>${a.lang.join(' · ')}</span></span><span class="sp-${a.status} pill">${stTag[a.status][1]}<em>${dur((Date.now()-a.since)/1000)}</em></span>${S.role==='supervisor'?(a.status==='on_call'&&a.id!==0?`<button class="btn s" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen</button>`:'<span class="lsp"></span>'):''}</div>`).join('')}</div></div>
    <div class="card"><h2>Live activity</h2><div class="act">${S.feed.length?S.feed.map(f=>{const [ic,c]=fIcon(f);return `<div class="ev"><span class="ei ${c}"><i class="ti ti-${ic}"></i></span><span class="et">${esc(f.x)}</span><time>${hm(f.t)}</time></div>`}).join(''):'<div class="empty" style="border:0;padding:8px 0"><i class="ti ti-activity"></i><div>Nothing yet. Use the demo bar at the bottom and events appear here live.</div></div>'}</div></div>
   </div>
   ${more?`<div class="card"><h2>Missed calls by hour</h2>${hourBars()}</div>`:''}`;
@@ -1159,11 +1174,50 @@ function vNext(){
   </div>`;
 }
 function vUsers(){
-  const team=[{name:'Nandi Zwane',role:'Supervisor',lang:['English','isiZulu'],skills:['All teams']},{name:'Mr Pillay (sample)',role:'Manager',lang:['English'],skills:['Reports']},...S.agents.map(a=>({name:a.name,role:'Agent',lang:a.lang,skills:a.skills}))];
-  const perms=[['Take calls and chats','✓','','',''],['See only own leads and calls','✓','','',''],['Live board','','✓','✓','✓'],['Listen, whisper, join calls','','✓','',''],['Score recorded calls (QA)','','✓','',''],['Reports','','✓','✓',''],['Edit IVR, routing, automations','','','','✓'],['Manage users','','','','✓'],['Retention and POPIA requests','','','','✓ (Information Officer)']];
-  return `<div><h1>Users and roles</h1><p class="sub">Who can see and change what. Sample team for the demo.</p></div>
-  <div class="card scroll"><h2>What each role can do</h2><table><thead><tr><th>Permission</th><th class="n">Agent</th><th class="n">Supervisor</th><th class="n">Manager</th><th class="n">Admin</th></tr></thead><tbody>${perms.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(x=>`<td class="n">${x?'<i class="ti ti-circle-check ck" aria-label="Yes"></i>'+(x.length>1?'<span class="small muted"> '+x.slice(2)+'</span>':''):'<span class="dash">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <div class="card scroll"><div class="row"><h2 style="margin:0">Team (${team.length})</h2><span class="sp"></span><button class="btn s" data-act="adduser">Invite user</button></div><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Languages</th><th>Skills</th></tr></thead><tbody>${team.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td><span class="tag ${({Agent:'c-blue',Supervisor:'c-violet',Manager:'c-amber',Admin:'c-rose'})[u.role]}">${u.role}</span></td><td>${esc(u.lang.join(', '))}</td><td>${esc(u.skills.join(', '))}</td></tr>`).join('')}</tbody></table></div>`;
+  const ed=S.role==='admin',RC={Agent:'c-blue',Supervisor:'c-violet',Manager:'c-amber',Admin:'c-rose'};
+  const team=[...S.staff.map(u=>({...u,k:'s:'+u.id})),...S.agents.map(a=>({name:a.name,role:'Agent',lang:a.lang,skills:a.skills,email:a.email||a.name.toLowerCase().replace(/[^a-z]+/g,'.')+'@nosa.co.za',off:a.off,k:'a:'+a.id,ext:201+a.id}))];
+  const f=S.uf||'All',list=team.filter(u=>f==='All'||u.role===f).sort((x,y)=>(x.off?1:0)-(y.off?1:0));
+  const perms=[['Take calls and chats, own customers and quotes','✓','','',''],['Live dashboard and agents’ pages','','✓','✓','✓'],['Listen, whisper, join and score calls','','✓','',''],['Approve quotes','','✓','','✓'],['Transfer clients between agents','✓','✓','✓','✓'],['Reports and PDFs','','✓','✓','✓'],['Phone line, commission, IVR, automations','','','','✓'],['Add and manage users','','','','✓']];
+  return `<div class="row"><div><h1>Users and roles</h1><p class="sub">Add agents, supervisors, managers and admins, change roles, or deactivate someone who has left.</p></div><span class="sp"></span>${ed?'<button class="btn p" data-act="adduser"><i class="ti ti-user-plus"></i>Add user</button>':''}</div>
+  <div class="row" style="gap:6px">${['All','Agent','Supervisor','Manager','Admin'].map(r=>`<button class="fpill ${r==='All'?'c-slate':RC[r]} ${f===r?'on':''}" data-act="uf" data-f="${r}"><span class="d"></span>${r==='All'?'Everyone':r+'s'}<span class="c">${r==='All'?team.filter(u=>!u.off).length:team.filter(u=>u.role===r&&!u.off).length}</span></button>`).join('')}</div>
+  <div class="card scroll"><h2 style="margin:0 0 6px">Team</h2><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Languages</th><th>Teams</th><th>Status</th><th></th></tr></thead><tbody>${list.map(u=>`<tr style="${u.off?'opacity:.55':''}"><td><b>${esc(u.name)}</b>${u.ext?`<div class="small muted">Ext ${u.ext}</div>`:''}</td><td><span class="tag ${RC[u.role]}">${u.role}</span></td><td class="small">${esc(u.email||'')}</td><td class="small">${esc((u.lang||[]).join(', '))}</td><td class="small">${esc((u.skills||[]).join(', '))}</td><td>${u.off?'<span class="tag c-slate">Deactivated</span>':'<span class="tag c-green">Active</span>'}</td><td style="white-space:nowrap">${ed?`<button class="btn s" data-act="edituser" data-k="${u.k}">Edit</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card scroll"><h2>What each role can do</h2><table><thead><tr><th>Permission</th><th class="n">Agent</th><th class="n">Supervisor</th><th class="n">Manager</th><th class="n">Admin</th></tr></thead><tbody>${perms.map(p=>`<tr><td>${p[0]}</td>${p.slice(1).map(x=>`<td class="n">${x?'<i class="ti ti-circle-check ck" aria-label="Yes"></i>':'<span class="dash">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const LANGS=['English','isiZulu','Afrikaans','Sesotho','isiXhosa','Setswana','Sepedi','Xitsonga'],SKILLS=['Courses','Corporate','Students','Accounts'];
+function userForm(k){
+  let u={name:'',role:'Agent',email:'',phone:'',lang:['English'],skills:['Courses']};const isA=k&&k.startsWith('a:'),id=k?k.slice(2):null;
+  if(k){if(isA){const a=A(+id);u={name:a.name,role:'Agent',email:a.email||'',phone:a.phone||'',lang:a.lang,skills:a.skills,off:a.off}}else u={...S.staff.find(x=>String(x.id)===id)}}
+  const own=isA?S.contacts.filter(c=>c.owner===+id).length:0;
+  $('#modal').innerHTML=`<div class="ov"><form class="dlg" id="userf" data-k="${k||''}" style="max-width:560px"><div class="row"><h2 style="margin:0">${k?'Edit '+esc(u.name):'Add user'}</h2><span class="sp"></span><button type="button" class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <div class="grid g2" style="margin-top:12px"><label class="field">Full name<input name="name" value="${esc(u.name)}" required></label>
+   <label class="field">Role<select name="role" id="urole" ${isA?'disabled':''}>${(isA?['Agent']:k?['Supervisor','Manager','Admin']:['Agent','Supervisor','Manager','Admin']).map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></label>
+   <label class="field">Email (login and invite)<input name="email" type="email" value="${esc(u.email||'')}" required placeholder="name@nosa.co.za"></label>
+   <label class="field">Mobile<input name="phone" value="${esc(u.phone||'')}" placeholder="optional"></label></div>
+   <div class="field" style="margin-top:8px">Languages<div class="chks">${LANGS.map(l=>`<label><input type="checkbox" name="lang" value="${l}" ${(u.lang||[]).includes(l)?'checked':''}>${l}</label>`).join('')}</div></div>
+   <div class="field" style="margin-top:8px">Teams${isA||!k?' (agents get calls for these menu options)':''}<div class="chks">${SKILLS.map(l=>`<label><input type="checkbox" name="skills" value="${l}" ${(u.skills||[]).includes(l)||((u.skills||[]).includes('All teams'))?'checked':''}>${l}</label>`).join('')}</div></div>
+   ${isA?'<p class="small muted">To make an agent a supervisor or manager, add them with the new role and deactivate the agent account. Their customers move to another agent first.</p>':''}
+   ${k&&!u.off?`<details class="deact"><summary>Deactivate ${esc(u.name.split(' ')[0])}</summary>${isA?`<p class="small">${own} customer${own===1?'':'s'} will move to:</p><select class="in" name="moveto">${S.agents.filter(a=>!a.off&&a.id!==+id).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>`:''}<button type="button" class="btn s r" data-act="deact" data-k="${k}" style="margin-top:8px">Deactivate</button></details>`:''}
+   ${k&&u.off?`<button type="button" class="btn s" data-act="react" data-k="${k}" style="margin-top:8px">Reactivate</button>`:''}
+   <div class="row" style="margin-top:14px"><span class="small muted">${k?'':'Demo: an invite email would be sent.'}</span><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p">${k?'Save':'Add user'}</button></div></form></div>`;
+}
+function saveUser(k,f){
+  const name=f.getAll?f.get('name').trim():'',lang=f.getAll('lang'),skills=f.getAll('skills'),email=f.get('email').trim(),phone=f.get('phone').trim();
+  if(!lang.length){toast('Pick at least one language');return}
+  if(!k){const role=f.get('role');
+    if(role==='Agent'){const id=S.agents.length;S.agents.push({id,name,lang,skills:skills.length?skills:['Courses'],status:'available',since:Date.now(),color:COLORS[id%COLORS.length],email,phone});S0agents.push({name});log('Admin added agent '+name+'.','ok');toast(name+' added as an agent (Ext '+(201+id)+')')}
+    else{S.staff.push({id:'u'+Date.now(),name,role,lang,skills:!skills.length||skills.length===SKILLS.length?['All teams']:skills,email,phone});log('Admin added '+name+' as '+role.toLowerCase()+'.','ok');toast(name+' added as '+role.toLowerCase())}}
+  else if(k.startsWith('a:')){const a=A(+k.slice(2));Object.assign(a,{name,lang,skills:skills.length?skills:a.skills,email,phone});S0agents[a.id]={name};toast('Saved')}
+  else{const u=S.staff.find(x=>String(x.id)===k.slice(2)),old=u.role;Object.assign(u,{name,role:f.get('role'),lang,skills:!skills.length||skills.length===SKILLS.length?['All teams']:skills,email,phone});if(old!==u.role)log(`Admin changed ${name} from ${old.toLowerCase()} to ${u.role.toLowerCase()}.`,'amb');toast(old!==u.role?`${name} is now ${u.role==='Admin'?'an':'a'} ${u.role.toLowerCase()}`:'Saved')}
+  $('#modal').innerHTML='';render();
+}
+function deactUser(k){
+  if(k.startsWith('a:')){const a=A(+k.slice(2)),sel=document.querySelector('#userf [name=moveto]'),to=sel?+sel.value:null;
+    if(a.id===0){toast('Thandi is the demo agent, so she can’t be deactivated here');return}
+    const cs=S.contacts.filter(c=>c.owner===a.id);if(cs.length&&to==null){toast('No other agent to move customers to');return}
+    cs.forEach(c=>{c.owner=to;tl(c.id,'note',`Moved from ${a.name} to ${A(to).name} (agent deactivated)`)});a.off=true;a.status='break';
+    log(`Admin deactivated ${a.name}. ${cs.length} customer(s) moved to ${to!=null?A(to).name:'nobody'}.`,'amb');toast(`${a.name} deactivated${cs.length?'; '+cs.length+' customer(s) moved to '+A(to).name:''}`)}
+  else{const u=S.staff.find(x=>String(x.id)===k.slice(2));u.off=true;toast(u.name+' deactivated')}
+  $('#modal').innerHTML='';render();
 }
 function monBox(){
   const m=S.mon;if(!m)return '';const a=A(m.aid);
@@ -1739,6 +1793,7 @@ function seedV14(){
   S.tread={1:1,3:1};
   S.hist=[];for(let i=0;i<160;i++){const c=rnd(S.contacts.slice(1)),d=ri(1,330),t=new Date(now-d*86400e3-ri(0,8)*3600e3);const k=mkCall(c,ri(0,7),Math.random()<.65?'in':'out',ri(80,500),rnd(OUTCOMES),t,ri(1,4));S.hist.push(k)}
   S.voip={provider:'Afrihost',host:'sip.afrihost.co.za',port:'5060',transport:'UDP',user:'nosa-contact',pass:'demo-password',cli:'087 330 3790',rec:true,state:'Connected',lat:31};
+  S.staff=[{id:'u1',name:'Nandi Zwane',role:'Supervisor',lang:['English','isiZulu'],skills:['All teams'],email:'nandi.zwane@nosa.co.za'},{id:'u2',name:'Mr Pillay (sample)',role:'Manager',lang:['English'],skills:['All teams'],email:'manager@nosa.co.za'},{id:'u3',name:'NOSA admin',role:'Admin',lang:['English'],skills:['All teams'],email:'admin@nosa.co.za'}];
   S.per='today';S.ctab='activity';S.atab='overview';S.rtab='performance';S.rag='all';S.lflag='All';S.lq='';S.sel.agent=null;S.sel.cust=null;S.sel.ath=null;
 }
 
@@ -1771,18 +1826,23 @@ function convSummary(c){
   return parts.length?parts.join(' '):'No conversations yet. This is a new lead.';
 }
 function custWS(c,mine){
-  const tabs=[['activity','All communication','history'],['WhatsApp','WhatsApp','brand-whatsapp'],['Email','Email','mail'],['SMS','SMS','message'],['calls','Calls','phone'],['quotes','Quotes','file-invoice']];
+  const tabs=[['activity','Everything','history'],['WhatsApp','WhatsApp','brand-whatsapp'],['Email','Email','mail'],['SMS','SMS','message'],['calls','Calls','phone'],['quotes','Quotes','file-invoice']];
   const tb=S.ctab||'activity',fl=effFlag(c);
   const cnt=k=>k==='calls'?allCalls().filter(x=>x.cid===c.id&&x.agent!=null).length:k==='quotes'?S.quotes.filter(q=>q.cid===c.id).length:['WhatsApp','Email','SMS'].includes(k)?(S.threads.find(t=>t.cid===c.id&&t.ch===k)?.msgs.length||0):0;
   let body='';
-  if(tb==='activity'){const ev=[];const CI={WhatsApp:['brand-whatsapp','c-green'],Email:['mail','c-blue'],SMS:['message','c-slate']};
-    S.threads.filter(t=>t.cid===c.id).forEach(th=>th.msgs.forEach(m=>ev.push({t:m.t,ic:CI[th.ch],h:`${th.ch} ${m.d==='in'?'from '+esc(c.name.split(' ')[0]):m.auto?'sent automatically':'from '+esc((m.a||'Agent').split(' ')[0])}`,x:esc(m.x.split('\n').slice(0,3).join(' · ')),tab:th.ch})));
-    allCalls().filter(k=>k.cid===c.id).forEach(k=>ev.push({t:k.t,ic:k.secs?[k.dir==='in'?'phone-incoming':'phone-outgoing','c-teal']:['phone-x','c-rose'],h:`${k.dir==='in'?'Inbound':'Outbound'} call${k.agent!=null?' with '+esc(A(k.agent).name.split(' ')[0]):''}${k.secs?' · '+dur(k.secs):''}`,x:outTag(k.out),tab:'calls',raw:1}));
-    S.quotes.filter(q=>q.cid===c.id).forEach(q=>ev.push({t:q.t,ic:['file-invoice','c-violet'],h:`Quote ${q.id} · ${rand(q.total)}`,x:qTag(q.status),tab:'quotes',raw:1}));
-    c.timeline.filter(t=>(t.k==='call'||t.k==='miss')&&!allCalls().some(k=>k.cid===c.id&&Math.abs(k.t-t.t)<5*60e3)).forEach(t=>ev.push({t:t.t,ic:t.k==='miss'?['phone-x','c-rose']:['phone','c-teal'],h:t.k==='miss'?'Missed call':'Call',x:esc(t.x)}));
-    c.timeline.filter(t=>t.k==='note').forEach(t=>ev.push({t:t.t,ic:['notes','c-amber'],h:'Note',x:esc(t.x)}));
+  if(tb==='activity'){const ev=[];
+    S.threads.filter(t=>t.cid===c.id).forEach(th=>th.msgs.forEach(m=>ev.push({t:m.t,k:th.ch,dir:m.d,auto:!!m.auto,ic:{WhatsApp:'brand-whatsapp',Email:'mail',SMS:'message'}[th.ch],h:m.d==='in'?esc(c.name.split(' ')[0]):m.auto?'Automated':esc((m.a||'Agent').split(' ')[0]),x:esc(m.x.split('\n').map(l=>l.replace(/^[•\-]\s*/,'').trim()).filter(Boolean).slice(0,3).join(' · ')),tab:th.ch})));
+    allCalls().filter(k=>k.cid===c.id).forEach(k=>ev.push({t:k.t,k:k.secs?'Call':'Missed',dir:k.dir,ic:k.secs?(k.dir==='in'?'phone-incoming':'phone-outgoing'):'phone-x',h:`${k.dir==='in'?'Inbound':'Outbound'}${k.agent!=null?' · '+esc(A(k.agent).name.split(' ')[0]):''}${k.secs?' · '+dur(k.secs):''}`,x:outTag(k.out),tab:'calls',raw:1}));
+    c.timeline.filter(t=>(t.k==='call'||t.k==='miss')&&!allCalls().some(k=>k.cid===c.id&&Math.abs(k.t-t.t)<5*60e3)).forEach(t=>ev.push({t:t.t,k:t.k==='miss'?'Missed':'Call',ic:t.k==='miss'?'phone-x':'phone',h:'Call',x:esc(t.x)}));
+    S.quotes.filter(q=>q.cid===c.id).forEach(q=>ev.push({t:q.t,k:'Quote',ic:'file-invoice',h:`${q.id} · ${rand(q.total)}`,x:qTag(q.status),tab:'quotes',raw:1}));
+    c.timeline.filter(t=>t.k==='note').forEach(t=>ev.push({t:t.t,k:'Note',ic:'notes',h:'Note',x:esc(t.x)}));
     ev.sort((a,b)=>b.t-a.t);
-    body=`<div class="comms">${ev.slice(0,40).map(e=>`<div class="cm"${e.tab?` data-act="ctab" data-t="${e.tab}" title="Open"`:''}><span class="ico ${e.ic[1]}"><i class="ti ti-${e.ic[0]}"></i></span><div class="tx"><div class="row" style="gap:8px"><b>${e.h}</b><span class="sp"></span><time>${dshort(e.t)} ${hm(e.t)}</time></div><div class="small ${e.raw?'':'muted'}">${e.x}</div></div></div>`).join('')||'<p class="muted small">No communication yet.</p>'}</div>`}
+    const KC={WhatsApp:'k-wa',Email:'k-em',SMS:'k-sms',Call:'k-call',Missed:'k-miss',Quote:'k-q',Note:'k-note'},KL={WhatsApp:'WhatsApp',Email:'Email',SMS:'SMS',Call:'Call',Missed:'Missed call',Quote:'Quote',Note:'Note'};
+    const grp={Call:['Call','Missed']},f=S.cmf||'All',cnt=k=>ev.filter(e=>(grp[k]||[k]).includes(e.k)).length;
+    const list=ev.filter(e=>f==='All'||(grp[f]||[f]).includes(e.k));
+    let day='';
+    body=`<div class="cmf">${['All','Call','WhatsApp','Email','SMS','Quote','Note'].map(k=>{const n=k==='All'?ev.length:cnt(k);return n||k==='All'?`<button class="cmc ${k==='All'?'k-all':KC[k]} ${f===k?'on':''}" data-act="cmf" data-f="${k}"><span class="d"></span>${k==='All'?'All':k==='Call'?'Calls':k==='Quote'?'Quotes':k==='Note'?'Notes':k}<span class="c">${n}</span></button>`:''}).join('')}</div>
+    <div class="comms">${list.slice(0,80).map(e=>{const dd=e.t.toDateString(),hdr=dd!==day?`<div class="cmday">${dd===new Date().toDateString()?'Today':dshort(e.t)}</div>`:'';day=dd;return hdr+`<div class="cm ${KC[e.k]} ${e.dir==='in'?'din':e.dir==='out'?'dout':''}"${e.tab?` data-act="ctab" data-t="${e.tab}" title="Open in its tab"`:''}><span class="cmi"><i class="ti ti-${e.ic}"></i></span><div class="tx"><div class="cmh"><span class="cmt">${KL[e.k]}${e.dir&&e.k!=='Quote'?(e.dir==='in'?' · in':' · out'):''}${e.auto?' · auto':''}</span><b>${e.h}</b><time>${hm(e.t)}</time></div><div class="cmx">${e.x}</div></div></div>`}).join('')||'<p class="muted small" style="padding:12px">Nothing here yet.</p>'}</div>`}
   else if(['WhatsApp','Email','SMS'].includes(tb)){const th=S.threads.find(t=>t.cid===c.id&&t.ch===tb);if(th)th.unread=0;
     body=`<div class="ibx-msgs cwm" id="ibxmsgs">${th?bubbles(th.msgs):`<p class="muted small">No ${tb} messages yet.</p>`}</div>${mine?`<form id="cwreply" class="ibx-comp" data-ch="${tb}" data-id="${c.id}"><textarea id="cwtext" rows="2" placeholder="${tb==='Email'?'Write an email to':'Message'} ${esc(c.name.split(' ')[0])} on ${tb}…"></textarea><div class="row" style="gap:4px"><button type="button" class="btn s g" aria-label="Attach (demo)"><i class="ti ti-paperclip"></i></button>${tb==='WhatsApp'?'<button type="button" class="btn s g" data-act="tplpick"><i class="ti ti-template"></i>Template</button>':''}<span class="sp"></span><button class="btn s p"><i class="ti ti-send"></i>Send</button></div></form>`:''}`}
   else if(tb==='calls'){const ks=allCalls().filter(x=>x.cid===c.id&&x.agent!=null).sort((a,b)=>b.t-a.t);const r=ks.find(x=>x.id===S.sel.rec);
@@ -1875,7 +1935,7 @@ function vTchat(){
   return `<div class="row"><div><h1>Team chat</h1><p class="sub">${sup?'Private messages with your agents: requests, quote approvals and coaching. Customer chats are on each agent’s page.':'Private chat with your supervisor and admin. Ask for approvals or help here. Customer chats are in My leads.'}</p></div></div>
   ${sup&&pend.length?`<div class="card" style="padding:12px 16px"><b class="small">${pend.length} quote${pend.length>1?'s':''} waiting for your approval</b>${quoteTable(pend,{agent:true})}</div>`:''}
   <div class="tc ${sup?'':'one'}">
-   ${sup?`<section class="ibx-list"><div class="ibx-h"><b>Agents</b></div>${S.agents.map(a=>{const m=S.tchat[a.id]||[],l=m[m.length-1],u=S.tread[a.id];return `<button class="ibx-row ${a.id===aid?'on':''}" data-act="tchat" data-id="${a.id}"><span class="av" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><span class="tx"><span class="r1"><b>${esc(a.name)}</b>${l?`<time>${hm(l.t)}</time>`:''}</span><span class="r2"><span>${l?esc(l.x.slice(0,48)):'<span class="muted">No messages</span>'}</span>${u?`<span class="bdg">${u}</span>`:''}</span></span></button>`}).join('')}</section>`:''}
+   ${sup?`<section class="ibx-list"><div class="ibx-h"><b>Agents</b></div>${S.agents.filter(a=>!a.off).map(a=>{const m=S.tchat[a.id]||[],l=m[m.length-1],u=S.tread[a.id];return `<button class="ibx-row ${a.id===aid?'on':''}" data-act="tchat" data-id="${a.id}"><span class="av" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><span class="tx"><span class="r1"><b>${esc(a.name)}</b>${l?`<time>${hm(l.t)}</time>`:''}</span><span class="r2"><span>${l?esc(l.x.slice(0,48)):'<span class="muted">No messages</span>'}</span>${u?`<span class="bdg">${u}</span>`:''}</span></span></button>`}).join('')}</section>`:''}
    <section class="ibx-chat"><div class="ibx-h"><span class="av sm" style="background:${sup?A(aid).color:'#6b4fa0'}">${ini(sup?A(aid).name:SUP)}</span><b>${esc(sup?A(aid).name:SUP+' (supervisor)')}</b><span class="tag c-slate">In-app chat</span><span class="sp"></span>${sup?`<button class="btn s" data-act="agent" data-id="${aid}"><i class="ti ti-user"></i>Open agent page</button>`:''}</div>
     <div class="ibx-msgs" id="ibxmsgs">${msgs.map(m=>{const mine=sup?m.from==='sup':m.from==='agent',q=m.qid&&S.quotes.find(x=>x.id===m.qid);return `<div class="bub ${mine?'out':'in'}"><span class="who">${m.from==='sup'?esc(SUP):esc(A(aid).name)}</span><div class="b">${esc(m.x)}${q?`<div class="qcard"><div class="row"><b>${q.id}</b>${qTag(q.status)}<span class="sp"></span><b>${rand(q.total)}</b></div><div class="small">${esc(C(q.cid).name)} · ${esc(q.course)} · ${q.n} × ${rand(q.price)}</div>${q.status==='Pending approval'&&sup?`<div class="row" style="margin-top:8px"><button class="btn s p" data-act="qapprove" data-id="${q.id}">Approve and send</button><button class="btn s" data-act="qback" data-id="${q.id}">Send back</button></div>`:q.status==='Pending approval'?`<div class="small muted" style="margin-top:6px">Waiting for ${SUP}. <button class="lnk" data-act="qdemo" data-id="${q.id}">Demo: approve as supervisor</button></div>`:''}</div>`:''}</div><time>${dshort(m.t)} ${hm(m.t)}</time></div>`}).join('')||'<p class="muted small">No messages yet.</p>'}</div>
     <form id="tcf" class="ibx-comp" data-id="${aid}"><div class="qrs">${(sup?['Good call, well done.','Please call me when you are free.','Listen to my coaching notes on your last call.']:['Please approve my quote.','Can I give a group discount?','I need help with a customer.']).map(x=>`<button type="button" class="qr1" data-act="tcq" data-x="${esc(x)}">${esc(x)}</button>`).join('')}</div><textarea id="tctext" rows="2" placeholder="Message ${esc(sup?A(aid).name.split(' ')[0]:SUP.split(' ')[0])}…"></textarea><div class="row"><span class="small muted">Only your team sees this.</span><span class="sp"></span><button class="btn s p"><i class="ti ti-send"></i>Send</button></div></form></section>
@@ -1896,7 +1956,7 @@ function vComm(){
 const stName={available:'Available',on_call:'On a call',wrap:'Wrap-up',break:'On break',ringing:'Ringing'};
 function aStats(a,p){const st=perStart(p||S.per),cs=allCalls().filter(c=>c.agent===a.id&&c.t>=st),qs=S.quotes.filter(q=>q.agent===a.id&&q.t>=st);return {calls:cs.length,mins:Math.round(cs.reduce((x,c)=>x+c.secs,0)/60),quotes:qs.length,paid:qs.filter(q=>q.status==='Paid').length,booked:cs.filter(c=>c.out==='Booked (sale)').length,cs,qs}}
 function vAgents(){
-  const q=(S.aq||'').toLowerCase(),list=S.agents.filter(a=>!q||a.name.toLowerCase().includes(q));
+  const q=(S.aq||'').toLowerCase(),list=S.agents.filter(a=>!a.off&&(!q||a.name.toLowerCase().includes(q)));
   return `<div class="row"><div><h1>Agents</h1><p class="sub">Click an agent to see their calls, recordings, chats, emails, quotes and commission.</p></div><span class="sp"></span>${perSeg()}</div>
   <div class="row"><div class="cw-search" style="flex:1;max-width:420px;border:1px solid var(--line);border-radius:9px;background:var(--panel)"><i class="ti ti-search"></i><input id="aq" placeholder="Search agents" value="${esc(S.aq||'')}" autocomplete="off"></div>
    <span class="slegend" style="margin:0"><span><i style="background:${stDot.available}"></i>Available</span><span><i style="background:${stDot.break}"></i>On break</span><span><i style="background:${stDot.on_call}"></i>Busy (on a call)</span></span></div>
@@ -1975,7 +2035,7 @@ function xferClientForm(cid){
   const c=C(cid),cur=A(c.owner);
   $('#modal').innerHTML=`<div class="ov"><form class="dlg" id="xcf" data-id="${cid}" style="max-width:480px"><div class="row"><h2 style="margin:0">Transfer ${esc(c.name)}</h2><span class="sp"></span><button type="button" class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
    <p class="small muted" style="margin:4px 0 12px">Now with ${esc(cur.name)}. The new agent gets the customer with all calls, chats, quotes and notes. ${c.lang} speaker${c.course?', interested in '+esc(c.course):''}.</p>
-   <div class="xlist">${S.agents.filter(a=>a.id!==c.owner).sort((x,y)=>(y.lang.includes(c.lang)?1:0)-(x.lang.includes(c.lang)?1:0)).map((a,i)=>`<label class="xopt"><input type="radio" name="to" value="${a.id}" ${i===0?'checked':''}><span class="av" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><span class="tx"><b>${esc(a.name)}</b><span class="small muted">${a.lang.join(', ')} · ${a.skills.join(', ')}</span></span>${a.lang.includes(c.lang)?'<span class="tag c-green">Speaks '+esc(c.lang)+'</span>':''}</label>`).join('')}</div>
+   <div class="xlist">${S.agents.filter(a=>a.id!==c.owner&&!a.off).sort((x,y)=>(y.lang.includes(c.lang)?1:0)-(x.lang.includes(c.lang)?1:0)).map((a,i)=>`<label class="xopt"><input type="radio" name="to" value="${a.id}" ${i===0?'checked':''}><span class="av" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><span class="tx"><b>${esc(a.name)}</b><span class="small muted">${a.lang.join(', ')} · ${a.skills.join(', ')}</span></span>${a.lang.includes(c.lang)?'<span class="tag c-green">Speaks '+esc(c.lang)+'</span>':''}</label>`).join('')}</div>
    <label class="field" style="margin-top:10px">Reason (the new agent sees this)<input name="why" placeholder="e.g. corporate group, needs Afrikaans, I am on leave" required></label>
    <div class="row" style="margin-top:14px"><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p"><i class="ti ti-arrows-exchange"></i>Transfer</button></div></form></div>`;
 }
@@ -2009,7 +2069,7 @@ function vVoip(){
     <li class="c-violet"><span class="n">3</span><span>Click <b>Test connection</b>. Green means the CRM can make and receive calls.</span></li>
     <li class="c-amber"><span class="n">4</span><span>Click <b>Save</b>. Agents can now call from the browser with a headset.</span></li>
     <li class="c-green"><span class="n">5</span><span>Changing provider later? Enter the new details and save. Nothing else changes.</span></li></ol>
-    <h2 style="margin-top:16px">Agent extensions</h2>${S.agents.slice(0,8).map((a,i)=>`<div class="li" style="padding:6px 0"><div class="tx"><b>${esc(a.name)}</b></div><div class="rt"><span class="tag c-slate">Ext ${201+i}</span></div></div>`).join('')}</div></div>`;
+    <h2 style="margin-top:16px">Agent extensions</h2>${S.agents.filter(a=>!a.off).map((a,i)=>`<div class="li" style="padding:6px 0"><div class="tx"><b>${esc(a.name)}</b></div><div class="rt"><span class="tag c-slate">Ext ${201+i}</span></div></div>`).join('')}</div></div>`;
 }
 function vCommSet(){
   const c=S.comm,ed=S.role==='admin';
@@ -2077,7 +2137,7 @@ document.addEventListener('click',e=>{
   else if(a==='save')save();
   else if(a==='v'){S.view=b.dataset.v;render();window.scrollTo(0,0)}
   else if(a==='lflag'){S.lflag=b.dataset.f;S.sel.cust=null;render()}
-  else if(a==='cust'){$('#modal').innerHTML='';if(S.view!=='leads'){S.view='leads';S.lflag='All'}S.sel.cust=+b.dataset.id;S.keepCust=S.sel.cust;S.lq='';if(S.lflag!=='All'&&effFlag(C(+b.dataset.id))!==S.lflag)S.lflag='All';S.ctab='activity';S.sel.rec=null;render();window.scrollTo(0,0)}
+  else if(a==='cust'){$('#modal').innerHTML='';S.cmf='All';if(S.view!=='leads'){S.view='leads';S.lflag='All'}S.sel.cust=+b.dataset.id;S.keepCust=S.sel.cust;S.lq='';if(S.lflag!=='All'&&effFlag(C(+b.dataset.id))!==S.lflag)S.lflag='All';S.ctab='activity';S.sel.rec=null;render();window.scrollTo(0,0)}
   else if(a==='ctab'){S.ctab=b.dataset.t;render();if(['WhatsApp','Email','SMS'].includes(S.ctab)){const t=$('#cwtext');if(t)t.focus()}}
   else if(a==='crec'||a==='arec'){S.sel.rec=S.sel.rec===b.dataset.id?null:b.dataset.id;render()}
   else if(a==='flagsave'){const c=C(+b.dataset.id);c.flag=$('#flagsel').value;c.flagNote=$('#flagnote').value.trim();tl(c.id,'note','Flagged '+c.flag+(c.flagNote?': '+c.flagNote:''));log('Thandi flagged '+c.name+' as '+c.flag+'.');toast('Flag saved: '+c.flag);render()}
@@ -2094,11 +2154,12 @@ document.addEventListener('click',e=>{
   else if(a==='agent'){done('agentpage');S.view='agent';S.sel.agent=+b.dataset.id;S.atab='overview';S.sel.acust=null;S.sel.rec=null;S.sel.ath2=null;render();window.scrollTo(0,0)}
   else if(a==='atab'){S.atab=b.dataset.t;S.sel.rec=null;render()}
   else if(a==='aflag'){S.aflag=b.dataset.f;render()}
-  else if(a==='acust'){S.sel.acust=S.sel.acust===+b.dataset.id?null:+b.dataset.id;S.ctab='activity';render()}
+  else if(a==='acust'){S.cmf='All';S.sel.acust=S.sel.acust===+b.dataset.id?null:+b.dataset.id;S.ctab='activity';render()}
   else if(a==='ath'){S.sel.ath2=+b.dataset.id;render()}
   else if(a==='per'){S.per=b.dataset.p;render()}
   else if(a==='rtab'){S.rtab=b.dataset.t;S.sel.rec=null;render()}
   else if(a==='qf'){S.qf=b.dataset.f;render()}
+  else if(a==='cmf'){S.cmf=b.dataset.f;render()}
   else if(a==='rscope'){S.rscope=b.dataset.s;S.rtab=S.rscope==='agent'?'summary':'performance';S.sel.rec=null;render()}
   else if(a==='xferc')xferClientForm(+b.dataset.id);
   else if(a==='areport'){S.view='reports';S.rscope='agent';S.ragent=+b.dataset.id;S.rtab='summary';render();window.scrollTo(0,0)}
@@ -2150,7 +2211,11 @@ document.addEventListener('click',e=>{
   else if(a==='monmode'){S.mon.mode=b.dataset.m;if(b.dataset.m==='join')S.mon.shown.push(['You','(joined the call)']);render()}
   else if(a==='monstop'){S.mon=null;render()}
   else if(a==='toagent'){S.role='agent';S.view='desk';render()}
-  else if(a==='adduser')toast('Demo: an invite email would be sent to the new user');
+  else if(a==='adduser')userForm(null);
+  else if(a==='edituser')userForm(b.dataset.k);
+  else if(a==='uf'){S.uf=b.dataset.f;render()}
+  else if(a==='deact')deactUser(b.dataset.k);
+  else if(a==='react'){const k=b.dataset.k;if(k.startsWith('a:')){const x=A(+k.slice(2));x.off=false;x.status='available';x.since=Date.now()}else S.staff.find(x=>String(x.id)===k.slice(2)).off=false;$('#modal').innerHTML='';toast('Reactivated');render()}
   else if(a==='qasave'){const r=S.sel.rec;const v=[...document.querySelectorAll('[data-qa]')].map(x=>x.checked);S.qa[r]=Math.round(v.filter(Boolean).length/QAQ.length*100);S.qaV=S.qaV||{};S.qaV[r]=v;S.qaDraft=null;toast('QA score saved: '+S.qa[r]+'%');render()}
   else if(a==='tog'){if(S.role!=='admin')return;const x=S.autos.find(x=>x.id===b.dataset.id);x.on=!x.on;toast(x.n+' automation '+(x.on?'on':'off'));render()}
   else if(a==='newlead')leadForm();
@@ -2159,6 +2224,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
+  if(e.target.id==='userf'){const f=new FormData(e.target);if(!f.get('role'))f.set('role','Agent');saveUser(e.target.dataset.k||null,f);return}
   if(e.target.id==='xcf'){const f=new FormData(e.target);xferClient(+e.target.dataset.id,+f.get('to'),(f.get('why')||'').trim());return}
   if(e.target.id==='qform'){makeQuote(+e.target.dataset.id,Object.fromEntries(new FormData(e.target)));return}
   if(e.target.id==='sform'){const f=new FormData(e.target),[y,mo,d]=f.get('d').split('-').map(Number),[h,mi]=f.get('t').split(':').map(Number);setSched(+e.target.dataset.id,new Date(y,mo-1,d,h,mi),f.get('note')||'',!!f.get('pot'));return}
@@ -2183,7 +2249,7 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='monf'){const v=$('#montext').value.trim();if(!v)return;S.mon.shown.push(['You ('+S.mon.mode+')',v]);render();return}
   if(e.target.id==='leadf'){const f=new FormData(e.target);const name=f.get('name').trim();if(!name)return;
     const course=f.get('course'),lang=f.get('lang'),skill=f.get('type')==='Organisation'?'Corporate':'Courses';
-    const pool=S.agents.filter(a=>a.skills.includes(skill)&&a.lang.includes(lang));const pl=pool.length?pool:S.agents.filter(a=>a.skills.includes(skill));
+    const pool=S.agents.filter(a=>!a.off&&a.skills.includes(skill)&&a.lang.includes(lang));const pl=pool.length?pool:S.agents.filter(a=>a.skills.includes(skill));
     const ag=pl[S.rr++%pl.length];
     const id=S.contacts.length;S.contacts.push({id,name,phone:f.get('phone')||'—',type:f.get('type'),company:'',lang,lastAgent:ag.id,owner:ag.id,course,stage:'New',follow:new Date(Date.now()+3600e3),timeline:[{t:new Date(),k:'call',x:'Lead created, assigned to '+ag.name}]});
     addQueue(id,'New lead',new Date());auto('lead');
@@ -2199,6 +2265,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   if(e.target.id==='dmode'){S.dial.mode=e.target.value;render()}
   if(e.target.id==='qcourse'){qprev()}
+  if(e.target.id==='urole'){const all=e.target.value!=='Agent';document.querySelectorAll('#userf [name=skills]').forEach((x,i)=>x.checked=all||i===0)}
   if(e.target.id==='ragsel'){S.ragent=+e.target.value;S.sel.rec=null;render()}
   if(e.target.id==='vprov'){const h=document.querySelector('#voipf [name=host]');if(h&&VPRE[e.target.value]!=null)h.value=VPRE[e.target.value]}
   if(e.target.id==='cbasis'){S.comm.basis=e.target.value;render()}
@@ -2281,7 +2348,7 @@ setInterval(()=>{
   if(c&&c.stage==='ringing'&&c.dir==='in'&&c.agent===0&&!RUN){c.left--;if(c.left<=0){missed();return}}
   if(S.dial.next!=null){S.dial.next--;if(S.dial.next<=0){S.dial.next=null;if(S.dial.on&&!S.call)dialNext()}}
   if(S.mon&&tick%3===0&&S.mon.lines.length){S.mon.shown.push(S.mon.lines.shift())}
-  if(tick%7===0){const a=rnd(S.agents.slice(1));const nx={available:'on_call',on_call:'wrap',wrap:'available',break:'available'}[a.status]||'available';
+  if(tick%7===0){const a=rnd(S.agents.slice(1).filter(x=>!x.off));const nx={available:'on_call',on_call:'wrap',wrap:'available',break:'available'}[a.status]||'available';
     if(a.status==='on_call'){const ct=rnd(S.contacts.slice(1));const o=rnd([...OUTCOMES,'Info sent']);S.calls.unshift(mkCall(ct,a.id,rnd(['in','in','out']),ri(80,420),o,new Date(),ri(1,4)));log(a.name+' finished a call with '+ct.name+': '+o+'.',o.startsWith('Booked')?'ok':'')}
     a.status=nx;a.since=Date.now()}
   remCheck();
