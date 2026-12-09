@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v24 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v25 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -710,7 +710,7 @@ body.phone-open #b-phone{background:#27272a}
 details.card summary{cursor:pointer}
 .lnk{border:0;background:none;color:var(--teal);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .printhead{display:none}
-@media(max-width:900px){.cw,.tc{grid-template-columns:1fr}.cw-list{max-height:280px;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.cw,.tc{grid-template-columns:1fr}.cw-list{max-height:none;border-right:0}.cw{min-height:0}.cw-row{position:relative}.cw-chev{align-self:center;font-size:18px;color:var(--muted);flex:none}.cw-drop{padding:14px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line);background:var(--panel);box-shadow:inset 3px 0 0 var(--teal)}.cw-drop .cw-acts .btn{flex:1 1 auto}.cw-drop .cw-head>.av,.cw-drop .cw-head .tx{display:none}.cw-drop .cw-head{justify-content:flex-end}.cw-drop .bio dl{grid-template-columns:1fr 1fr;gap:10px 12px}.cw-drop .psteps{gap:4px}.cw-drop .pln{min-width:6px}.cw-drop .comms{max-height:60vh}}
 @media print{.side,.top,#demobar,.phonewrap,#callbox,.noprint,.toast,#hpop,.btn,.seg,.notice{display:none!important}.app{display:block}.main{padding:0}.printhead{display:block;margin-bottom:12px}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 </style>
 
@@ -1814,16 +1814,17 @@ function vMyLeads(){
   const all=myCustomers(0),f=S.lflag,q=(S.lq||'').toLowerCase();
   const list=all.filter(({c})=>(f==='All'?effFlag(c)!=='Invalid'&&effFlag(c)!=='Cancelled':effFlag(c)===f)&&(!q||(c.name+' '+c.phone+' '+c.course).toLowerCase().includes(q)));
   if(S.sel.cust!=null&&S.contacts[S.sel.cust]&&!list.some(x=>x.c.id===S.sel.cust)&&S.keepCust===S.sel.cust)list.unshift({c:C(S.sel.cust),t:lastAct(C(S.sel.cust))});
-  if(S.sel.cust==null||!list.some(x=>x.c.id===S.sel.cust))S.sel.cust=list[0]?list[0].c.id:null;
+  const mob=matchMedia('(max-width:900px)').matches;
+  if(!mob&&(S.sel.cust==null||!list.some(x=>x.c.id===S.sel.cust)))S.sel.cust=list[0]?list[0].c.id:null;
   const cur=S.sel.cust!=null?C(S.sel.cust):null;
   const unread=c=>S.threads.filter(t=>t.cid===c.id).reduce((x,t)=>x+t.unread,0);
   return `<div class="row"><div><h1>My leads</h1><p class="sub">Your customers, most recently active first. Open one to see every call, WhatsApp, email and quote.</p></div><span class="sp"></span><button class="btn p" data-act="newlead"><i class="ti ti-user-plus"></i>Add lead</button></div>
   <div class="row" style="gap:6px">${['All',...FLAGS].map(s=>`<button class="fpill ${s==='All'?'c-slate':FLC[s]} ${f===s?'on':''}" data-act="lflag" data-f="${s}" title="${s==='All'?'Everyone except cancelled and invalid':FLD[s]}"><span class="d"></span>${s==='All'?'All active':s}<span class="c">${s==='All'?all.filter(({c})=>!['Invalid','Cancelled'].includes(effFlag(c))).length:all.filter(({c})=>effFlag(c)===s).length}</span></button>`).join('')}</div>
   <div class="cw">
    <section class="cw-list"><div class="cw-search"><i class="ti ti-search"></i><input id="lq" placeholder="Search my customers" value="${esc(S.lq||'')}" autocomplete="off"></div>
-    ${list.map(({c,t})=>{const u=unread(c),fl=effFlag(c);return `<button class="cw-row ${c.id===S.sel.cust?'on':''}" data-act="cust" data-id="${c.id}"><span class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><span class="tx"><span class="r1"><b>${esc(c.name)}</b><time>${ago(t)}</time></span><span class="r2">${esc(c.course)}</span><span class="r3">${flagTag(fl)}${c.sched&&!c.sched.done?`<span class="tag c-slate"><i class="ti ti-calendar-time"></i>${dshort(c.sched.t)} ${hm(c.sched.t)}</span>`:''}${u?`<span class="tag c-rose">${u} new</span>`:''}</span></span></button>`}).join('')||`<p class="muted small" style="padding:16px">No customers flagged ${esc(f)}.</p>`}
+    ${list.map(({c,t})=>{const u=unread(c),fl=effFlag(c),op=c.id===S.sel.cust;return `<button class="cw-row ${op?'on':''}" data-act="cust" data-id="${c.id}" ${mob?`aria-expanded="${op}"`:''}><span class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><span class="tx"><span class="r1"><b>${esc(c.name)}</b><time>${ago(t)}</time></span><span class="r2">${esc(c.course)}</span><span class="r3">${flagTag(fl)}${c.sched&&!c.sched.done?`<span class="tag c-slate"><i class="ti ti-calendar-time"></i>${dshort(c.sched.t)} ${hm(c.sched.t)}</span>`:''}${u?`<span class="tag c-rose">${u} new</span>`:''}</span></span>${mob?`<i class="ti ti-chevron-${op?'up':'down'} cw-chev"></i>`:''}</button>${mob&&op?`<div class="cw-drop" id="cwdrop">${custWS(c,true)}</div>`:''}`}).join('')||`<p class="muted small" style="padding:16px">No customers flagged ${esc(f)}.</p>`}
    </section>
-   <section class="cw-main">${cur?custWS(cur,true):'<p class="muted" style="padding:24px">Pick a customer.</p>'}</section>
+   ${mob?'':`<section class="cw-main">${cur?custWS(cur,true):'<p class="muted" style="padding:24px">Pick a customer.</p>'}</section>`}
   </div>`;
 }
 function convSummary(c){
@@ -2151,7 +2152,7 @@ document.addEventListener('click',e=>{
   else if(a==='save')save();
   else if(a==='v'){S.view=b.dataset.v;render();window.scrollTo(0,0)}
   else if(a==='lflag'){S.lflag=b.dataset.f;S.sel.cust=null;render()}
-  else if(a==='cust'){$('#modal').innerHTML='';S.cmf='All';if(S.view!=='leads'){S.view='leads';S.lflag='All'}S.sel.cust=+b.dataset.id;S.keepCust=S.sel.cust;S.lq='';if(S.lflag!=='All'&&effFlag(C(+b.dataset.id))!==S.lflag)S.lflag='All';S.ctab='activity';S.sel.rec=null;render();window.scrollTo(0,0)}
+  else if(a==='cust'){$('#modal').innerHTML='';S.cmf='All';const mob=matchMedia('(max-width:900px)').matches,idc=+b.dataset.id;if(mob&&S.view==='leads'&&S.sel.cust===idc&&b.classList.contains('cw-row')){S.sel.cust=null;render();return}if(S.view!=='leads'){S.view='leads';S.lflag='All'}S.sel.cust=idc;if(mob)setTimeout(()=>{const r=document.querySelector(`.cw-row[data-id="${idc}"]`);if(r){const y=r.getBoundingClientRect().top+scrollY-((document.querySelector('.top')||{}).offsetHeight||0)-8;scrollTo({top:y,behavior:'smooth'})}},30);S.keepCust=S.sel.cust;S.lq='';if(S.lflag!=='All'&&effFlag(C(+b.dataset.id))!==S.lflag)S.lflag='All';S.ctab='activity';S.sel.rec=null;render();window.scrollTo(0,0)}
   else if(a==='ctab'){S.ctab=b.dataset.t;render();if(['WhatsApp','Email','SMS'].includes(S.ctab)){const t=$('#cwtext');if(t)t.focus()}}
   else if(a==='crec'||a==='arec'){S.sel.rec=S.sel.rec===b.dataset.id?null:b.dataset.id;render()}
   else if(a==='flagsave'){const c=C(+b.dataset.id);c.flag=$('#flagsel').value;c.flagNote=$('#flagnote').value.trim();tl(c.id,'note','Flagged '+c.flag+(c.flagNote?': '+c.flagNote:''));log('Thandi flagged '+c.name+' as '+c.flag+'.');toast('Flag saved: '+c.flag);render()}
@@ -2353,6 +2354,7 @@ async function runDemo(){
   RUN=null;
 }
 $('#b-run').onclick=()=>runDemo();
+try{matchMedia('(max-width:900px)').addEventListener('change',()=>{if(S.view==='leads')render()})}catch(e){}
 
 /* ---------- clock ---------- */
 let tick=0;
