@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v18 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v19 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -700,6 +700,7 @@ const dur=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const COLORS=['#0d7680','#990f3d','#6b4fa0','#a35a00','#1c7a46','#2b5c8a','#8a3b2b','#4a6b2b'];
+const GENERIC_PRICE=1000; /* demo only: one generic price per delegate until NOSA's price list is loaded */
 const COURSES=['SAMTRAC','NEBOSH International General Certificate','Health and Safety Representative','First Aid Level 1','Basic Fire Fighting','Incident Investigation','HIRA (Hazard Identification and Risk Assessment)'];
 const QUEUES={1:{n:'Course bookings',skill:'Courses'},2:{n:'Corporate training and audits',skill:'Corporate'},3:{n:'Current students',skill:'Students'},4:{n:'Accounts',skill:'Accounts'}};
 const OUTCOMES_X=['Transferred'];
@@ -1543,7 +1544,7 @@ function book(d,paid){
   auto('booked');log('Demo Customer '+(paid?'paid '+rand(paid)+' and ':'')+'booked '+(v.course||c.course)+' on WhatsApp. No agent needed.','ok');toast(paid?'Paid and booked on WhatsApp. No agent needed.':'Booking saved. Reminders scheduled automatically.');tl(0,'wa',paid?'Paid '+rand(paid)+' on WhatsApp · Booked':'Booked on WhatsApp');
 }
 const rand=n=>'R '+Number(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
-const PRICE=4500;
+const PRICE=GENERIC_PRICE;
 function startCheckout(date){
   S.waVars.date=date;
   waOut(`Great choice: ${date}. Please confirm a few details so we can send your quote.`,['Fill in my details'],true,null,'@form');
@@ -1683,7 +1684,7 @@ function dialNext(){
 
 /* ---------- render ---------- */
 /* ================= v14: agent-centred structure (feedback 9 Dec) ================= */
-const PRICES={'SAMTRAC':4500,'NEBOSH International General Certificate':14500,'Health and Safety Representative':3200,'First Aid Level 1':1850,'Basic Fire Fighting':1650,'Incident Investigation':3900,'HIRA (Hazard Identification and Risk Assessment)':3600};
+const PRICES=Object.fromEntries(COURSES.map(c=>[c,GENERIC_PRICE]));
 const FLAGS=['Active','Potential','Pending','Overdue','Cancelled','Invalid'];
 const FLC={Active:'c-teal',Potential:'c-blue',Pending:'c-amber',Overdue:'c-rose',Cancelled:'c-slate',Invalid:'c-slate'};
 const FLI={Active:'activity',Potential:'star',Pending:'hourglass',Overdue:'alarm',Cancelled:'circle-x',Invalid:'ban'};
@@ -1716,7 +1717,7 @@ function seedV14(){
   S.threads.push({cid:5,ch:'WhatsApp',unread:0,msgs:[{d:'in',x:'Thanks Lerato, payment done for NEBOSH.',t:new Date(now-3*86400e3)},{d:'out',x:'Received, thank you Zanele! Your booking reference is NOSA-48213.',t:new Date(now-3*86400e3+600e3),a:'Lerato Nkosi'}]});
   S.threads.push({cid:2,ch:'Email',unread:0,msgs:[{d:'in',x:'We need HIRA training for 15 staff in Witbank.',t:new Date(now-86400e3)},{d:'out',x:'Dankie Marike, I will send a group quote today.',t:new Date(now-80000e3),a:'Pieter van Wyk'}]});
   S.threads.push({cid:3,ch:'SMS',unread:0,msgs:[{d:'out',x:'Hi Palesa, NOSA here. Your HSR course starts Monday 08:00 at Centurion.',t:new Date(now-5*3600e3),a:'Lerato Nkosi'}]});
-  let qn=1040;const mkQ=(cid,agent,n,status,days,fmt)=>{const c=C(cid),price=PRICES[c.course]||4500;return {id:'Q-'+(qn++),cid,agent,course:c.course,fmt:fmt||'Classroom',n,price,total:n*price,status,t:new Date(now-days*86400e3),paidAt:status==='Paid'?new Date(now-(days-1)*86400e3):null}};
+  let qn=1040;const mkQ=(cid,agent,n,status,days,fmt)=>{const c=C(cid),price=GENERIC_PRICE;return {id:'Q-'+(qn++),cid,agent,course:c.course,fmt:fmt||'Classroom',n,price,total:n*price,status,t:new Date(now-days*86400e3),paidAt:status==='Paid'?new Date(now-(days-1)*86400e3):null}};
   S.quotes=[mkQ(5,2,1,'Paid',6),mkQ(0,0,1,'Paid',12),mkQ(1,0,1,'Sent',1),mkQ(7,0,2,'Paid',20,'E-learning'),mkQ(4,3,12,'Sent',2),mkQ(9,4,4,'Paid',9),mkQ(15,7,8,'Sent',3),mkQ(2,1,15,'Pending approval',0.02),mkQ(12,3,5,'Paid',15),mkQ(11,2,1,'Cancelled',8),mkQ(6,5,6,'Paid',4)];
   S.comm={basis:'percent',rate:10,fixed:300,when:'Quote paid'};
   S.payouts=[{agent:0,amt:450,t:new Date(now-5*86400e3)},{agent:3,amt:1200,t:new Date(now-5*86400e3)}];
@@ -1793,12 +1794,12 @@ function quoteForm(cid){
    <label class="field">Format<select name="fmt"><option>Classroom</option><option>Webinar</option><option>E-learning</option><option>On site (group)</option></select></label>
    <label class="field">Delegates<input name="n" id="qn" type="number" min="1" max="200" value="1"></label></div>
    <div class="qprev" id="qprev"></div>
-   <div class="row" style="margin-top:14px"><span class="small muted">Prices are sample values.</span><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p"><i class="ti ti-send"></i>Send for approval</button></div></form></div>`;
+   <div class="row" style="margin-top:14px"><span class="small muted">Generic demo price, not NOSA's price list.</span><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p"><i class="ti ti-send"></i>Send for approval</button></div></form></div>`;
   qprev();
 }
-function qprev(){const el=$('#qprev');if(!el)return;const p=PRICES[$('#qcourse').value]||4500,n=Math.max(1,+$('#qn').value||1);el.innerHTML=`<div class="row"><span>${n} × ${rand(p)}</span><span class="sp"></span><b>${rand(n*p)}</b></div><div class="small muted">Incl. VAT · valid 30 days · your commission if paid: ${rand(S.comm.basis==='percent'?n*p*S.comm.rate/100:S.comm.fixed)}</div>`}
+function qprev(){const el=$('#qprev');if(!el)return;const p=GENERIC_PRICE,n=Math.max(1,+$('#qn').value||1);el.innerHTML=`<div class="row"><span>${n} × ${rand(p)}</span><span class="sp"></span><b>${rand(n*p)}</b></div><div class="small muted">Incl. VAT · valid 30 days · your commission if paid: ${rand(S.comm.basis==='percent'?n*p*S.comm.rate/100:S.comm.fixed)}</div>`}
 function makeQuote(cid,f){
-  const n=Math.max(1,+f.n||1),price=PRICES[f.course]||4500,q={id:'Q-'+(1041+S.quotes.length+ri(10,90)),cid,agent:0,course:f.course,fmt:f.fmt,n,price,total:n*price,status:'Pending approval',t:new Date()};
+  const n=Math.max(1,+f.n||1),price=GENERIC_PRICE,q={id:'Q-'+(1041+S.quotes.length+ri(10,90)),cid,agent:0,course:f.course,fmt:f.fmt,n,price,total:n*price,status:'Pending approval',t:new Date()};
   S.quotes.unshift(q);done('quote');(S.tchat[0]=S.tchat[0]||[]).push({from:'agent',x:`Please approve quote ${q.id} for ${C(cid).name}: ${f.course}, ${n} × ${rand(price)} = ${rand(q.total)}.`,t:new Date(),qid:q.id});S.tread[0]=(S.tread[0]||0)+1;
   tl(cid,'note','Quote '+q.id+' created ('+rand(q.total)+'), waiting for supervisor approval');log('Thandi sent quote '+q.id+' ('+rand(q.total)+') to '+SUP+' for approval.','amb');
   S.ctab='quotes';$('#modal').innerHTML='';toast('Quote '+q.id+' sent to '+SUP+' for approval');render();
@@ -1958,7 +1959,7 @@ function vCommSet(){
    <label class="field">Pay agents<select name="basis" id="cbasis" ${ed?'':'disabled'}><option value="percent" ${c.basis==='percent'?'selected':''}>A percentage of the quote</option><option value="fixed" ${c.basis==='fixed'?'selected':''}>A fixed amount per booking</option></select></label>
    <label class="field">${c.basis==='percent'?'Percentage (%)':'Amount (R)'}<input name="val" type="number" min="0" step="0.5" value="${c.basis==='percent'?c.rate:c.fixed}" ${ed?'':'disabled'}></label>
    <label class="field" style="grid-column:1/-1">Count it when<select name="when" ${ed?'':'disabled'}>${['Quote paid','Course completed'].map(x=>`<option ${x===c.when?'selected':''}>${x}</option>`).join('')}</select></label></div>
-   <p class="small">Example: a SAMTRAC booking of ${rand(4500)} earns the agent <b>${rand(c.basis==='percent'?4500*c.rate/100:c.fixed)}</b>.</p>
+   <p class="small">Example: a booking of ${rand(GENERIC_PRICE)} earns the agent <b>${rand(c.basis==='percent'?GENERIC_PRICE*c.rate/100:c.fixed)}</b>.</p>
    ${ed?'<div class="row"><span class="sp"></span><button class="btn p">Save</button></div>':''}</form>
    <div class="card scroll"><h2>Balances</h2><table class="stack"><thead><tr><th>Agent</th><th class="n">Owed</th><th></th></tr></thead><tbody>${S.agents.map(a=>{const m=commOf(a.id);return `<tr><td>${esc(a.name)}</td><td class="n">${rand(m.bal)}</td><td>${ed&&m.bal>0?`<button class="btn s" data-act="paycomm" data-id="${a.id}">Mark paid</button>`:''}</td></tr>`}).join('')}</tbody></table><p class="small muted">Marking as paid sets the balance back to zero and keeps a record.</p></div></div>`;
 }
