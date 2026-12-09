@@ -4,6 +4,16 @@ A clickable demo of a contact centre CRM for NOSA, prepared by Cloud Uko (S.I.C 
 
 **Everything is simulated.** No real calls, SMS or WhatsApp messages are sent, and all people, numbers, dates and references are sample data.
 
+
+## What changed in v18 (feedback call, 9 Dec 2026)
+
+- **Agents**: no separate inbox. *My leads* lists customers by most recent activity, with flags (Active, Potential, Pending, Overdue, Cancelled, Invalid) and a note. Open a customer to call, chat, email, schedule a call (reminder 10 minutes before, with a summary of the last conversation) or generate a quote.
+- **Quotes**: generated from a standard template per course; the supervisor approves before it goes to the customer. Statuses: pending approval, awaiting payment, paid, cancelled.
+- **Commission**: admin sets a percentage or fixed amount per paid booking; agents see their balance; admin marks it paid.
+- **Supervisor / admin**: *Agents* page (search, live status colours) opens each agent's calls, recordings, WhatsApp, email, SMS, quotes, requests and commission, filtered by today / week / month / year. *Team chat* is the internal inbox for requests and approvals. *Reports* covers quotes, leads, recordings, chats, emails and commission per agent, with PDF download.
+- **Settings**: Phone line (VoIP) connection for any SIP provider (e.g. Afrihost, Vuma) and commission rules.
+- *What's next* is now a **User guide** per role.
+
 ## Open it
 
 - **Online (main link):** https://nosa-contact-centre.vercel.app/ (Vercel, updates automatically on every push)

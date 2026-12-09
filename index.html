@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v17 · 8 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v18 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -381,13 +381,13 @@ h1{font-size:20px}
 .arow .tx{line-height:1.3}.arow .tx b{display:block;font-weight:500}.arow .tx span{font-size:12px;color:var(--muted)}
 .lsp{width:84px}
 .av[class*=ring-]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--rc)}
-.ring-available{--rc:#22c55e}.ring-on_call{--rc:#f43f5e}.ring-wrap{--rc:#f59e0b}.ring-break{--rc:#a1a1aa}.ring-ringing{--rc:#f59e0b}
+.ring-available{--rc:#22c55e}.ring-on_call{--rc:#f43f5e}.ring-wrap{--rc:#ea580c}.ring-break{--rc:#eab308}.ring-ringing{--rc:#f59e0b}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border-radius:99px;padding:3px 10px;white-space:nowrap;margin-left:4px}
 .pill em{font-style:normal;opacity:.75;font-variant-numeric:tabular-nums}
 .sp-available{background:light-dark(#f0fdf4,#052e16);color:light-dark(#15803d,#86efac)}
 .sp-on_call{background:light-dark(#fff1f2,#2f0a14);color:light-dark(#be123c,#fda4af)}
 .sp-wrap,.sp-ringing{background:light-dark(#fffbeb,#2a1d05);color:light-dark(#b45309,#fcd34d)}
-.sp-break{background:light-dark(#f4f4f5,#1c1c20);color:light-dark(#52525b,#a1a1aa)}
+.sp-break{background:light-dark(#fefce8,#2a2306);color:light-dark(#854d0e,#facc15)}
 /* activity timeline */
 .act{display:flex;flex-direction:column;max-height:420px;overflow:auto;margin:0 -4px;padding:0 4px}
 .ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line2)}
@@ -456,7 +456,7 @@ h2{display:flex;align-items:center;gap:8px}
 <style>
 .sbar{display:flex;gap:3px;height:8px;border-radius:99px;overflow:hidden;margin:2px 0 10px}
 .sbar i{display:block;height:100%}
-.b-on_call{background:#f43f5e}.b-wrap{background:#f59e0b}.b-available{background:#22c55e}.b-break{background:light-dark(#d4d4d8,#52525b)}
+.b-on_call{background:#f43f5e}.b-wrap{background:#ea580c}.b-available{background:#22c55e}.b-break{background:#eab308}
 .slegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line2)}
 .slegend span{display:inline-flex;align-items:center;gap:6px}.slegend i{width:8px;height:8px;border-radius:50%;display:inline-block}.slegend b{color:var(--ink);font-weight:600}
 </style>
@@ -647,6 +647,43 @@ body.phone-open #b-phone{background:#27272a}
  #demobar{justify-content:space-between}
 }
 @media(max-width:380px){#demobar .btn.p{font-size:0;gap:0;min-width:42px}#demobar .btn.p i{font-size:20px}}
+/* v14: customer workspace, agents, team chat */
+.cw{display:grid;grid-template-columns:300px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-height:max(520px,calc(100vh - 260px));overflow:hidden}
+.cw-list{border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 200px)}
+.cw-search{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}.cw-search i{color:var(--muted)}.cw-search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none;min-width:0}
+.cw-row{display:flex;gap:10px;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid var(--line2);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.cw-row:hover{background:var(--line2)}.cw-row.on{background:var(--teal2);box-shadow:inset 3px 0 0 var(--teal)}
+.cw-row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cw-row .r1{display:flex;justify-content:space-between;gap:6px}.cw-row .r1 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cw-row time{font-size:11.5px;color:var(--muted);flex:none}
+.cw-row .r2{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cw-row .r3{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.cw-row .tag{font-size:11px}
+.tag i{font-size:12px;margin-right:3px;vertical-align:-1px}
+.cw-main{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cw-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cw-head .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.av.lg{width:44px;height:44px;font-size:15px}.av{position:relative}
+.cw-acts{display:flex;gap:8px;flex-wrap:wrap}
+.cw-flag{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cw-flag .in{height:34px}.cw-flag #flagnote{flex:1;min-width:200px}
+.cw-sched>span:not(.sp):not(.row){flex:1;min-width:200px}.cw-sched{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:light-dark(#eff6ff,#0f1d33);border:1px solid light-dark(#bfdbfe,#1e3a5f);font-size:13.5px;flex-wrap:wrap}.cw-sched>i{font-size:18px;color:#2563eb}
+.cw-sched.late{background:light-dark(#fff1f2,#2a0a12);border-color:light-dark(#fecdd3,#5b1a2a)}.cw-sched.late>i{color:var(--claret)}
+.aisum{border:1px dashed light-dark(#c4b5fd,#5b4b8a);background:light-dark(#faf8ff,#17112a);border-radius:10px;padding:10px 12px}.aisum .ail{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:600;color:light-dark(#6d28d9,#c4b5fd)}.aisum p{margin:4px 0 0;font-size:13.5px;line-height:1.5}
+.ctabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}.ctabs button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:9px 12px;font:500 13.5px inherit;font-family:inherit;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.ctabs button.on{color:var(--ink);border-bottom-color:var(--teal)}.ctabs button .cnt{font-size:11px;background:var(--line2);border-radius:99px;padding:0 6px}.ctabs.wide{margin-bottom:2px}
+.cw-body{display:flex;flex-direction:column;gap:8px;min-width:0}.cwm{max-height:360px;min-height:180px;border:1px solid var(--line);border-radius:10px}
+.cw-body .ibx-comp{border:1px solid var(--line);border-radius:10px}
+.recp{border:1px solid var(--line);border-radius:10px;padding:12px;margin:4px 0 8px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.qcard{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);white-space:normal}
+.qprev{margin-top:12px;padding:12px;border-radius:10px;background:var(--line2)}
+.tc{display:grid;grid-template-columns:290px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);height:max(460px,calc(100vh - 260px));overflow:hidden}.tc.one{grid-template-columns:minmax(0,1fr)}
+.tc .ibx-chat{display:flex;flex-direction:column;min-height:0}.tc .ibx-list{border-right:1px solid var(--line);overflow:auto}
+.sdot{position:absolute;right:-2px;bottom:-2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--panel)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.acard{display:flex;flex-direction:column;gap:12px;text-align:left;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}.acard:hover{border-color:var(--teal);transform:translateY(-1px)}
+.acard .tx{display:flex;flex-direction:column;min-width:0}.anums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid var(--line2);padding-top:10px}.anums div{display:flex;flex-direction:column}.anums b{font-size:18px;font-variant-numeric:tabular-nums}.anums span{font-size:11.5px;color:var(--muted)}
+.ahead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ahead .tx{display:flex;flex-direction:column}
+.gsteps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.gstep{display:flex;gap:12px;align-items:flex-start}
+details.card summary{cursor:pointer}
+.lnk{border:0;background:none;color:var(--teal);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.printhead{display:none}
+@media(max-width:900px){.cw,.tc{grid-template-columns:1fr}.cw-list{max-height:280px;border-right:0;border-bottom:1px solid var(--line)}}
+@media print{.side,.top,#demobar,.phonewrap,#callbox,.noprint,.toast,#hpop,.btn,.seg,.notice{display:none!important}.app{display:block}.main{padding:0}.printhead{display:block;margin-bottom:12px}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 </style>
 
 <script>
@@ -783,33 +820,36 @@ function stats(){
   return {avgWait,avgWrap,sl,waitNow,total:cs.length,ans:ans.length,missed:cs.length-ans.length,aht:ans.length?ans.reduce((s,c)=>s+c.secs,0)/ans.length:0,sales,conv:ans.length?Math.round((sales-(S.waSales||0))/ans.length*100):0,waiting:S.call&&S.call.stage==='ringing'?1:0};
 }
 const stTag={available:['ok','Available'],on_call:['red','On a call'],wrap:['amb','Wrap-up'],break:['gr','On break'],ringing:['amb','Ringing']};
-const stDot={available:'#1c7a46',on_call:'#990f3d',wrap:'#d08a2a',break:'#8a969e',ringing:'#d08a2a'};
+const stDot={available:'#16a34a',on_call:'#dc2626',wrap:'#ea580c',break:'#eab308',ringing:'#dc2626'};
 
 /* ---------- nav ---------- */
-const ICON={next:'rocket',dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
-const VIEWS=[['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['next','What’s next'],['journey','WhatsApp journey'],['templates','Templates']];
+const ICON={guide:'book',agents:'users-group',agent:'user',tchat:'messages',commission:'coins',voip:'plug-connected',commset:'percentage',next:'rocket',dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
+const VIEWS=[['agents','Agents'],['agent','Agent'],['tchat','Team chat'],['commission','My commission'],['voip','Phone line (VoIP)'],['commset','Commission'],['guide','User guide'],['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['next','What’s next'],['journey','WhatsApp journey'],['templates','Templates']];
 const ROLES={
-  agent:{who:'Thandi Mokoena',title:'Agent · English, isiZulu',views:['desk','dialer','inbox','leads','recordings','next'],home:'desk'},
-  supervisor:{who:'Nandi Zwane',title:'Team leader · listens in, scores calls',views:['dashboard','inbox','leads','recordings','reports','templates','next'],home:'dashboard'},
-  manager:{who:'Mr Pillay (sample)',title:'Contact centre manager · reports',views:['dashboard','reports','leads','next'],home:'reports'},
-  admin:{who:'Cloud Uko admin',title:'System admin · setup',views:['journey','templates','users','ivr','autos','dashboard','leads','next'],home:'journey'}};
+  agent:{who:'Thandi Mokoena',title:'Agent · English, isiZulu',views:['desk','leads','dialer','tchat','commission','guide'],home:'desk'},
+  supervisor:{who:'Nandi Zwane',title:'Supervisor · agents, quotes, quality',views:['dashboard','agents','agent','tchat','reports','templates','guide'],home:'dashboard'},
+  manager:{who:'Mr Pillay (sample)',title:'Contact centre manager · reports',views:['dashboard','agents','agent','reports','guide'],home:'dashboard'},
+  admin:{who:'NOSA admin',title:'System admin · setup',views:['dashboard','agents','agent','tchat','reports','voip','commset','journey','templates','autos','ivr','users','guide'],home:'dashboard'}};
 const can=v=>ROLES[S.role].views.includes(v);
 const isAgent=()=>S.role==='agent';
 const NAVG=[
  {k:'home',items:['desk','dashboard']},
- {k:'inbox',items:['inbox'],sub:'ch'},
  {k:'leads',items:['leads'],sub:'stage'},
- {k:'calls',n:'Calls',i:'phone',items:['dialer','recordings']},
+ {k:'agents',items:['agents']},
+ {k:'dialer',items:['dialer']},
+ {k:'tchat',items:['tchat']},
+ {k:'commission',items:['commission']},
  {k:'ins',items:['reports']},
- {k:'set',n:'Settings',i:'settings',items:['journey','templates','autos','ivr','users']},
- {k:'next',items:['next']}];
+ {k:'set',n:'Settings',i:'settings',items:['voip','commset','journey','templates','autos','ivr','users']},
+ {k:'guide',items:['guide']}];
 const CHS=[['All','All chats','inbox'],['WhatsApp','WhatsApp','brand-whatsapp'],['SMS','SMS','message'],['Email','Email','mail']];
 const LBL={inbox:'Inbox',leads:'Leads',recordings:'Recordings',dialer:'Auto-dialer',journey:'WhatsApp journey',templates:'Templates',autos:'Automations',ivr:'IVR and routing',users:'Users and roles'};
 const lbl=k=>LBL[k]||(VIEWS.find(v=>v[0]===k)||['',k])[1];
 function navItem(k,cls,extra){
   const unread=S.threads.reduce((x,t)=>x+t.unread,0),due=S.queue.filter(q=>q.due<=new Date()).length;
-  const b=k==='inbox'&&unread?unread:k==='dialer'&&due?due:0;
-  return `<button data-v="${k}" class="${S.view===k&&!(k==='inbox'&&S.ch!=='All'&&extra)?'on':''} ${cls||''}"><span><i class="ti ti-${ICON[k]}" aria-hidden="true"></i>${lbl(k)}</span>${extra||''}${b?`<span class="bdg">${b}</span>`:''}</button>`;
+  const tcu=isAgent()?(S.tread.me||0):Object.entries(S.tread).filter(([k])=>k!=='me').reduce((x,[k,v])=>x+v,0)+S.quotes.filter(q=>q.status==='Pending approval').length;
+  const b=k==='inbox'&&unread?unread:k==='dialer'&&due?due:k==='tchat'&&tcu?tcu:0;
+  return `<button data-v="${k}" class="${(S.view===k||(k==='agents'&&S.view==='agent'))&&!(k==='inbox'&&S.ch!=='All'&&extra)?'on':''} ${cls||''}"><span><i class="ti ti-${ICON[k]}" aria-hidden="true"></i>${lbl(k)}</span>${extra||''}${b?`<span class="bdg">${b}</span>`:''}</button>`;
 }
 function nav(){
   S.nopen=S.nopen||{};
@@ -823,10 +863,9 @@ function nav(){
       return;
     }
     if(g.sub==='stage'){
-      const base=S.contacts.filter(c=>!isAgent()||c.owner===0),open=('leads' in S.nopen)?S.nopen.leads:S.view==='leads';
-      const SI={All:'users',New:'sparkles',Contacted:'message-circle','Quote sent':'file-invoice',Booked:'circle-check',Lost:'circle-x'};
-      h+=`<div class="ng"><button class="ngh ${S.view==='leads'?'on':''}" data-g="leads" aria-expanded="${!!open}"><span><i class="ti ti-${ICON.leads}"></i>${isAgent()?'My leads':'Leads'}</span><span class="cnt">${base.length}</span><i class="ti ti-chevron-${open?'down':'right'} chev"></i></button>
-       ${open?`<div class="ngi">${['All',...STAGES].map(st=>{const n=st==='All'?base.length:base.filter(c=>c.stage===st).length;return `<button class="sub ${S.view==='leads'&&S.filt===st?'on':''}" data-stage="${st}"><span><i class="ti ti-${SI[st]}"></i>${st==='All'?'All leads':st}</span><span class="cnt">${n}</span></button>`}).join('')}</div>`:''}</div>`;
+      const base=S.contacts.filter(c=>c.owner===0),open=('leads' in S.nopen)?S.nopen.leads:S.view==='leads';
+      h+=`<div class="ng"><button class="ngh ${S.view==='leads'?'on':''}" data-g="leads" aria-expanded="${!!open}"><span><i class="ti ti-${ICON.leads}"></i>My leads</span><span class="cnt">${base.filter(c=>!['Invalid','Cancelled'].includes(effFlag(c))).length}</span><i class="ti ti-chevron-${open?'down':'right'} chev"></i></button>
+       ${open?`<div class="ngi">${['All',...FLAGS].map(st=>{const n=st==='All'?base.filter(c=>!['Invalid','Cancelled'].includes(effFlag(c))).length:base.filter(c=>effFlag(c)===st).length;return `<button class="sub ${S.view==='leads'&&S.lflag===st?'on':''}" data-lfl="${st}"><span><i class="ti ti-${st==='All'?'users':FLI[st]}"></i>${st==='All'?'All active':st}</span><span class="cnt">${n}</span></button>`}).join('')}</div>`:''}</div>`;
       return;
     }
     if(!g.n||items.length===1){h+=items.map(k=>navItem(k)).join('');return}
@@ -834,12 +873,12 @@ function nav(){
     const open=(g.k in S.nopen)?S.nopen[g.k]:items.includes(S.view);
     h+=`<div class="ng"><button class="ngh" data-g="${g.k}" aria-expanded="${!!open}"><span><i class="ti ti-${g.i}"></i>${g.n}</span><i class="ti ti-chevron-${open?'down':'right'} chev"></i></button>${open?`<div class="ngi">${items.map(k=>navItem(k,'sub')).join('')}</div>`:''}</div>`;
   });
-  const others=[...new Set(Object.values(ROLES).flatMap(r=>r.views))].filter(v=>!can(v));
+  const others=[...new Set(Object.values(ROLES).flatMap(r=>r.views))].filter(v=>!can(v)&&v!=='agent');
   if(others.length){const oo=S.nopen.oth;
     h+=`<div class="ng"><button class="ngh" data-g="oth" aria-expanded="${!!oo}" title="Screens for other roles. Click one to switch role."><span><i class="ti ti-lock-open"></i>Other roles</span><span class="cnt">${others.length}</span><i class="ti ti-chevron-${oo?'down':'right'} chev"></i></button>${oo?`<div class="ngi">${others.map(k=>{const r=Object.keys(ROLES).find(x=>ROLES[x].views.includes(k));return `<button class="sub" data-sw="${k}" data-r="${r}"><span><i class="ti ti-${ICON[k]}"></i>${lbl(k)}</span><span class="cnt">${r[0].toUpperCase()+r.slice(1)}</span></button>`}).join('')}</div>`:''}</div>`}
   S.lastView=S.view;
   const free=S.agents.filter(a=>a.status==='available').length,topen=S.nopen.team;
-  h+=`<div class="ng team"><button class="ngh small" data-g="team" aria-expanded="${!!topen}"><span>Your team</span><span class="tsum"><span class="dot" style="background:${stDot.available}"></span>${free} free</span><i class="ti ti-chevron-${topen?'down':'right'} chev"></i></button>
+  if(isAgent())h+=`<div class="ng team"><button class="ngh small" data-g="team" aria-expanded="${!!topen}"><span>Your team</span><span class="tsum"><span class="dot" style="background:${stDot.available}"></span>${free} free</span><i class="ti ti-chevron-${topen?'down':'right'} chev"></i></button>
    ${topen?`<div class="ngi">${S.agents.map(a=>`<div class="tm"><span class="av" style="background:${a.color}">${ini(a.name)}<i style="background:${stDot[a.status]}"></i></span><span>${esc(a.name)}</span></div>`).join('')}</div>`:''}</div>`;
   $('#nav').innerHTML=h;
 }
@@ -856,10 +895,11 @@ $('#searchbtn').addEventListener('click',()=>{const o=document.body.classList.to
 addEventListener('resize',()=>{if(!isMob()&&document.body.classList.contains('nav-open'))setNav(false)});
 $('#nav').addEventListener('click',e=>{
   const sw=e.target.closest('[data-sw]');if(sw){S.role=sw.dataset.r;S.view=sw.dataset.sw;S.mon=null;S.nopen.oth=false;render();window.scrollTo(0,0);toast('Now viewing as '+ROLES[S.role].who.split(' (')[0]+' ('+S.role+')');return}
+  const lf=e.target.closest('[data-lfl]');if(lf){S.view='leads';S.lflag=lf.dataset.lfl;S.sel.cust=null;S.nopen.leads=true;render();window.scrollTo(0,0);return}
   const stg=e.target.closest('[data-stage]');if(stg){S.view='leads';S.filt=stg.dataset.stage;S.nopen.leads=true;render();window.scrollTo(0,0);return}
   const ch=e.target.closest('[data-ch]');if(ch){S.view='inbox';S.ch=ch.dataset.ch;const i=S.threads.findIndex(t=>S.ch==='All'||t.ch===S.ch);if(i>=0)S.sel.thread=i;render();return}
   const g=e.target.closest('[data-g]');
-  if(g&&g.dataset.g==='leads'&&S.view!=='leads'){S.view='leads';S.filt='All';S.nopen.leads=true;render();window.scrollTo(0,0);return}
+  if(g&&g.dataset.g==='leads'&&S.view!=='leads'){S.view='leads';S.lflag='All';S.nopen.leads=true;render();window.scrollTo(0,0);return}
   if(g&&!g.dataset.v){S.nopen[g.dataset.g]=!(g.getAttribute('aria-expanded')==='true');if(!S.nopen[g.dataset.g]&&g.dataset.g!=='team'){/* collapsing the group that holds the current view keeps it open */}nav();return}
   const b=e.target.closest('button[data-v]');if(!b)return;if(b.dataset.v==='inbox')S.ch='All';S.view=b.dataset.v;render();window.scrollTo(0,0)});
 
@@ -893,12 +933,12 @@ function hourBars(){
 }
 function vDesk(){
   const me=A(0);const mine=S.calls.filter(c=>c.agent===0).slice(0,8);
-  const tasks=S.contacts.filter(c=>c.follow&&c.owner===0).sort((a,b)=>a.follow-b.follow);
+  const due=c=>c.sched&&!c.sched.done?c.sched.t:c.follow;const tasks=S.contacts.filter(c=>due(c)&&c.owner===0).sort((a,b)=>due(a)-due(b));
   return `<div class="row"><div><h1>Agent desk</h1><p class="sub">Calls ring here with the customer's details before you answer. You are <b>${stTag[me.status][1].toLowerCase()}</b>.</p></div><span class="sp"></span><button class="btn p" data-act="dialpad" ${S.call?'disabled':''}><i class="ti ti-dialpad"></i>Dialpad</button></div>
-  <div class="kpis">${[['My calls today',S.calls.filter(c=>c.agent===0).length,'phone','c-blue'],['Courses booked',S.calls.filter(c=>c.agent===0&&c.out==='Booked (sale)').length,'circle-check','c-green'],['Follow-ups due',tasks.filter(c=>c.follow<=new Date(Date.now()+864e5)).length,'bell','c-amber'],['Chats waiting',S.threads.reduce((x,t)=>x+t.unread,0),'messages','c-violet']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
+  <div class="kpis">${[['My calls today',S.calls.filter(c=>c.agent===0).length,'phone','c-blue'],['Courses booked',S.calls.filter(c=>c.agent===0&&c.out==='Booked (sale)').length,'circle-check','c-green'],['Follow-ups due',tasks.filter(c=>due(c)<=new Date(Date.now()+864e5)).length,'bell','c-amber'],['My commission',rand(commOf(0).bal),'coins','c-violet']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
   ${S.call?'':`<div class="empty"><i class="ti ti-phone-call"></i><div>No call right now. Click <b>Call in as customer</b> in the demo bar below, then press a number on the customer's phone.</div></div>`}
   <div class="grid g2">
-   <div class="card"><h2>My follow-ups (${tasks.length})</h2>${tasks.length?tasks.map(c=>`<div class="li"><div class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</div><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.course)}</span></div><div class="rt">${dueTag(c.follow)}<button class="btn s" data-act="callnow" data-id="${c.id}"><i class="ti ti-phone"></i>Call</button></div></div>`).join(''):'<p class="muted">No follow-ups. You are all caught up.</p>'}</div>
+   <div class="card"><h2>My follow-ups (${tasks.length})</h2>${tasks.length?tasks.map(c=>`<div class="li"><div class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</div><div class="tx"><b>${esc(c.name)}</b><span>${esc(c.course)}</span></div><div class="rt">${c.sched&&!c.sched.done?'<span class="tag c-blue" title="Scheduled call"><i class="ti ti-calendar-time"></i></span>':''}${dueTag(due(c))}<button class="btn s" data-act="callnow" data-id="${c.id}"><i class="ti ti-phone"></i>Call</button></div></div>`).join(''):'<p class="muted">No follow-ups. You are all caught up.</p>'}</div>
    <div class="card"><h2>My recent calls</h2>${mine.map(c=>`<div class="li"><div class="tx"><b>${esc(c.name)}</b><span>${hm(c.t)} · ${c.dir==='in'?'Inbound':'Outbound'} · ${dur(c.secs)}</span></div><div class="rt">${outTag(c.out)}</div></div>`).join('')||'<p class="muted">No calls yet today.</p>'}</div>
   </div>`;
 }
@@ -1139,6 +1179,8 @@ const TASKS=[
  {k:'listen',t:'Listen in',d:'Supervisor hears a live call.',role:'supervisor',view:'dashboard',hl:'[data-act=listen]'},
  {k:'journey',t:'Edit the WhatsApp flow',d:'Change a button, test it.',role:'admin',view:'journey',hl:'[data-act=jtest]'},
  {k:'pay',t:'Pay on WhatsApp',d:'Book, accept the quote, pay.',role:'agent',view:'desk',hl:'#b-wa',phone:true},
+ {k:'quote',t:'Send a quote for approval',d:'My leads › Generate quote.',role:'agent',view:'leads',hl:'[data-act=newquote]'},
+ {k:'agentpage',t:'Open an agent',d:'Agents › click a name.',role:'supervisor',view:'agents',hl:'.acard'},
  {k:'stop',t:'Opt out',d:'Type STOP on the phone.',role:'agent',view:'desk',hl:'#watext',phone:true}];
 let DONE={};try{DONE=JSON.parse(localStorage.getItem('nosaDone')||'{}')}catch(e){}
 function done(k){if(RUN&&k!=='watch')return;if(DONE[k])return;DONE[k]=1;try{localStorage.setItem('nosaDone',JSON.stringify(DONE))}catch(e){}const t=TASKS.find(x=>x.k===k);if(t)toast('✓ '+t.t);gprog()}
@@ -1160,13 +1202,20 @@ function gshow(k){
 const cardOf=h=>()=>[...document.querySelectorAll('#view .card,#callbox .pop')].find(c=>{const x=c.querySelector('h2');return x&&x.textContent.startsWith(h)});
 const COMMON=[{sel:'#demobar',t:'Demo bar',x:'You play the customer from here.'},{sel:'.nav',t:'Menu',x:'Groups open when you need them.'},{sel:'.me',t:'Switch role',x:'See it as supervisor, manager or admin.'}];
 const TOURS={
+ leads:[{sel:'.fpill',t:'Flags',x:'Quick lists of your customers.'},{sel:'.cw-list',t:'Customers',x:'Most recently active first.'},{sel:'.cw-acts',t:'Actions',x:'Call, chat, email, schedule, quote.'},{sel:'.aisum',t:'Summary',x:'Your last conversation, in short.'},{sel:'.ctabs',t:'History',x:'Every channel for this customer.'}],
+ agents:[{sel:'#aq',t:'Search',x:'Find an agent by name.'},{sel:'.slegend',t:'Status colours',x:'Green available, yellow on break, red busy.'},{sel:'.agrid',t:'Agents',x:'Click one to open their page.'}],
+ agent:[{sel:'.ahead',t:'Agent',x:'Status, listen in and message.'},{sel:'.ahead .seg',t:'Period',x:'Today, week, month or year.'},{sel:'.ctabs',t:'Everything for this agent',x:'Calls, chats, emails, quotes, commission.'}],
+ tchat:[{sel:'#ibxmsgs',t:'Team chat',x:'In-app only. Customers never see it.'},{sel:'#tcf',t:'Write',x:'Requests, approvals and coaching.'}],
+ commission:[{sel:'.kpis',t:'Commission',x:'Earned, paid out and owed.'},{sel:cardOf('My quotes'),t:'Quotes',x:'Commission shows once paid.'}],
+ voip:[{sel:'#voipf',t:'Connection',x:'SIP details from your provider.'},{sel:'[data-act=vtest]',t:'Test',x:'Check it works before saving.'}],
+ commset:[{sel:'#commf',t:'Rule',x:'Percentage or fixed amount.'},{sel:cardOf('Balances'),t:'Balances',x:'Mark commission as paid.'}],
+ guide:[{sel:'.gsteps',t:'Guide',x:'What your role can do.'},{sel:'[data-act=walk]',t:'Walkthrough',x:'Takes you through it step by step.'}],
  desk:[{sel:'#b-call',t:'Call in',x:'Rings this desk as the customer.'},{sel:'[data-act=dialpad]',t:'Dialpad',x:'Call any number by hand.'},{sel:'#view .empty',t:'Incoming calls',x:'Customer details pop up here first.'},{sel:cardOf('My follow-ups'),t:'Follow-ups',x:'Customers to call back. One click.'},{sel:cardOf('My recent calls'),t:'Your calls',x:'Logged automatically, with outcome.'},{sel:'#searchbox',t:'Search',x:'Find any customer. Press /.'},{sel:()=>document.body.classList.contains('phone-open')||innerWidth>=1480?document.querySelector('.phone'):document.querySelector('#b-phone'),t:'Customer phone',x:'What the customer sees on WhatsApp.'},...COMMON],
  dialer:[{sel:'.seg',t:'Dialer mode',x:'Power: one at a time. Predictive: faster.'},{sel:'[data-act=dstart],[data-act=dstop]',t:'Start',x:'Dials the next customer by itself.'},{sel:cardOf('Queue'),t:'Queue',x:'Who gets called next, and why.'}],
  inbox:[{sel:'.ibx-list',t:'Chats',x:'WhatsApp, SMS and email together.'},{sel:'[data-ch]',t:'Channels',x:'Filter by channel in the menu.'},{sel:'#reply',t:'Reply',x:'Answers on the same channel.'},{sel:'.ibx-info',t:'Customer',x:'Details and notes, always beside the chat.'}],
- leads:[{sel:'[data-act=filt]',t:'Stages',x:'Filter by where each lead is.'},{sel:'#view table',t:'Leads',x:'Click a row for the full history.'},{sel:'[data-act=newlead]',t:'Add lead',x:'Auto-assigned to the right agent.'}],
  recordings:[{sel:'#rq',t:'Search calls',x:'Searches what was said.'},{sel:'#view table',t:'Recordings',x:'Every call, saved automatically.'},{sel:'#view .wave',t:'Playback',x:'Listen and read the transcript.'}],
  dashboard:[{sel:'.kpis',t:'Today',x:'Live totals for the whole team.'},{sel:cardOf('Queue performance'),t:'Queue',x:'Waiting time and wrap-up, live.'},{sel:cardOf('Agents'),t:'Agents',x:'Who is free, busy or on break.'},{sel:'[data-act=listen]',t:'Listen in',x:'Supervisor hears a live call.'},{sel:cardOf('Live activity'),t:'Activity',x:'Everything, as it happens.'}],
- reports:[{sel:cardOf('Calls per agent'),t:'Calls per agent',x:'Who handles the most.'},{sel:cardOf('Conversion rate'),t:'Conversion',x:'Calls that became bookings.'},{sel:cardOf('Missed calls by hour'),t:'Missed calls',x:'Busiest gaps in the day.'}],
+ reports:[{sel:'.ctabs',t:'Reports',x:'Pick a report.'},{sel:'[data-act=pdf]',t:'PDF',x:'Download any report.'},{sel:cardOf('Calls per agent'),t:'Calls per agent',x:'Who handles the most.'},{sel:cardOf('Conversion rate'),t:'Conversion',x:'Calls that became bookings.'},{sel:cardOf('Missed calls by hour'),t:'Missed calls',x:'Busiest gaps in the day.'}],
  ivr:[{sel:'#greet',t:'Greeting',x:'First thing callers hear.'},{sel:cardOf('Routing rules'),t:'Routing',x:'How a call finds the right agent.'}],
  autos:[{sel:'#view .card .toggle',t:'On or off',x:'Each rule runs by itself.'},{sel:cardOf('Scheduled next'),t:'Coming up',x:'Messages and retries already queued.'}],
  users:[{sel:cardOf('What each role'),t:'Permissions',x:'Who can see and change what.'},{sel:cardOf('Team'),t:'Team',x:'Everyone, with languages and skills.'}],
@@ -1177,69 +1226,59 @@ const TOURS={
 const clk=sel=>()=>{const el=pick(sel);if(el)el.click()};
 const onCall=()=>{if(!S.agents.some(a=>a.id!==0&&a.status==='on_call')){const a=S.agents.find(a=>a.id!==0&&a.status==='available')||S.agents[1];a.status='on_call';a.since=Date.now()-95000}};
 const WALKS={
- agent:{n:'Agent portal',d:'Take a call, reply to chats, work your leads.',i:'headset',c:'c-teal',steps:[
-  {v:'desk',ch:'Agent desk',sel:'.nav',t:'Your menu',x:'Agents see only what they need: the desk, the inbox, their leads and calls.'},
-  {v:'desk',ch:'Agent desk',sel:cardOf('My follow-ups'),t:'Follow-ups',x:'Customers you promised to call back, with a Call button next to each.'},
-  {v:'desk',ch:'Agent desk',sel:cardOf('My recent calls'),t:'Your calls',x:'Every call is logged by itself: time, length and outcome.'},
+ agent:{n:'Agent portal',d:'Take calls, work your customers, send quotes.',i:'headset',c:'c-teal',steps:[
+  {v:'desk',ch:'Agent desk',sel:'.nav',t:'Your menu',x:'Only what an agent needs: desk, my leads, dialer, team chat, commission and the guide.'},
+  {v:'desk',ch:'Agent desk',sel:cardOf('My follow-ups'),t:'Follow-ups and scheduled calls',x:'Customers to call back, soonest first.'},
   {v:'desk',ch:'Take a call',sel:'#b-call',t:'A customer calls',x:'Click Call in as customer. You play the customer here.',go:clk('#b-call'),until:()=>!!S.call},
-  {v:'desk',ch:'Take a call',sel:'.phone [data-act=key][data-k="1"]',prep:openPhone,t:'The phone menu',x:'The caller hears the greeting and the recording notice. Press 1 for course bookings.',go:()=>S.call&&ivrKey(1),until:()=>S.call&&S.call.stage!=='ivr'},
-  {v:'desk',ch:'Take a call',sel:'#callbox .pop',prep:()=>{if(S.call)S.call.left=120},t:'Details before you answer',x:'Name, course, stage and why this call came to you. No asking "who is this?".'},
-  {v:'desk',ch:'Take a call',sel:'[data-act=answer]',prep:()=>{if(S.call)S.call.left=120},t:'Answer',x:'Click Answer. Recording starts by itself.',go:clk('[data-act=answer]'),until:()=>S.call&&S.call.stage==='live'},
-  {v:'desk',ch:'During the call',sel:'#callbox .ctrls',t:'Call controls',x:'Hold, add a teammate, transfer to a person or team, or open the full profile.'},
-  {v:'desk',ch:'During the call',sel:'#notes',t:'Notes',x:'Type while you talk. Notes are saved to the customer.'},
+  {v:'desk',ch:'Take a call',sel:'.phone [data-act=key][data-k="1"]',prep:openPhone,t:'The phone menu',x:'The caller hears the recording notice. Press 1 for course bookings.',go:()=>S.call&&ivrKey(1),until:()=>S.call&&S.call.stage!=='ivr'},
+  {v:'desk',ch:'Take a call',sel:'[data-act=answer]',prep:()=>{if(S.call)S.call.left=120},t:'Details first, then answer',x:'Name, course and why the call came to you. Click Answer.',go:clk('[data-act=answer]'),until:()=>S.call&&S.call.stage==='live'},
+  {v:'desk',ch:'During the call',sel:'#callbox .ctrls',t:'Call controls',x:'Hold, add a teammate, transfer or open the profile.'},
   {v:'desk',ch:'During the call',sel:'#callbox .outs',t:'Outcome',x:'Pick what happened. Try Quote sent.',go:clk('[data-act=out][data-o="Quote sent"]'),until:()=>S.call&&!!S.call.out},
   {v:'desk',ch:'Finish the call',sel:'[data-act=hang]',t:'End the call',x:'Click End call.',go:clk('[data-act=hang]'),until:()=>S.call&&S.call.stage==='wrap'},
-  {v:'desk',ch:'Finish the call',sel:'[data-act=save]',t:'Save and finish',x:'One click saves everything to the lead.',go:clk('[data-act=save]'),until:()=>!S.call},
-  {v:'desk',ch:'Finish the call',sel:'.phone',prep:openPhone,t:'The customer gets a summary',x:'A WhatsApp summary goes out by itself. You typed nothing.'},
-  {v:'desk',ch:'Make a call',sel:'[data-act=dialpad]',t:'Dialpad',x:'Call any number or a recent contact by hand.'},
-  {v:'inbox',ch:'Inbox',sel:'.ibx-list',t:'All chats in one place',x:'WhatsApp, SMS and email together. Bot handled or Needs an agent shows who must act.'},
-  {v:'inbox',ch:'Inbox',sel:'#reply',t:'Reply',x:'Type, or tap a quick reply. It goes back on the same channel.'},
-  {v:'inbox',ch:'Inbox',sel:'.ibx-info',t:'Customer beside the chat',x:'Details, notes and stage, without leaving the conversation.'},
-  {v:'leads',ch:'My leads',sel:'#view table',t:'Your leads',x:'Every caller and WhatsApp contact, assigned to you automatically. Click a row for the full history.'},
-  {v:'leads',ch:'My leads',sel:'[data-act=newlead]',t:'Add lead',x:'For walk-ins and referrals.'},
-  {v:'dialer',ch:'Auto-dialer',sel:cardOf('Queue'),t:'Callback queue',x:'Missed callers and follow-ups, in order, with the reason.'},
-  {v:'dialer',ch:'Auto-dialer',sel:'[data-act=dstart],[data-act=dstop]',t:'Start dialing',x:'It calls the next customer as soon as you are free. No answer? It retries in 2 hours.'},
-  {v:'recordings',ch:'Recordings',sel:'#rq',t:'Search what was said',x:'Every call is recorded and transcribed. Let me search for SAMTRAC.',go:()=>{S.q='SAMTRAC';render()},until:()=>S.q==='SAMTRAC'},
-  {v:'recordings',ch:'Recordings',sel:'#view table',t:'Results',x:'Click any call to play it and read the transcript.'},
-  {v:'next',ch:"What's next",sel:'#view',t:"What's next",x:'How this demo becomes NOSA\'s real system.'},
-  {v:'next',ch:'Other roles',sel:'[data-g=oth]',t:'Other roles',x:'Screens for supervisors and admins. Click one to switch role. That\'s the agent portal done!'}]},
- supervisor:{n:'Supervisor portal',d:'Watch the floor, listen in, score calls.',i:'layout-dashboard',c:'c-blue',steps:[
-  {v:'dashboard',ch:'Live dashboard',sel:'.kpis',t:'Today at a glance',x:'Calls, missed calls, waiting time and sales, updating live.'},
-  {v:'dashboard',ch:'Live dashboard',sel:cardOf('Queue performance'),prep:()=>{S.more.dash=true},t:'Queues',x:'Who is waiting, for how long, in each queue.'},
-  {v:'dashboard',ch:'Live dashboard',sel:cardOf('Agents'),prep:onCall,t:'Your agents',x:'Free, ringing, on a call, wrapping up or on break.'},
+  {v:'desk',ch:'Finish the call',sel:'[data-act=save]',t:'Save and finish',x:'Everything is saved to the customer.',go:clk('[data-act=save]'),until:()=>!S.call},
+  {v:'leads',ch:'My leads',prep:()=>{S.lflag='All';S.ctab='activity'},sel:'.cw-list',t:'Your customers',x:'Most recently active at the top. No separate inbox: everything is per customer.'},
+  {v:'leads',ch:'My leads',sel:'[data-act=lflag][data-f=Potential]',t:'Flags',x:'Quick lists: Potential, Pending, Overdue, Cancelled, Invalid.'},
+  {v:'leads',ch:'One customer',sel:'.cw-acts',t:'Act in one click',x:'Call now, chat, email, schedule a call or generate a quote.'},
+  {v:'leads',ch:'One customer',sel:'.aisum',t:'Last conversation',x:'A short summary, so you pick up where you left off.'},
+  {v:'leads',ch:'One customer',sel:'.ctabs',t:'History by channel',x:'WhatsApp, email, SMS, calls with recordings, and quotes.'},
+  {v:'leads',ch:'One customer',sel:'.cw-flag',t:'Flag with a note',x:'e.g. Potential: call after payday. Your supervisor sees it too.'},
+  {v:'leads',ch:'One customer',sel:'[data-act=sched]',t:'Schedule a call',x:'You get a reminder 10 minutes before, with a Call now button.'},
+  {v:'leads',ch:'One customer',sel:'[data-act=newquote]',t:'Generate a quote',x:'Standard NOSA template. Your supervisor approves it before it goes out.'},
+  {v:'dialer',ch:'Auto-dialer',sel:'[data-act=dstart],[data-act=dstop]',t:'Auto-dialer',x:'Calls your callback list one after another. No answer? Retries in 2 hours.'},
+  {v:'tchat',ch:'Team chat',sel:'#tcf',t:'Team chat',x:'Private chat with your supervisor: approvals, questions, help.'},
+  {v:'commission',ch:'Commission',sel:'.kpis',t:'My commission',x:'Added automatically when a customer pays.'},
+  {v:'guide',ch:'User guide',sel:'.gsteps',t:'User guide',x:'Everything an agent can do, on one page. That’s the agent portal done!'}]},
+ supervisor:{n:'Supervisor portal',d:'Agents, quote approvals, listening and reports.',i:'layout-dashboard',c:'c-blue',steps:[
+  {v:'dashboard',ch:'Live dashboard',sel:'.kpis',t:'Today at a glance',x:'Calls, missed calls, waiting time and sales, live.'},
+  {v:'dashboard',ch:'Live dashboard',sel:cardOf('Agents'),prep:onCall,t:'Who is where',x:'Available, on a call, wrap-up or on break.'},
   {v:'dashboard',ch:'Listen in',sel:'[data-act=listen]',prep:onCall,t:'Listen to a live call',x:'Click Listen. Nobody knows you are there.',go:clk('[data-act=listen]'),until:()=>!!S.mon},
-  {v:'dashboard',ch:'Listen in',sel:'[data-act=monmode][data-m=whisper]',t:'Whisper',x:'Coach the agent. The customer can\'t hear you.',go:clk('[data-act=monmode][data-m=whisper]'),until:()=>S.mon&&S.mon.mode==='whisper'},
-  {v:'dashboard',ch:'Listen in',sel:'[data-act=monmode][data-m=join]',t:'Join',x:'Step into the call when it needs you. Captions show what is said.'},
+  {v:'dashboard',ch:'Listen in',sel:'[data-act=monmode][data-m=whisper]',t:'Whisper',x:'Coach the agent. The customer can’t hear you.',go:clk('[data-act=monmode][data-m=whisper]'),until:()=>S.mon&&S.mon.mode==='whisper'},
   {v:'dashboard',ch:'Listen in',sel:'[data-act=monstop]',t:'Stop',x:'Leave the call.',go:clk('[data-act=monstop]'),until:()=>!S.mon},
-  {v:'dashboard',ch:'Live dashboard',sel:cardOf('Live activity'),t:'Live activity',x:'Every call, WhatsApp and automation as it happens.'},
-  {v:'inbox',ch:'Inbox',sel:'.ibx-list',t:'Every agent\'s chats',x:'Supervisors see all conversations, not just their own.'},
-  {v:'recordings',ch:'Score a call',sel:'#view table',prep:()=>{const c=S.calls.find(c=>c.rec!==false)||S.calls[0];if(c&&!S.sel.rec)S.sel.rec=c.id},t:'Pick a recording',x:'Click any call to open it.'},
-  {v:'recordings',ch:'Score a call',sel:'[data-act=qasave]',prep:()=>{if(!S.sel.rec&&S.calls[0])S.sel.rec=S.calls[0].id},t:'Score it',x:'Tick the checklist while you listen, then Save score.',go:()=>{document.querySelectorAll('[data-qa]').forEach((x,i)=>x.checked=i<4);clk('[data-act=qasave]')()},until:()=>S.qa[S.sel.rec]!=null},
-  {v:'reports',ch:'Reports',sel:cardOf('Calls per agent'),t:'Calls per agent',x:'Who handles the most calls.'},
-  {v:'reports',ch:'Reports',sel:cardOf('Conversion rate'),t:'Conversion',x:'Calls that became bookings, per agent.'},
-  {v:'reports',ch:'Reports',sel:cardOf('Missed calls by hour'),t:'Missed calls',x:'When the gaps are, so you can plan shifts.'},
-  {v:'templates',ch:'Templates',sel:'#view table',t:'WhatsApp templates',x:'Messages Meta approved, for reminders and follow-ups after 24 hours.'},
-  {v:'templates',ch:'Templates',sel:cardOf('Opt-outs'),t:'Opt-outs',x:'Customers who replied STOP. That\'s the supervisor portal done!'}]},
- manager:{n:'Manager portal',d:'Reports, the live board and all leads.',i:'chart-bar',c:'c-violet',steps:[
-  {v:'reports',ch:'Reports',sel:'#view h1',t:'The headline',x:'The page opens with the one thing worth knowing today.'},
-  {v:'reports',ch:'Reports',sel:'.kpis',t:'Totals',x:'Calls, answered, conversion and missed.'},
-  {v:'reports',ch:'Reports',sel:cardOf('Calls per agent'),t:'Per agent',x:'Calls, conversion and call length for each agent.'},
-  {v:'reports',ch:'Reports',sel:cardOf('Missed calls by hour'),t:'Missed calls by hour',x:'Shows when to add staff.'},
-  {v:'dashboard',ch:'Live dashboard',sel:'.kpis',t:'Live board',x:'The same view supervisors use, updating every second.'},
-  {v:'leads',ch:'Leads',sel:'#view table',t:'All leads',x:'Every lead across the team, by stage and owner. That\'s the manager portal done!'}]},
- admin:{n:'Admin portal',d:'Change the WhatsApp flow, phone menu and users.',i:'settings',c:'c-amber',steps:[
-  {v:'journey',ch:'WhatsApp journey',sel:'#view .card[style*=teal]',t:'Start step',x:'The first WhatsApp a customer gets. Edit the text right here.'},
-  {v:'journey',ch:'WhatsApp journey',sel:'[data-jb]',t:'Buttons',x:'What the customer can tap.'},
-  {v:'journey',ch:'WhatsApp journey',sel:'[data-jt]',t:'Goes to',x:'The next step, an agent, the callback queue or payment.'},
-  {v:'journey',ch:'WhatsApp journey',sel:'[data-act=jtest]',t:'Test it',x:'Runs your journey on the demo phone.',go:clk('[data-act=jtest]'),until:()=>document.body.classList.contains('phone-open')},
-  {v:'journey',ch:'WhatsApp journey',sel:'.phone',prep:openPhone,t:'What the customer sees',x:'Tap the buttons on the phone to try it as a customer.'},
-  {v:'templates',ch:'Templates',sel:'[data-act=newtpl]',t:'New template',x:'Write a message and send it to Meta for approval.'},
-  {v:'autos',ch:'Automations',sel:'#view .card .toggle',t:'Rules on or off',x:'Missed call to WhatsApp, retry in 2 hours, follow-up tasks. One switch each.'},
-  {v:'autos',ch:'Automations',sel:cardOf('Scheduled next'),t:'Coming up',x:'Messages and retries already queued.'},
+  {v:'agents',ch:'Agents',sel:'.agrid',t:'Your agents',x:'Status colour, calls, minutes, quotes and paid bookings. Click one.'},
+  {v:'agent',ch:'One agent',prep:()=>{S.sel.agent=2;S.atab='overview';S.per='year'},sel:'.ctabs',t:'Everything for one agent',x:'Customers, calls and recordings, WhatsApp, email, quotes, requests and commission.'},
+  {v:'agent',ch:'One agent',sel:'.ahead .seg',t:'Pick a period',x:'Today, this week, this month or this year.'},
+  {v:'agent',ch:'Score a call',prep:()=>{S.atab='calls'},sel:'[data-act=arec]',t:'Listen to a recording',x:'Click Listen.',go:clk('[data-act=arec]'),until:()=>!!S.sel.rec},
+  {v:'agent',ch:'Score a call',sel:'[data-act=qasave]',t:'Score it',x:'Tick the checklist, then Save score.',go:()=>{document.querySelectorAll('[data-qa]').forEach((x,i)=>x.checked=i<4);clk('[data-act=qasave]')()},until:()=>S.qa[S.sel.rec]!=null},
+  {v:'tchat',ch:'Team chat',prep:()=>{S._pq=S.quotes.filter(q=>q.status==='Pending approval').length},sel:'[data-act=qapprove]',t:'Approve quotes',x:'Agents’ quotes wait here. Approve and it goes to the customer on WhatsApp.',go:clk('[data-act=qapprove]'),until:()=>S.quotes.filter(q=>q.status==='Pending approval').length<S._pq},
+  {v:'tchat',ch:'Team chat',sel:'#tcf',t:'Message an agent',x:'Coaching notes and answers. Customers never see this.'},
+  {v:'reports',ch:'Reports',prep:()=>{S.rtab='quotes'},sel:'.ctabs',t:'Reports',x:'Quotes, leads, recordings, chats, emails and commission, per agent.'},
+  {v:'reports',ch:'Reports',sel:'[data-act=pdf]',t:'Download PDF',x:'Any report, for any agent and period. That’s the supervisor portal done!'}]},
+ manager:{n:'Manager portal',d:'The live board, agents and reports.',i:'chart-bar',c:'c-violet',steps:[
+  {v:'dashboard',ch:'Live dashboard',sel:'.kpis',t:'Today',x:'Live totals for the whole team.'},
+  {v:'agents',ch:'Agents',sel:'.agrid',t:'Agents',x:'Each agent’s numbers. Click one for detail.'},
+  {v:'agent',ch:'One agent',prep:()=>{S.sel.agent=3;S.atab='overview'},sel:'.kpis',t:'One agent',x:'Calls, talk time, quotes, paid bookings and commission.'},
+  {v:'reports',ch:'Reports',prep:()=>{S.rtab='performance'},sel:'.ctabs',t:'Reports',x:'Performance, quotes, leads and more.'},
+  {v:'reports',ch:'Reports',sel:'[data-act=pdf]',t:'Download PDF',x:'That’s the manager portal done!'}]},
+ admin:{n:'Admin portal',d:'Phone line, commission, WhatsApp flow and users.',i:'settings',c:'c-amber',steps:[
+  {v:'voip',ch:'Phone line',sel:'#voipf',t:'Connect the VoIP line',x:'Type the SIP details from Afrihost, Vuma or any provider.'},
+  {v:'voip',ch:'Phone line',sel:'[data-act=vtest]',t:'Test it',x:'Checks the CRM can register with the provider.',go:clk('[data-act=vtest]'),until:()=>S.voip.state==='Testing…'||S.voip.state==='Connected'&&S._vt},
+  {v:'commset',ch:'Commission',sel:'#commf',t:'Commission rule',x:'A percentage or a fixed amount per paid booking.'},
+  {v:'commset',ch:'Commission',sel:cardOf('Balances'),t:'Pay commission',x:'Mark as paid and the balance goes back to zero.'},
+  {v:'journey',ch:'WhatsApp journey',sel:'#view .card[style*=teal]',t:'WhatsApp journey',x:'The first WhatsApp a customer gets. Edit it here.'},
+  {v:'journey',ch:'WhatsApp journey',sel:'[data-act=jtest]',t:'Test it',x:'Runs your journey on the demo phone.'},
+  {v:'autos',ch:'Automations',sel:'#view .card .toggle',t:'Rules on or off',x:'Missed call to WhatsApp, retry in 2 hours, follow-ups.'},
   {v:'ivr',ch:'IVR and routing',sel:'#greet',t:'Greeting',x:'What callers hear first, including the recording notice.'},
-  {v:'ivr',ch:'IVR and routing',sel:cardOf('Routing rules'),t:'Routing',x:'Last agent first, then language, skill and who has waited longest.'},
-  {v:'users',ch:'Users and roles',sel:cardOf('What each role'),t:'Permissions',x:'Who can see and change what.'},
-  {v:'users',ch:'Users and roles',sel:cardOf('Team'),t:'Team',x:'Invite users and set languages and skills. That\'s the admin portal done!'}]}};
+  {v:'users',ch:'Users and roles',sel:cardOf('Team'),t:'Team',x:'Invite users and set languages and skills. That’s the admin portal done!'}]}};
 function walkStart(r){
   $('#modal').innerHTML='';const w=WALKS[r];if(S.call&&r!=='agent'){S.call=null;A(0).status='available'}
   S.role=r;S.mon=null;S.view=w.steps[0].v;document.body.classList.remove('phone-open');render();window.scrollTo(0,0);
@@ -1327,7 +1366,7 @@ const HELP={
  'Greeting':'Played to every caller, with the recording notice.','Menu':'Callers press a number to reach a team.','Templates':'WhatsApp messages Meta approved for sending any time.',
  'Preview':'What the customer will see.','Opt-outs':'Customers who replied STOP. Automations skip them.','What each role can do':'Permissions per role.',
  'Scheduled next':'Automatic messages and retries already queued.','Outcome':'Saved to the customer when the call ends.','Recent history':'Last contacts with this caller.','Summary by agent':'The same numbers as a table.'};
-const VIEWHELP={desk:'Calls ring here. Customer details show before you answer.',dialer:'Calls customers for you, one after another.',inbox:'All WhatsApp, SMS and email chats.',leads:'Everyone who contacted NOSA, and their stage.',recordings:'Every call, recorded and searchable.',dashboard:'The team, live. “More details” shows the rest.',reports:'Team performance today.',ivr:'What callers hear and where calls go.',autos:'Rules that run without anyone clicking.',users:'Who can see and change what.',journey:'The automated WhatsApp conversation.',templates:'Approved WhatsApp messages and opt-outs.'};
+const VIEWHELP={agents:'Every agent, with live status. Click one for their page.',agent:'Everything this agent did: calls, chats, quotes and commission.',tchat:'Private in-app chat between agents and supervisors.',commission:'Commission from paid bookings.',voip:'Connect NOSA\u2019s VoIP provider.',commset:'How much agents earn per paid booking.',guide:'What you can do in your role.',desk:'Calls ring here. Customer details show before you answer.',dialer:'Calls customers for you, one after another.',inbox:'All WhatsApp, SMS and email chats.',leads:'Everyone who contacted NOSA, and their stage.',recordings:'Every call, recorded and searchable.',dashboard:'The team, live. “More details” shows the rest.',reports:'Team performance today.',ivr:'What callers hear and where calls go.',autos:'Rules that run without anyone clicking.',users:'Who can see and change what.',journey:'The automated WhatsApp conversation.',templates:'Approved WhatsApp messages and opt-outs.'};
 const H2I=[['Agents','users','c-blue'],['Live activity','activity','c-violet'],['Missed calls by hour','phone-x','c-rose'],['Queue performance','clock','c-amber'],
  ['My follow-ups','bell','c-amber'],['My recent calls','phone-check','c-teal'],['Queue','list-numbers','c-blue'],['Calls per agent','phone','c-blue'],['Conversion rate','trending-up','c-violet'],
  ['Average call length','hourglass','c-amber'],['Summary by agent','table','c-slate'],['Greeting','volume','c-teal'],['Menu','dialpad','c-blue'],['Routing rules','route','c-violet'],
@@ -1598,6 +1637,7 @@ function save(){
   const c=S.call;if(!c||!c.out)return;done('answer');const ct=C(c.cid);
   const n=$('#notes');if(n)c.notes=n.value;
   const rec=mkCall(ct,0,c.dir,c.secs,c.out,new Date(),c.opt||1);rec.wait=c.dir==='in'?Math.round(c.wait||0):0;rec.wrap=c.wrapAt?Math.max(1,Math.round((Date.now()-c.wrapAt)/1000)):0;S.calls.unshift(rec);(c.parts||[]).forEach(n=>{const a=S.agents.find(x=>x.name===n);if(a){a.status='available';a.since=Date.now()}});
+  if(ct.sched&&!ct.sched.done){ct.sched.done=true;if(ct.flag==='Overdue')ct.flag='Potential'}
   ct.lastAgent=0;tl(ct.id,'call',(c.dir==='in'?'Inbound':'Outbound')+' call with Thandi · '+c.out+(c.notes?' · '+c.notes:''));
   const map={'Booked (sale)':'Booked','Quote sent':'Quote sent','Not interested':'Lost','Wrong number':'Lost'};if(map[c.out])ct.stage=map[c.out];else if(ct.stage==='New')ct.stage='Contacted';
   S.queue=S.queue.filter(q=>q.cid!==ct.id||c.out==='Callback requested');
@@ -1642,7 +1682,301 @@ function dialNext(){
 }
 
 /* ---------- render ---------- */
-const VFN={next:vNext,journey:vJourney,templates:vTemplates,users:vUsers,dashboard:vDashboard,desk:vDesk,dialer:vDialer,inbox:vInbox,leads:vLeads,recordings:vRec,ivr:vIvr,autos:vAutos,reports:vReports};
+/* ================= v14: agent-centred structure (feedback 9 Dec) ================= */
+const PRICES={'SAMTRAC':4500,'NEBOSH International General Certificate':14500,'Health and Safety Representative':3200,'First Aid Level 1':1850,'Basic Fire Fighting':1650,'Incident Investigation':3900,'HIRA (Hazard Identification and Risk Assessment)':3600};
+const FLAGS=['Active','Potential','Pending','Overdue','Cancelled','Invalid'];
+const FLC={Active:'c-teal',Potential:'c-blue',Pending:'c-amber',Overdue:'c-rose',Cancelled:'c-slate',Invalid:'c-slate'};
+const FLI={Active:'activity',Potential:'star',Pending:'hourglass',Overdue:'alarm',Cancelled:'circle-x',Invalid:'ban'};
+const FLD={Active:'In conversation now',Potential:'Interested, follow up',Pending:'Waiting on the customer (quote, payment)',Overdue:'Scheduled call time has passed',Cancelled:'Not going ahead',Invalid:'Wrong number, spam or not a lead'};
+const QST={'Pending approval':'c-amber','Sent':'c-blue','Paid':'c-green','Cancelled':'c-slate','Sent back':'c-rose'};
+const qTag=s=>`<span class="tag ${QST[s]||''}">${s==='Sent'?'Sent, awaiting payment':s}</span>`;
+const flagTag=f=>`<span class="tag ${FLC[f]}"><i class="ti ti-${FLI[f]}"></i>${f}</span>`;
+const SUP='Nandi Zwane';
+const effFlag=c=>c.sched&&!c.sched.done&&c.sched.t<new Date(Date.now()-5*60e3)?'Overdue':c.flag;
+const ago=d=>{const m=(Date.now()-d)/60e3;return m<1?'now':m<60?Math.round(m)+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+const dshort=d=>d.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'});
+function lastAct(c){let t=c.timeline[0]?c.timeline[0].t:new Date(0);S.threads.filter(x=>x.cid===c.id).forEach(th=>{const l=th.msgs[th.msgs.length-1];if(l&&l.t>t)t=l.t});S.calls.forEach(k=>{if(k.cid===c.id&&k.t>t)t=k.t});return t}
+function commOf(aid){const qs=S.quotes.filter(q=>q.agent===aid&&q.status==='Paid');const earned=qs.reduce((x,q)=>x+(S.comm.basis==='percent'?q.total*S.comm.rate/100:S.comm.fixed),0);const paid=S.payouts.filter(p=>p.agent===aid).reduce((x,p)=>x+p.amt,0);return {qs,earned,paid,bal:Math.max(0,earned-paid)}}
+const qComm=q=>S.comm.basis==='percent'?q.total*S.comm.rate/100:S.comm.fixed;
+const PER={today:'Today',week:'This week',month:'This month',year:'This year'};
+function perStart(p){const d=new Date();d.setHours(0,0,0,0);if(p==='week')d.setDate(d.getDate()-((d.getDay()+6)%7));if(p==='month')d.setDate(1);if(p==='year'){d.setMonth(0,1)}return d}
+const allCalls=()=>[...S.calls,...S.hist];
+const perSeg=(k)=>`<div class="seg" role="radiogroup" aria-label="Period">${Object.entries(PER).map(([p,n])=>`<button role="radio" aria-checked="${S.per===p}" class="${S.per===p?'on':''}" data-act="per" data-p="${p}">${n}</button>`).join('')}</div>`;
+
+function seedV14(){
+  const now=new Date();
+  const fl={New:'Active',Contacted:'Active','Quote sent':'Pending',Booked:'Active',Lost:'Cancelled'};
+  S.contacts.forEach(c=>{c.flag=fl[c.stage]||'Active';c.flagNote=''});
+  C(7).flag='Potential';C(7).flagNote='Wants First Aid for herself and a colleague. Call back after payday.';
+  C(7).sched={t:new Date(now.getTime()+26*3600e3),note:'Confirm 2 seats for First Aid Level 1',done:false,rem:false};
+  C(14).flag='Potential';C(14).sched={t:new Date(now.getTime()-40*60e3),note:'Discuss Basic Fire Fighting dates',done:false,rem:true};
+  C(13).flag='Invalid';C(13).flagNote='Wrong number, not a lead.';
+  S.threads.push({cid:7,ch:'Email',unread:0,msgs:[{d:'in',x:'Good day, please send me the First Aid Level 1 dates for January.',t:new Date(now-2*86400e3)},{d:'out',x:'Hi Lindiwe, the next First Aid Level 1 dates are 13 and 27 January (sample). Pricelist attached.',t:new Date(now-2*86400e3+3600e3),a:'Thandi Mokoena'}]});
+  S.threads.push({cid:14,ch:'WhatsApp',unread:1,msgs:[{d:'in',x:'Hi, I spoke to Thandi yesterday about fire fighting. Can you call me after 2?',t:new Date(now-95*60e3)}]});
+  S.threads.push({cid:5,ch:'WhatsApp',unread:0,msgs:[{d:'in',x:'Thanks Lerato, payment done for NEBOSH.',t:new Date(now-3*86400e3)},{d:'out',x:'Received, thank you Zanele! Your booking reference is NOSA-48213.',t:new Date(now-3*86400e3+600e3),a:'Lerato Nkosi'}]});
+  S.threads.push({cid:2,ch:'Email',unread:0,msgs:[{d:'in',x:'We need HIRA training for 15 staff in Witbank.',t:new Date(now-86400e3)},{d:'out',x:'Dankie Marike, I will send a group quote today.',t:new Date(now-80000e3),a:'Pieter van Wyk'}]});
+  S.threads.push({cid:3,ch:'SMS',unread:0,msgs:[{d:'out',x:'Hi Palesa, NOSA here. Your HSR course starts Monday 08:00 at Centurion.',t:new Date(now-5*3600e3),a:'Lerato Nkosi'}]});
+  let qn=1040;const mkQ=(cid,agent,n,status,days,fmt)=>{const c=C(cid),price=PRICES[c.course]||4500;return {id:'Q-'+(qn++),cid,agent,course:c.course,fmt:fmt||'Classroom',n,price,total:n*price,status,t:new Date(now-days*86400e3),paidAt:status==='Paid'?new Date(now-(days-1)*86400e3):null}};
+  S.quotes=[mkQ(5,2,1,'Paid',6),mkQ(0,0,1,'Paid',12),mkQ(1,0,1,'Sent',1),mkQ(7,0,2,'Paid',20,'E-learning'),mkQ(4,3,12,'Sent',2),mkQ(9,4,4,'Paid',9),mkQ(15,7,8,'Sent',3),mkQ(2,1,15,'Pending approval',0.02),mkQ(12,3,5,'Paid',15),mkQ(11,2,1,'Cancelled',8),mkQ(6,5,6,'Paid',4)];
+  S.comm={basis:'percent',rate:10,fixed:300,when:'Quote paid'};
+  S.payouts=[{agent:0,amt:450,t:new Date(now-5*86400e3)},{agent:3,amt:1200,t:new Date(now-5*86400e3)}];
+  const pq=S.quotes.find(q=>q.status==='Pending approval');
+  S.tchat={0:[{from:'sup',x:'Morning Thandi. Great call with Kabelo yesterday. Remember to offer e-learning when the customer works shifts.',t:new Date(now-3*3600e3)},{from:'agent',x:'Thanks Nandi, will do!',t:new Date(now-2.9*3600e3)}],
+    1:[{from:'agent',x:'Please approve the group quote for Steyn Mining Services (15 delegates).',t:pq.t,qid:pq.id}],
+    2:[{from:'sup',x:'Lerato, I listened to your call with Palesa: good job confirming the venue and time.',t:new Date(now-26*3600e3)}],
+    3:[{from:'agent',x:'Coastal Logistics asked for 10% off for 12 people. Can we do that?',t:new Date(now-50*60e3)}]};
+  S.tread={1:1,3:1};
+  S.hist=[];for(let i=0;i<160;i++){const c=rnd(S.contacts.slice(1)),d=ri(1,330),t=new Date(now-d*86400e3-ri(0,8)*3600e3);const k=mkCall(c,ri(0,7),Math.random()<.65?'in':'out',ri(80,500),rnd(OUTCOMES),t,ri(1,4));S.hist.push(k)}
+  S.voip={provider:'Afrihost',host:'sip.afrihost.co.za',port:'5060',transport:'UDP',user:'nosa-contact',pass:'demo-password',cli:'087 330 3790',rec:true,state:'Connected',lat:31};
+  S.per='today';S.ctab='activity';S.atab='overview';S.rtab='performance';S.rag='all';S.lflag='All';S.lq='';S.sel.agent=null;S.sel.cust=null;S.sel.ath=null;
+}
+
+/* ---------- agent: My leads (customer workspace) ---------- */
+function myCustomers(aid){return S.contacts.filter(c=>c.owner===aid).map(c=>({c,t:lastAct(c)})).sort((a,b)=>b.t-a.t)}
+function vMyLeads(){
+  const all=myCustomers(0),f=S.lflag,q=(S.lq||'').toLowerCase();
+  const list=all.filter(({c})=>(f==='All'?effFlag(c)!=='Invalid'&&effFlag(c)!=='Cancelled':effFlag(c)===f)&&(!q||(c.name+' '+c.phone+' '+c.course).toLowerCase().includes(q)));
+  if(S.sel.cust==null||!list.some(x=>x.c.id===S.sel.cust))S.sel.cust=list[0]?list[0].c.id:null;
+  const cur=S.sel.cust!=null?C(S.sel.cust):null;
+  const unread=c=>S.threads.filter(t=>t.cid===c.id).reduce((x,t)=>x+t.unread,0);
+  return `<div class="row"><div><h1>My leads</h1><p class="sub">Your customers, most recently active first. Open one to see every call, WhatsApp, email and quote.</p></div><span class="sp"></span><button class="btn p" data-act="newlead"><i class="ti ti-user-plus"></i>Add lead</button></div>
+  <div class="row" style="gap:6px">${['All',...FLAGS].map(s=>`<button class="fpill ${s==='All'?'c-slate':FLC[s]} ${f===s?'on':''}" data-act="lflag" data-f="${s}" title="${s==='All'?'Everyone except cancelled and invalid':FLD[s]}"><span class="d"></span>${s==='All'?'All active':s}<span class="c">${s==='All'?all.filter(({c})=>!['Invalid','Cancelled'].includes(effFlag(c))).length:all.filter(({c})=>effFlag(c)===s).length}</span></button>`).join('')}</div>
+  <div class="cw">
+   <section class="cw-list"><div class="cw-search"><i class="ti ti-search"></i><input id="lq" placeholder="Search my customers" value="${esc(S.lq||'')}" autocomplete="off"></div>
+    ${list.map(({c,t})=>{const u=unread(c),fl=effFlag(c);return `<button class="cw-row ${c.id===S.sel.cust?'on':''}" data-act="cust" data-id="${c.id}"><span class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><span class="tx"><span class="r1"><b>${esc(c.name)}</b><time>${ago(t)}</time></span><span class="r2">${esc(c.course)}</span><span class="r3">${flagTag(fl)}${c.sched&&!c.sched.done?`<span class="tag c-slate"><i class="ti ti-calendar-time"></i>${dshort(c.sched.t)} ${hm(c.sched.t)}</span>`:''}${u?`<span class="tag c-rose">${u} new</span>`:''}</span></span></button>`}).join('')||`<p class="muted small" style="padding:16px">No customers flagged ${esc(f)}.</p>`}
+   </section>
+   <section class="cw-main">${cur?custWS(cur,true):'<p class="muted" style="padding:24px">Pick a customer.</p>'}</section>
+  </div>`;
+}
+function convSummary(c){
+  const k=allCalls().filter(x=>x.cid===c.id&&x.secs>0).sort((a,b)=>b.t-a.t)[0];
+  const th=S.threads.filter(t=>t.cid===c.id).map(t=>({t,l:t.msgs[t.msgs.length-1]})).sort((a,b)=>b.l.t-a.l.t)[0];
+  const parts=[];
+  if(k)parts.push(`Last call ${dshort(k.t)} with ${A(k.agent).name.split(' ')[0]} (${dur(k.secs)}): asked about ${c.course}${/Classroom/.test(k.lines[3]?.[1]||'')?', prefers classroom':/E-learning/.test(k.lines[3]?.[1]||'')?', prefers e-learning (works shifts)':/webinar/.test(k.lines[3]?.[1]||'')?', prefers a webinar':''}. Outcome: ${k.out.toLowerCase()}.`);
+  if(th)parts.push(`Last ${th.t.ch} ${dshort(th.l.t)}: “${th.l.x.split('\n')[0].slice(0,90)}${th.l.x.length>90?'…':''}”`);
+  const oq=S.quotes.filter(q=>q.cid===c.id).sort((a,b)=>b.t-a.t)[0];if(oq)parts.push(`Quote ${oq.id}: ${rand(oq.total)}, ${oq.status==='Sent'?'waiting for payment':oq.status.toLowerCase()}.`);
+  if(c.flagNote)parts.push('Note: '+c.flagNote);
+  return parts.length?parts.join(' '):'No conversations yet. This is a new lead.';
+}
+function custWS(c,mine){
+  const tabs=[['activity','Activity','history'],['WhatsApp','WhatsApp','brand-whatsapp'],['Email','Email','mail'],['SMS','SMS','message'],['calls','Calls','phone'],['quotes','Quotes','file-invoice']];
+  const tb=S.ctab||'activity',fl=effFlag(c);
+  const cnt=k=>k==='calls'?allCalls().filter(x=>x.cid===c.id&&x.agent!=null).length:k==='quotes'?S.quotes.filter(q=>q.cid===c.id).length:['WhatsApp','Email','SMS'].includes(k)?(S.threads.find(t=>t.cid===c.id&&t.ch===k)?.msgs.length||0):0;
+  let body='';
+  if(tb==='activity')body=`<div class="feed">${c.timeline.map(t=>`<div class="${t.k==='wa'?'ok':t.k==='miss'?'red':''}"><time>${dshort(t.t)} ${hm(t.t)}</time>${esc(t.x)}</div>`).join('')}</div>`;
+  else if(['WhatsApp','Email','SMS'].includes(tb)){const th=S.threads.find(t=>t.cid===c.id&&t.ch===tb);if(th)th.unread=0;
+    body=`<div class="ibx-msgs cwm" id="ibxmsgs">${th?bubbles(th.msgs):`<p class="muted small">No ${tb} messages yet.</p>`}</div>${mine?`<form id="cwreply" class="ibx-comp" data-ch="${tb}" data-id="${c.id}"><textarea id="cwtext" rows="2" placeholder="${tb==='Email'?'Write an email to':'Message'} ${esc(c.name.split(' ')[0])} on ${tb}…"></textarea><div class="row" style="gap:4px"><button type="button" class="btn s g" aria-label="Attach (demo)"><i class="ti ti-paperclip"></i></button>${tb==='WhatsApp'?'<button type="button" class="btn s g" data-act="tplpick"><i class="ti ti-template"></i>Template</button>':''}<span class="sp"></span><button class="btn s p"><i class="ti ti-send"></i>Send</button></div></form>`:''}`}
+  else if(tb==='calls'){const ks=allCalls().filter(x=>x.cid===c.id&&x.agent!=null).sort((a,b)=>b.t-a.t);const r=ks.find(x=>x.id===S.sel.rec);
+    body=ks.length?`${ks.map(k=>`<div class="li"><span class="ico ${k.dir==='in'?'c-blue':'c-teal'}"><i class="ti ti-phone-${k.dir==='in'?'incoming':'outgoing'}"></i></span><div class="tx"><b>${dshort(k.t)} ${hm(k.t)} · ${dur(k.secs)}</b><span>${k.dir==='in'?'Inbound':'Outbound'} · ${esc(A(k.agent).name)}</span></div><div class="rt">${outTag(k.out)}${k.secs?`<button class="btn s" data-act="crec" data-id="${k.id}"><i class="ti ti-player-play"></i>${r===k?'Hide':'Listen'}</button>`:''}</div></div>${r===k?recPanel(k):''}`).join('')}`:'<p class="muted small">No calls yet.</p>'}
+  else if(tb==='quotes'){const qs=S.quotes.filter(q=>q.cid===c.id).sort((a,b)=>b.t-a.t);body=qs.length?quoteTable(qs,{cust:false}):'<p class="muted small">No quotes yet. Click Generate quote.</p>'}
+  return `<div class="cw-head"><span class="av lg" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><div class="tx"><h2 style="margin:0">${esc(c.name)}</h2><span class="small muted">${esc(c.phone)} · ${esc(c.company||c.type)} · ${esc(c.lang)} · ${esc(c.course)}</span></div><span class="sp"></span>${stageTag(c.stage)}${c.optout?'<span class="tag red">Opted out</span>':''}</div>
+   ${mine?`<div class="cw-acts"><button class="btn p" data-act="callnow" data-id="${c.id}" ${S.call?'disabled':''}><i class="ti ti-phone"></i>Call now</button><button class="btn" data-act="ctab" data-t="WhatsApp"><i class="ti ti-brand-whatsapp"></i>Chat</button><button class="btn" data-act="ctab" data-t="Email"><i class="ti ti-mail"></i>Email</button><button class="btn" data-act="sched" data-id="${c.id}"><i class="ti ti-calendar-plus"></i>Schedule call</button><button class="btn" data-act="newquote" data-id="${c.id}"><i class="ti ti-file-invoice"></i>Generate quote</button></div>`:''}
+   <div class="cw-flag"><span class="small muted">Flag</span>${mine?`<select class="in" id="flagsel" data-id="${c.id}">${FLAGS.filter(x=>x!=='Overdue').map(x=>`<option ${x===c.flag?'selected':''}>${x}</option>`).join('')}</select><input class="in" id="flagnote" data-id="${c.id}" placeholder="Why? e.g. good conversation, call after payday" value="${esc(c.flagNote||'')}" autocomplete="off"><button class="btn s" data-act="flagsave" data-id="${c.id}">Save</button>`:`${flagTag(fl)}<span class="small">${esc(c.flagNote||'')}</span>`}${fl==='Overdue'?flagTag('Overdue'):''}</div>
+   ${c.sched&&!c.sched.done?`<div class="cw-sched ${fl==='Overdue'?'late':''}"><i class="ti ti-calendar-time"></i><span><b>Call scheduled ${dshort(c.sched.t)} at ${hm(c.sched.t)}</b>${c.sched.note?' · '+esc(c.sched.note):''}<span class="small muted"> · reminder 10 minutes before</span></span><span class="sp"></span>${mine?`<span class="row" style="gap:6px;flex:none"><button class="btn s" data-act="sched" data-id="${c.id}">Change</button><button class="btn s g" data-act="unsched" data-id="${c.id}">Clear</button></span>`:''}</div>`:''}
+   <div class="aisum"><span class="ail"><i class="ti ti-sparkles"></i>Last conversation, summarised</span><p>${esc(convSummary(c))}</p></div>
+   <div class="ctabs" role="tablist">${tabs.map(([k,n,ic])=>{const x=cnt(k);return `<button role="tab" aria-selected="${tb===k}" class="${tb===k?'on':''}" data-act="ctab" data-t="${k}"><i class="ti ti-${ic}"></i>${n}${x?`<span class="cnt">${x}</span>`:''}</button>`}).join('')}</div>
+   <div class="cw-body">${body}</div>`;
+}
+function bubbles(msgs){return msgs.map(m=>`<div class="bub ${m.d} ${m.auto?'auto':''}">${m.d==='out'?(m.auto?`<span class="who ab"><i class="ti ti-robot"></i>Automated</span>`:`<span class="who hb2"><i class="ti ti-user"></i>${esc(m.a||'Agent')}</span>`):''}<div class="b">${esc(m.x)}${m.btns?`<div class="bbtns">${m.btns.map(b=>`<span class="${m.pick===b?'picked':''}">${esc(b)}</span>`).join('')}</div>`:''}</div><time>${dshort(m.t)} ${hm(m.t)}</time></div>`).join('')}
+function recPanel(r){return `<div class="recp"><div class="row"><button class="btn s p" data-act="play">Play</button><div class="wave sp" id="wave">${Array.from({length:40},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*1.7+r.secs))*80}%"></i>`).join('')}</div></div><p class="small muted" style="margin:6px 0">Demo: playback is simulated, no audio.</p>${['supervisor','admin'].includes(S.role)?qaBox(r):''}<div class="small" style="display:flex;flex-direction:column;gap:6px">${r.lines.map(l=>`<div><b>${l[0]==='Agent'?esc(A(r.agent).name.split(' ')[0]):esc(r.name.split(' ')[0])}:</b> ${esc(l[1])}</div>`).join('')}</div></div>`}
+
+/* ---------- quotes ---------- */
+function quoteTable(qs,o={}){
+  const sup=['supervisor','admin'].includes(S.role);
+  return `<table class="stack"><thead><tr><th>Quote</th>${o.cust!==false?'<th>Customer</th>':''}${o.agent?'<th>Agent</th>':''}<th>Course</th><th class="n">Total</th><th>Status</th><th class="n">Commission</th><th></th></tr></thead><tbody>${qs.map(q=>`<tr><td><b>${q.id}</b><div class="small muted">${dshort(q.t)}</div></td>${o.cust!==false?`<td>${esc(C(q.cid).name)}</td>`:''}${o.agent?`<td>${esc(A(q.agent).name)}</td>`:''}<td>${esc(q.course)}<div class="small muted">${q.n} × ${rand(q.price)} · ${q.fmt}</div></td><td class="n">${rand(q.total)}</td><td>${qTag(q.status)}</td><td class="n">${q.status==='Paid'?rand(qComm(q)):'<span class="muted">–</span>'}</td><td style="white-space:nowrap">${q.status==='Pending approval'&&sup?`<button class="btn s p" data-act="qapprove" data-id="${q.id}">Approve</button> <button class="btn s" data-act="qback" data-id="${q.id}">Send back</button>`:q.status==='Pending approval'&&isAgent()?`<button class="btn s g" data-act="qdemo" data-id="${q.id}" title="Switch to the supervisor to approve it">Demo: approve as supervisor</button>`:q.status==='Sent'?`<button class="btn s" data-act="qpaid" data-id="${q.id}" title="In the live system this happens by itself when the payment gateway confirms">Mark paid</button> <button class="btn s g" data-act="qcancel" data-id="${q.id}">Cancel</button>`:''}</td></tr>`).join('')}</tbody></table>`;
+}
+function quoteForm(cid){
+  const c=C(cid);
+  $('#modal').innerHTML=`<div class="ov"><form class="dlg" id="qform" data-id="${cid}" style="max-width:520px"><div class="row"><h2 style="margin:0">Generate quote</h2><span class="sp"></span><button type="button" class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <p class="small muted" style="margin:4px 0 12px">For ${esc(c.name)}. Uses NOSA's standard quote template. Your supervisor approves it before it goes to the customer.</p>
+   <div class="grid g2"><label class="field" style="grid-column:1/-1">Course<select name="course" id="qcourse">${Object.keys(PRICES).map(k=>`<option ${k===c.course?'selected':''}>${k}</option>`).join('')}</select></label>
+   <label class="field">Format<select name="fmt"><option>Classroom</option><option>Webinar</option><option>E-learning</option><option>On site (group)</option></select></label>
+   <label class="field">Delegates<input name="n" id="qn" type="number" min="1" max="200" value="1"></label></div>
+   <div class="qprev" id="qprev"></div>
+   <div class="row" style="margin-top:14px"><span class="small muted">Prices are sample values.</span><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p"><i class="ti ti-send"></i>Send for approval</button></div></form></div>`;
+  qprev();
+}
+function qprev(){const el=$('#qprev');if(!el)return;const p=PRICES[$('#qcourse').value]||4500,n=Math.max(1,+$('#qn').value||1);el.innerHTML=`<div class="row"><span>${n} × ${rand(p)}</span><span class="sp"></span><b>${rand(n*p)}</b></div><div class="small muted">Incl. VAT · valid 30 days · your commission if paid: ${rand(S.comm.basis==='percent'?n*p*S.comm.rate/100:S.comm.fixed)}</div>`}
+function makeQuote(cid,f){
+  const n=Math.max(1,+f.n||1),price=PRICES[f.course]||4500,q={id:'Q-'+(1041+S.quotes.length+ri(10,90)),cid,agent:0,course:f.course,fmt:f.fmt,n,price,total:n*price,status:'Pending approval',t:new Date()};
+  S.quotes.unshift(q);done('quote');(S.tchat[0]=S.tchat[0]||[]).push({from:'agent',x:`Please approve quote ${q.id} for ${C(cid).name}: ${f.course}, ${n} × ${rand(price)} = ${rand(q.total)}.`,t:new Date(),qid:q.id});S.tread[0]=(S.tread[0]||0)+1;
+  tl(cid,'note','Quote '+q.id+' created ('+rand(q.total)+'), waiting for supervisor approval');log('Thandi sent quote '+q.id+' ('+rand(q.total)+') to '+SUP+' for approval.','amb');
+  S.ctab='quotes';$('#modal').innerHTML='';toast('Quote '+q.id+' sent to '+SUP+' for approval');render();
+}
+function qAct(id,act){
+  const q=S.quotes.find(x=>x.id===id);if(!q)return;const c=C(q.cid),an=A(q.agent).name.split(' ')[0];
+  if(act==='approve'){q.status='Sent';q.appr=new Date();c.stage='Quote sent';if(c.flag==='Active'||c.flag==='Potential')c.flag='Pending';
+    let th=S.threads.find(t=>t.cid===c.id&&t.ch==='WhatsApp');if(!th){th={cid:c.id,ch:'WhatsApp',unread:0,msgs:[]};S.threads.push(th)}
+    const msg=`📄 Quote ${q.id} from NOSA\n${q.course} · ${q.fmt}\n${q.n} × ${rand(q.price)}\nTotal: ${rand(q.total)} incl. VAT\nValid for 30 days.`;th.msgs.push({d:'out',x:msg,t:new Date(),a:A(q.agent).name,btns:['Accept and pay','Ask a question']});
+    if(c.id===0)waOut(msg,['Accept quote','Speak to an agent'],false,'NOSA');
+    tl(c.id,'wa','Quote '+q.id+' approved by '+SUP+' and sent on WhatsApp ('+rand(q.total)+')');(S.tchat[q.agent]=S.tchat[q.agent]||[]).push({from:'sup',x:`✓ Approved ${q.id} for ${c.name}. It has gone to the customer on WhatsApp.`,t:new Date()});
+    log(SUP+' approved quote '+q.id+' for '+c.name+'. Sent on WhatsApp.','ok');toast('Approved. Quote sent to '+c.name)}
+  if(act==='back'){q.status='Sent back';(S.tchat[q.agent]=S.tchat[q.agent]||[]).push({from:'sup',x:`Please check ${q.id} for ${c.name} again: confirm the number of delegates and the format.`,t:new Date()});toast('Sent back to '+an)}
+  if(act==='paid'){q.status='Paid';q.paidAt=new Date();c.stage='Booked';c.flag='Active';c.paid=true;tl(c.id,'wa','Payment received for '+q.id+' ('+rand(q.total)+')');log('Payment received: '+q.id+' from '+c.name+'. Commission '+rand(qComm(q))+' to '+an+'.','ok');toast('Paid ✓ Commission '+rand(qComm(q))+' added for '+an)}
+  if(act==='cancel'){q.status='Cancelled';tl(c.id,'note','Quote '+q.id+' cancelled');toast(q.id+' cancelled')}
+  render();
+}
+
+/* ---------- schedule + reminders ---------- */
+function schedForm(cid){
+  const c=C(cid),d=c.sched&&!c.sched.done?c.sched.t:new Date(Date.now()+86400e3);if(!(c.sched&&!c.sched.done))d.setHours(9,0,0,0);
+  const ds=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  $('#modal').innerHTML=`<div class="ov"><form class="dlg" id="sform" data-id="${cid}" style="max-width:440px"><div class="row"><h2 style="margin:0">Schedule a call</h2><span class="sp"></span><button type="button" class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <p class="small muted" style="margin:4px 0 12px">With ${esc(c.name)}. You get a reminder 10 minutes before, with a summary of your last conversation.</p>
+   <div class="grid g2"><label class="field">Date<input type="date" name="d" value="${ds}" required></label><label class="field">Time<input type="time" name="t" value="${pad(d.getHours())}:${pad(d.getMinutes())}" required></label>
+   <label class="field" style="grid-column:1/-1">What you agreed<input name="note" value="${esc(c.sched&&!c.sched.done?c.sched.note:'')}" placeholder="e.g. confirm dates and send the quote"></label></div>
+   <label class="row small" style="gap:6px;margin-top:8px"><input type="checkbox" name="pot" checked> Flag as Potential</label>
+   <div class="row" style="margin-top:14px"><button type="button" class="btn s g" data-act="schedsoon" data-id="${cid}" title="Sets the call 10 minutes from now so you can see the reminder straight away">Demo: in 10 minutes</button><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p">Schedule</button></div></form></div>`;
+}
+function setSched(cid,t,note,pot){const c=C(cid);c.sched={t,note,done:false,rem:false};if(pot&&!['Pending'].includes(c.flag))c.flag='Potential';tl(cid,'note','Call scheduled for '+dshort(t)+' '+hm(t)+(note?': '+note:''));log('Thandi scheduled a call with '+c.name+' for '+dshort(t)+' '+hm(t)+'.');$('#modal').innerHTML='';toast('Scheduled. Reminder 10 minutes before.');render()}
+function remCheck(){
+  if(!isAgent()||S.call||RUN)return;if($('#modal').innerHTML.trim())return;
+  const now=Date.now(),c=S.contacts.find(c=>c.owner===0&&c.sched&&!c.sched.done&&!c.sched.rem&&!(c.sched.snz>now)&&c.sched.t-now<=10*60e3);if(!c)return;
+  c.sched.rem=true;try{beep&&beep()}catch(e){}
+  $('#modal').innerHTML=`<div class="ov"><div class="dlg remd" style="max-width:460px"><div class="row"><span class="ico c-amber"><i class="ti ti-alarm"></i></span><h2 style="margin:0">Scheduled call ${c.sched.t-now>60e3?'in '+Math.round((c.sched.t-now)/60e3)+' minutes':'now'}</h2></div>
+   <p style="margin:10px 0 4px"><b>${esc(c.name)}</b> · ${esc(c.phone)} · ${hm(c.sched.t)}</p>${c.sched.note?`<p class="small" style="margin:0 0 10px">You agreed: ${esc(c.sched.note)}</p>`:''}
+   <div class="aisum"><span class="ail"><i class="ti ti-sparkles"></i>Last conversation</span><p>${esc(convSummary(c))}</p></div>
+   <p class="small muted">Please don't start with a new customer now: this call is booked.</p>
+   <div class="row" style="margin-top:12px"><button class="btn s g" data-act="snooze" data-id="${c.id}">Remind me in 5 min</button><button class="btn s" data-act="cust" data-id="${c.id}">Open customer</button><span class="sp"></span><button class="btn p" data-act="remcall" data-id="${c.id}"><i class="ti ti-phone"></i>Call ${esc(c.name.split(' ')[0])} now</button></div></div></div>`;
+}
+
+/* ---------- team chat (in-app, agents <-> supervisor/admin) ---------- */
+function vTchat(){
+  const sup=!isAgent();let aid=0;if(sup){aid=S.sel.ath;if(aid==null||isNaN(aid)){const ks=Object.keys(S.tchat).map(Number).sort((a,b)=>tLast(b)-tLast(a));aid=ks.length?ks[0]:1}S.sel.ath=aid}
+  const msgs=S.tchat[aid]||[];if(sup)delete S.tread[aid];else delete S.tread.me;
+  const pend=S.quotes.filter(q=>q.status==='Pending approval');
+  return `<div class="row"><div><h1>Team chat</h1><p class="sub">${sup?'Private messages with your agents: requests, quote approvals and coaching. Customer chats are on each agent’s page.':'Private chat with your supervisor and admin. Ask for approvals or help here. Customer chats are in My leads.'}</p></div></div>
+  ${sup&&pend.length?`<div class="card" style="padding:12px 16px"><b class="small">${pend.length} quote${pend.length>1?'s':''} waiting for your approval</b>${quoteTable(pend,{agent:true})}</div>`:''}
+  <div class="tc ${sup?'':'one'}">
+   ${sup?`<section class="ibx-list"><div class="ibx-h"><b>Agents</b></div>${S.agents.map(a=>{const m=S.tchat[a.id]||[],l=m[m.length-1],u=S.tread[a.id];return `<button class="ibx-row ${a.id===aid?'on':''}" data-act="tchat" data-id="${a.id}"><span class="av" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><span class="tx"><span class="r1"><b>${esc(a.name)}</b>${l?`<time>${hm(l.t)}</time>`:''}</span><span class="r2"><span>${l?esc(l.x.slice(0,48)):'<span class="muted">No messages</span>'}</span>${u?`<span class="bdg">${u}</span>`:''}</span></span></button>`}).join('')}</section>`:''}
+   <section class="ibx-chat"><div class="ibx-h"><span class="av sm" style="background:${sup?A(aid).color:'#6b4fa0'}">${ini(sup?A(aid).name:SUP)}</span><b>${esc(sup?A(aid).name:SUP+' (supervisor)')}</b><span class="tag c-slate">In-app chat</span><span class="sp"></span>${sup?`<button class="btn s" data-act="agent" data-id="${aid}"><i class="ti ti-user"></i>Open agent page</button>`:''}</div>
+    <div class="ibx-msgs" id="ibxmsgs">${msgs.map(m=>{const mine=sup?m.from==='sup':m.from==='agent',q=m.qid&&S.quotes.find(x=>x.id===m.qid);return `<div class="bub ${mine?'out':'in'}"><span class="who">${m.from==='sup'?esc(SUP):esc(A(aid).name)}</span><div class="b">${esc(m.x)}${q?`<div class="qcard"><div class="row"><b>${q.id}</b>${qTag(q.status)}<span class="sp"></span><b>${rand(q.total)}</b></div><div class="small">${esc(C(q.cid).name)} · ${esc(q.course)} · ${q.n} × ${rand(q.price)}</div>${q.status==='Pending approval'&&sup?`<div class="row" style="margin-top:8px"><button class="btn s p" data-act="qapprove" data-id="${q.id}">Approve and send</button><button class="btn s" data-act="qback" data-id="${q.id}">Send back</button></div>`:q.status==='Pending approval'?`<div class="small muted" style="margin-top:6px">Waiting for ${SUP}. <button class="lnk" data-act="qdemo" data-id="${q.id}">Demo: approve as supervisor</button></div>`:''}</div>`:''}</div><time>${dshort(m.t)} ${hm(m.t)}</time></div>`}).join('')||'<p class="muted small">No messages yet.</p>'}</div>
+    <form id="tcf" class="ibx-comp" data-id="${aid}"><div class="qrs">${(sup?['Good call, well done.','Please call me when you are free.','Listen to my coaching notes on your last call.']:['Please approve my quote.','Can I give a group discount?','I need help with a customer.']).map(x=>`<button type="button" class="qr1" data-act="tcq" data-x="${esc(x)}">${esc(x)}</button>`).join('')}</div><textarea id="tctext" rows="2" placeholder="Message ${esc(sup?A(aid).name.split(' ')[0]:SUP.split(' ')[0])}…"></textarea><div class="row"><span class="small muted">Only your team sees this.</span><span class="sp"></span><button class="btn s p"><i class="ti ti-send"></i>Send</button></div></form></section>
+  </div>`;
+}
+const tLast=id=>{const m=S.tchat[id]||[];return m.length?+m[m.length-1].t:0};
+
+/* ---------- agent: commission ---------- */
+function vComm(){
+  const m=commOf(0),qs=S.quotes.filter(q=>q.agent===0).sort((a,b)=>b.t-a.t);
+  return `<div><h1>My commission: ${rand(m.bal)} to be paid</h1><p class="sub">You earn ${S.comm.basis==='percent'?S.comm.rate+'% of every':rand(S.comm.fixed)+' for every'} paid booking. It is added automatically when the customer pays.</p></div>
+  <div class="kpis">${[['Earned',rand(m.earned),'coins','c-green'],['Paid out',rand(m.paid),'cash','c-slate'],['Balance owed',rand(m.bal),'wallet','c-violet'],['Paid bookings',m.qs.length,'circle-check','c-teal']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
+  <div class="card scroll"><h2>My quotes</h2>${quoteTable(qs)}</div>
+  <div class="card"><h2>Payouts</h2>${S.payouts.filter(p=>p.agent===0).map(p=>`<div class="li"><span class="ico c-slate"><i class="ti ti-cash"></i></span><div class="tx"><b>${rand(p.amt)}</b><span>Paid ${dshort(p.t)}</span></div></div>`).join('')||'<p class="muted small">No payouts yet.</p>'}</div>`;
+}
+
+/* ---------- supervisor/admin: agents ---------- */
+const stName={available:'Available',on_call:'On a call',wrap:'Wrap-up',break:'On break',ringing:'Ringing'};
+function aStats(a,p){const st=perStart(p||S.per),cs=allCalls().filter(c=>c.agent===a.id&&c.t>=st),qs=S.quotes.filter(q=>q.agent===a.id&&q.t>=st);return {calls:cs.length,mins:Math.round(cs.reduce((x,c)=>x+c.secs,0)/60),quotes:qs.length,paid:qs.filter(q=>q.status==='Paid').length,booked:cs.filter(c=>c.out==='Booked (sale)').length,cs,qs}}
+function vAgents(){
+  const q=(S.aq||'').toLowerCase(),list=S.agents.filter(a=>!q||a.name.toLowerCase().includes(q));
+  return `<div class="row"><div><h1>Agents</h1><p class="sub">Click an agent to see their calls, recordings, chats, emails, quotes and commission.</p></div><span class="sp"></span>${perSeg()}</div>
+  <div class="row"><div class="cw-search" style="flex:1;max-width:420px;border:1px solid var(--line);border-radius:9px;background:var(--panel)"><i class="ti ti-search"></i><input id="aq" placeholder="Search agents" value="${esc(S.aq||'')}" autocomplete="off"></div>
+   <span class="slegend" style="margin:0"><span><i style="background:${stDot.available}"></i>Available</span><span><i style="background:${stDot.break}"></i>On break</span><span><i style="background:${stDot.on_call}"></i>Busy (on a call)</span></span></div>
+  <div class="agrid">${list.map(a=>{const s=aStats(a),pend=S.quotes.filter(x=>x.agent===a.id&&x.status==='Pending approval').length,u=S.tread[a.id];return `<button class="acard" data-act="agent" data-id="${a.id}"><div class="row"><span class="av lg" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><div class="tx"><b>${esc(a.name)}</b><span class="small muted">${a.lang.join(' · ')}</span></div><span class="sp"></span>${pend?`<span class="tag c-amber" title="Quotes waiting for approval">${pend} to approve</span>`:''}${u?`<span class="tag c-rose" title="Unread team messages"><i class="ti ti-messages"></i>${u}</span>`:''}</div>
+    <div class="ast"><span class="pill sp-${a.status}">${stName[a.status]}<em>${dur((Date.now()-a.since)/1000)}</em></span></div>
+    <div class="anums"><div><b>${s.calls}</b><span>calls</span></div><div><b>${s.mins}</b><span>minutes</span></div><div><b>${s.quotes}</b><span>quotes</span></div><div><b>${s.paid}</b><span>paid</span></div></div></button>`}).join('')}</div>`;
+}
+function vAgent(){
+  const a=A(S.sel.agent??1),s=aStats(a),m=commOf(a.id),sup=S.role==='supervisor',adm=S.role==='admin';
+  const custs=myCustomers(a.id),tb=S.atab;
+  const tabs=[['overview','Overview','layout-dashboard'],['customers','Customers','users'],['calls','Calls and recordings','microphone'],['WhatsApp','WhatsApp','brand-whatsapp'],['Email','Email','mail'],['SMS','SMS','message'],['quotes','Quotes','file-invoice'],['requests','Requests','messages'],['commission','Commission','coins']];
+  let body='';
+  if(tb==='overview'){const fc=FLAGS.map(f=>[f,custs.filter(({c})=>effFlag(c)===f).length]);
+    body=`<div class="kpis">${[['Calls',s.calls,'phone','c-blue'],['Talk time',s.mins+' min','clock','c-teal'],['Quotes sent',s.quotes,'file-invoice','c-violet'],['Paid bookings',s.paid,'circle-check','c-green'],['Commission owed',rand(m.bal),'coins','c-amber']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
+    <div class="grid g2"><div class="card"><h2>Customers by flag</h2>${fc.map(([f,n])=>`<div class="hb"><span>${f}</span><span class="t"><i style="width:${n/Math.max(1,custs.length)*100}%;background:var(--c)" class="${FLC[f]}"></i></span><span>${n}</span></div>`).join('')}</div>
+    <div class="card"><h2>Latest calls</h2>${s.cs.sort((x,y)=>y.t-x.t).slice(0,5).map(k=>`<div class="li"><div class="tx"><b>${esc(k.name)}</b><span>${dshort(k.t)} ${hm(k.t)} · ${dur(k.secs)}</span></div><div class="rt">${outTag(k.out)}</div></div>`).join('')||'<p class="muted small">No calls in this period.</p>'}</div></div>`}
+  else if(tb==='customers'){const f=S.aflag||'All',l=custs.filter(({c})=>f==='All'||effFlag(c)===f);const cur=S.sel.acust!=null&&l.find(x=>x.c.id===S.sel.acust);
+    body=`<div class="row" style="gap:6px">${['All',...FLAGS].map(x=>`<button class="fpill ${x==='All'?'c-slate':FLC[x]} ${f===x?'on':''}" data-act="aflag" data-f="${x}"><span class="d"></span>${x}<span class="c">${x==='All'?custs.length:custs.filter(({c})=>effFlag(c)===x).length}</span></button>`).join('')}</div>
+    <div class="card scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Customer</th><th>Course</th><th>Flag</th><th>Stage</th><th>Last activity</th><th>Scheduled</th></tr></thead><tbody>${l.map(({c,t})=>`<tr data-act="acust" data-id="${c.id}" style="cursor:pointer;${cur&&cur.c===c?'background:var(--teal2)':''}"><td><b>${esc(c.name)}</b><div class="small muted">${esc(c.phone)}</div></td><td>${esc(c.course)}</td><td>${flagTag(effFlag(c))}${c.flagNote?`<div class="small muted">${esc(c.flagNote)}</div>`:''}</td><td>${stageTag(c.stage)}</td><td>${ago(t)}</td><td>${c.sched&&!c.sched.done?dshort(c.sched.t)+' '+hm(c.sched.t):'<span class="muted">–</span>'}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No customers.</td></tr>'}</tbody></table></div>
+    ${cur?`<div class="card">${custWS(cur.c,false)}</div>`:''}`}
+  else if(tb==='calls'){const r=s.cs.find(x=>x.id===S.sel.rec);
+    body=`<div class="card scroll"><table class="stack"><thead><tr><th>When</th><th>Customer</th><th>Outcome</th><th class="n">Length</th><th class="n">QA</th><th></th></tr></thead><tbody>${s.cs.sort((x,y)=>y.t-x.t).slice(0,60).map(k=>`<tr style="${r===k?'background:var(--teal2)':''}"><td>${dshort(k.t)} ${hm(k.t)} <span class="dir ${k.dir==='in'?'c-blue':'c-teal'}"><i class="ti ti-phone-${k.dir==='in'?'incoming':'outgoing'}"></i>${k.dir==='in'?'In':'Out'}</span></td><td>${esc(k.name)}</td><td>${outTag(k.out)}</td><td class="n">${dur(k.secs)}</td><td class="n">${S.qa[k.id]!=null?`<span class="tag ${S.qa[k.id]>=80?'c-green':S.qa[k.id]>=60?'c-amber':'c-rose'}">${S.qa[k.id]}%</span>`:'–'}</td><td><button class="btn s" data-act="arec" data-id="${k.id}"><i class="ti ti-player-play"></i>${r===k?'Hide':'Listen'}</button></td></tr>${r===k?`<tr><td colspan="6">${recPanel(k)}</td></tr>`:''}`).join('')||'<tr><td colspan="6" class="muted">No calls in this period.</td></tr>'}</tbody></table></div>`}
+  else if(['WhatsApp','Email','SMS'].includes(tb)){const ths=S.threads.filter(t=>t.ch===tb&&C(t.cid).owner===a.id).sort((x,y)=>y.msgs[y.msgs.length-1].t-x.msgs[x.msgs.length-1].t);const cur=ths.find(t=>t.cid===S.sel.ath2)||ths[0];
+    body=ths.length?`<div class="ibx noinfo" style="height:460px"><section class="ibx-list">${ths.map(t=>{const c=C(t.cid),l=t.msgs[t.msgs.length-1];return `<button class="ibx-row ${t===cur?'on':''}" data-act="ath" data-id="${t.cid}"><span class="av" style="background:${COLORS[c.id%8]}">${ini(c.name)}</span><span class="tx"><span class="r1"><b>${esc(c.name)}</b><time>${ago(l.t)}</time></span><span class="r2"><span>${esc(l.x.split('\n')[0])}</span></span></span></button>`}).join('')}</section><section class="ibx-chat"><div class="ibx-h"><b>${esc(C(cur.cid).name)}</b><span class="tag">${tb}</span><span class="sp"></span><span class="small muted">Read only</span></div><div class="ibx-msgs" id="ibxmsgs">${bubbles(cur.msgs)}</div></section></div>`:`<p class="muted">No ${tb} conversations for ${esc(a.name.split(' ')[0])} yet.</p>`}
+  else if(tb==='quotes'){const qs=S.quotes.filter(q=>q.agent===a.id).sort((x,y)=>y.t-x.t);body=`<div class="card scroll">${qs.length?quoteTable(qs):'<p class="muted">No quotes.</p>'}</div>`}
+  else if(tb==='requests'){const ms=S.tchat[a.id]||[];body=`<div class="card">${ms.map(m=>`<div class="li"><span class="ico ${m.from==='sup'?'c-violet':'c-blue'}"><i class="ti ti-${m.from==='sup'?'message-circle':'hand-stop'}"></i></span><div class="tx"><b>${m.from==='sup'?esc(SUP):esc(a.name)}</b><span>${esc(m.x)}</span></div><div class="rt"><span class="small muted">${dshort(m.t)} ${hm(m.t)}</span></div></div>`).join('')||'<p class="muted small">No requests.</p>'}<div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn p" data-act="tchat" data-id="${a.id}"><i class="ti ti-messages"></i>Reply in team chat</button></div></div>`}
+  else if(tb==='commission'){body=`<div class="kpis">${[['Earned',rand(m.earned),'coins','c-green'],['Paid out',rand(m.paid),'cash','c-slate'],['Balance owed',rand(m.bal),'wallet','c-violet']].map(k=>`<div class="kpi ${k[3]}"><div class="kh"><span class="ic"><i class="ti ti-${k[2]}"></i></span><span class="l">${k[0]}</span></div><div class="v">${k[1]}</div></div>`).join('')}</div>
+    <div class="card scroll"><div class="row"><h2 style="margin:0">Paid bookings</h2><span class="sp"></span>${adm&&m.bal>0?`<button class="btn p" data-act="paycomm" data-id="${a.id}"><i class="ti ti-cash"></i>Mark ${rand(m.bal)} as paid</button>`:''}</div>${m.qs.length?quoteTable(m.qs):'<p class="muted small">No paid bookings yet.</p>'}<p class="small muted">Rate: ${S.comm.basis==='percent'?S.comm.rate+'% of the quote total':rand(S.comm.fixed)+' per paid booking'}. Change it in Settings › Commission.</p></div>`}
+  return `<div class="row"><button class="btn s g" data-act="v" data-v="agents"><i class="ti ti-arrow-left"></i>All agents</button></div>
+  <div class="ahead"><span class="av lg" style="background:${a.color}">${ini(a.name)}<i class="sdot" style="background:${stDot[a.status]}"></i></span><div class="tx"><h1 style="margin:0">${esc(a.name)}</h1><span class="small muted">${a.lang.join(' · ')} · ${a.skills.join(', ')}</span></div><span class="pill sp-${a.status}">${stName[a.status]}<em>${dur((Date.now()-a.since)/1000)}</em></span><span class="sp"></span>
+   ${sup&&a.status==='on_call'&&a.id!==0?`<button class="btn" data-act="listen" data-id="${a.id}"><i class="ti ti-headphones"></i>Listen live</button>`:''}<button class="btn" data-act="tchat" data-id="${a.id}"><i class="ti ti-messages"></i>Message</button>${perSeg()}</div>
+  <div class="ctabs wide" role="tablist">${tabs.map(([k,n,ic])=>`<button role="tab" aria-selected="${tb===k}" class="${tb===k?'on':''}" data-act="atab" data-t="${k}"><i class="ti ti-${ic}"></i>${n}</button>`).join('')}</div>
+  ${body}`;
+}
+
+/* ---------- reports ---------- */
+function vReports2(){
+  const tabs=[['performance','Performance'],['quotes','Quotes'],['leads','Leads'],['recordings','Recordings'],['chats','Chats'],['emails','Emails'],['commission','Commission']];
+  const tb=S.rtab,ag=S.rag,st=perStart(S.per),agSel=`<select class="in" id="ragsel" aria-label="Agent"><option value="all">All agents</option>${S.agents.map(a=>`<option value="${a.id}" ${String(a.id)===String(ag)?'selected':''}>${esc(a.name)}</option>`).join('')}</select>`;
+  const okA=id=>ag==='all'||String(id)===String(ag);
+  let body='';
+  if(tb==='performance')body=vReports();
+  else if(tb==='quotes'){const f=S.qf||'All',qs=S.quotes.filter(q=>okA(q.agent)&&q.t>=st),l=qs.filter(q=>f==='All'||q.status===f);
+    body=`<div class="row" style="gap:6px">${['All','Pending approval','Sent','Paid','Cancelled'].map(x=>`<button class="fpill ${x==='All'?'c-slate':QST[x]} ${f===x?'on':''}" data-act="qf" data-f="${x}"><span class="d"></span>${x==='Sent'?'Awaiting payment':x}<span class="c">${x==='All'?qs.length:qs.filter(q=>q.status===x).length}</span></button>`).join('')}<span class="sp"></span><b>${rand(l.reduce((s,q)=>s+q.total,0))}</b></div><div class="card scroll" style="margin-top:12px">${l.length?quoteTable(l,{agent:true}):'<p class="muted">No quotes.</p>'}</div>`}
+  else if(tb==='leads'){const rows=S.contacts.filter(c=>okA(c.owner));
+    body=`<div class="card scroll"><table class="stack"><thead><tr><th>Customer</th><th>Agent</th><th>Course</th><th>Flag</th><th>Stage</th><th>Last activity</th></tr></thead><tbody>${rows.sort((x,y)=>lastAct(y)-lastAct(x)).map(c=>`<tr><td><b>${esc(c.name)}</b><div class="small muted">${esc(c.phone)}</div></td><td>${esc(A(c.owner).name)}</td><td>${esc(c.course)}</td><td>${flagTag(effFlag(c))}</td><td>${stageTag(c.stage)}</td><td>${dshort(lastAct(c))}</td></tr>`).join('')}</tbody></table></div>`}
+  else if(tb==='recordings'){const ks=allCalls().filter(k=>k.secs>0&&k.agent!=null&&okA(k.agent)&&k.t>=st).sort((x,y)=>y.t-x.t),r=ks.find(x=>x.id===S.sel.rec);
+    body=`<div class="card scroll"><table class="stack"><thead><tr><th>When</th><th>Agent</th><th>Customer</th><th>Outcome</th><th class="n">Length</th><th></th></tr></thead><tbody>${ks.slice(0,80).map(k=>`<tr><td>${dshort(k.t)} ${hm(k.t)}</td><td>${esc(A(k.agent).name)}</td><td>${esc(k.name)}</td><td>${outTag(k.out)}</td><td class="n">${dur(k.secs)}</td><td><button class="btn s" data-act="arec" data-id="${k.id}">${r===k?'Hide':'Listen'}</button></td></tr>${r===k?`<tr><td colspan="6">${recPanel(k)}</td></tr>`:''}`).join('')||'<tr><td colspan="6" class="muted">No recordings in this period.</td></tr>'}</tbody></table><p class="small muted">${ks.length} recordings.</p></div>`}
+  else if(tb==='chats'||tb==='emails'){const chs=tb==='emails'?['Email']:['WhatsApp','SMS'],ths=S.threads.filter(t=>chs.includes(t.ch)&&okA(C(t.cid).owner));
+    body=`<div class="card scroll"><table class="stack"><thead><tr><th>Customer</th><th>Agent</th><th>Channel</th><th class="n">Messages</th><th>Last message</th></tr></thead><tbody>${ths.map(t=>{const l=t.msgs[t.msgs.length-1];return `<tr data-act="rthread" data-cid="${t.cid}" data-a="${C(t.cid).owner}" data-ch="${t.ch}" style="cursor:pointer"><td><b>${esc(C(t.cid).name)}</b></td><td>${esc(A(C(t.cid).owner).name)}</td><td><span class="tag">${t.ch}</span></td><td class="n">${t.msgs.length}</td><td class="small">${esc(l.x.split('\n')[0].slice(0,70))}<div class="muted">${dshort(l.t)} ${hm(l.t)}</div></td></tr>`}).join('')||'<tr><td colspan="5" class="muted">None.</td></tr>'}</tbody></table><p class="small muted">Click a row to open it on the agent's page.</p></div>`}
+  else if(tb==='commission'){body=`<div class="card scroll"><table class="stack"><thead><tr><th>Agent</th><th class="n">Paid bookings</th><th class="n">Earned</th><th class="n">Paid out</th><th class="n">Balance</th><th></th></tr></thead><tbody>${S.agents.filter(a=>okA(a.id)).map(a=>{const m=commOf(a.id);return `<tr><td>${esc(a.name)}</td><td class="n">${m.qs.length}</td><td class="n">${rand(m.earned)}</td><td class="n">${rand(m.paid)}</td><td class="n"><b>${rand(m.bal)}</b></td><td>${S.role==='admin'&&m.bal>0?`<button class="btn s" data-act="paycomm" data-id="${a.id}">Mark paid</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`}
+  return `<div class="row noprint"><div><h1>Reports</h1><p class="sub">Pick a report, an agent and a period. Download any report as a PDF.</p></div><span class="sp"></span><button class="btn" data-act="pdf"><i class="ti ti-file-type-pdf"></i>Download PDF</button></div>
+  <div class="printhead"><b>NOSA Contact Centre · ${tabs.find(t=>t[0]===tb)[1]} report</b> · ${ag==='all'?'All agents':esc(A(+ag).name)} · ${PER[S.per]} · printed ${new Date().toLocaleString('en-ZA')}</div>
+  <div class="ctabs wide noprint" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${tb===k}" class="${tb===k?'on':''}" data-act="rtab" data-t="${k}">${n}</button>`).join('')}</div>
+  ${tb!=='performance'?`<div class="row noprint">${agSel}${perSeg()}</div>`:''}
+  ${body}`;
+}
+
+/* ---------- settings: VoIP + commission ---------- */
+const VPRE={Afrihost:'sip.afrihost.co.za',Vuma:'sip.vumatel.co.za','Switch Telecom':'sip.switchtel.co.za','Telkom SIP':'sip.telkom.co.za','Other SIP provider':''};
+function vVoip(){
+  const v=S.voip,ed=S.role==='admin',okc=v.state==='Connected';
+  return `<div><h1>Phone line (VoIP)</h1><p class="sub">Connect NOSA's VoIP account so calls, recordings and the dialer run inside the CRM. Change provider any time: customers, recordings and reports are not affected.</p></div>
+  <div class="grid split wide"><form class="card" id="voipf"><div class="row"><h2 style="margin:0">Connection</h2><span class="sp"></span><span class="tag ${okc?'c-green':v.state==='Testing…'?'c-amber':'c-rose'}"><i class="ti ti-${okc?'plug-connected':'plug-x'}"></i>${esc(v.state)}${okc?' · '+v.lat+' ms':''}</span></div>
+   <div class="grid g2" style="margin-top:12px"><label class="field">Provider<select name="provider" id="vprov" ${ed?'':'disabled'}>${Object.keys(VPRE).map(p=>`<option ${p===v.provider?'selected':''}>${p}</option>`).join('')}</select></label>
+   <label class="field">SIP server or IP address<input name="host" value="${esc(v.host)}" ${ed?'':'disabled'} required></label>
+   <label class="field">Port<input name="port" value="${esc(v.port)}" ${ed?'':'disabled'}></label>
+   <label class="field">Transport<select name="transport" ${ed?'':'disabled'}>${['UDP','TCP','TLS'].map(x=>`<option ${x===v.transport?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label class="field">Username<input name="user" value="${esc(v.user)}" ${ed?'':'disabled'} autocomplete="off"></label>
+   <label class="field">Password<input name="pass" type="password" value="${esc(v.pass)}" ${ed?'':'disabled'} autocomplete="new-password"></label>
+   <label class="field">Caller ID (number customers see)<input name="cli" value="${esc(v.cli)}" ${ed?'':'disabled'}></label>
+   <label class="field">Record calls<select name="rec" ${ed?'':'disabled'}><option value="1" ${v.rec?'selected':''}>Yes, all calls</option><option value="0" ${v.rec?'':'selected'}>No</option></select></label></div>
+   ${ed?`<div class="row" style="margin-top:12px"><span class="small muted">Demo: nothing is sent; the test is simulated.</span><span class="sp"></span><button type="button" class="btn" data-act="vtest"><i class="ti ti-plug"></i>Test connection</button><button class="btn p">Save</button></div>`:'<p class="small muted">Only an admin can change this.</p>'}</form>
+   <div class="card"><h2>How to connect</h2><ol class="steps">
+    <li class="c-teal"><span class="n">1</span><span>Ask your VoIP provider (for example Afrihost or Vuma) for the <b>SIP server, username and password</b> for NOSA's number.</span></li>
+    <li class="c-blue"><span class="n">2</span><span>Pick the provider and type those details here.</span></li>
+    <li class="c-violet"><span class="n">3</span><span>Click <b>Test connection</b>. Green means the CRM can make and receive calls.</span></li>
+    <li class="c-amber"><span class="n">4</span><span>Click <b>Save</b>. Agents can now call from the browser with a headset.</span></li>
+    <li class="c-green"><span class="n">5</span><span>Changing provider later? Enter the new details and save. Nothing else changes.</span></li></ol>
+    <h2 style="margin-top:16px">Agent extensions</h2>${S.agents.slice(0,8).map((a,i)=>`<div class="li" style="padding:6px 0"><div class="tx"><b>${esc(a.name)}</b></div><div class="rt"><span class="tag c-slate">Ext ${201+i}</span></div></div>`).join('')}</div></div>`;
+}
+function vCommSet(){
+  const c=S.comm,ed=S.role==='admin';
+  return `<div><h1>Commission</h1><p class="sub">How much agents earn for each successful booking. The system works it out automatically when a quote is paid.</p></div>
+  <div class="grid split wide"><form class="card" id="commf"><h2>Commission rule</h2><div class="grid g2">
+   <label class="field">Pay agents<select name="basis" id="cbasis" ${ed?'':'disabled'}><option value="percent" ${c.basis==='percent'?'selected':''}>A percentage of the quote</option><option value="fixed" ${c.basis==='fixed'?'selected':''}>A fixed amount per booking</option></select></label>
+   <label class="field">${c.basis==='percent'?'Percentage (%)':'Amount (R)'}<input name="val" type="number" min="0" step="0.5" value="${c.basis==='percent'?c.rate:c.fixed}" ${ed?'':'disabled'}></label>
+   <label class="field" style="grid-column:1/-1">Count it when<select name="when" ${ed?'':'disabled'}>${['Quote paid','Course completed'].map(x=>`<option ${x===c.when?'selected':''}>${x}</option>`).join('')}</select></label></div>
+   <p class="small">Example: a SAMTRAC booking of ${rand(4500)} earns the agent <b>${rand(c.basis==='percent'?4500*c.rate/100:c.fixed)}</b>.</p>
+   ${ed?'<div class="row"><span class="sp"></span><button class="btn p">Save</button></div>':''}</form>
+   <div class="card scroll"><h2>Balances</h2><table class="stack"><thead><tr><th>Agent</th><th class="n">Owed</th><th></th></tr></thead><tbody>${S.agents.map(a=>{const m=commOf(a.id);return `<tr><td>${esc(a.name)}</td><td class="n">${rand(m.bal)}</td><td>${ed&&m.bal>0?`<button class="btn s" data-act="paycomm" data-id="${a.id}">Mark paid</button>`:''}</td></tr>`}).join('')}</tbody></table><p class="small muted">Marking as paid sets the balance back to zero and keeps a record.</p></div></div>`;
+}
+
+/* ---------- user guide per role ---------- */
+const GUIDE={
+ agent:[['headset','Take calls','Set yourself Available. When a call rings, the customer details pop up. Click Answer.'],['users','My leads','Your customers, most recent first. Open one to call, chat, email or see past calls.'],['flag','Flag customers','Mark them Potential, Pending, Cancelled or Invalid with a short note.'],['calendar-time','Schedule calls','Agree a time with the customer. You get a reminder 10 minutes before.'],['file-invoice','Quotes','Generate a quote. Your supervisor approves it, then it goes to the customer.'],['coins','Commission','See what you earned from paid bookings.'],['messages','Team chat','Ask your supervisor for help or approvals.']],
+ supervisor:[['layout-dashboard','Live dashboard','Who is available, on a call or on break.'],['users','Agents','Open an agent to see their calls, recordings, chats, emails and quotes.'],['headphones','Listen in','Listen, whisper or join a live call.'],['file-invoice','Approve quotes','Agents’ quotes wait for you in Team chat.'],['star','Score calls','Open a recording on the agent page and tick the checklist.'],['chart-bar','Reports','Quotes, leads, recordings and chats per agent. Download as PDF.']],
+ manager:[['layout-dashboard','Live dashboard','The whole team at a glance.'],['users','Agents','Each agent’s numbers and customers.'],['chart-bar','Reports','Pick a report and period. Download as PDF.']],
+ admin:[['plug-connected','Phone line','Enter the VoIP details from your provider.'],['coins','Commission','Set the rate. It is calculated automatically.'],['users','Agents','See every agent and pay commission.'],['route','WhatsApp journey','Change what customers get on WhatsApp.'],['user-shield','Users and roles','Add agents and set who can do what.']]};
+function vGuide(){
+  const r=S.role,w=WALKS[r];
+  return `<div class="row"><div><h1>User guide: ${r[0].toUpperCase()+r.slice(1)}</h1><p class="sub">Everything you can do as ${r==='admin'?'an':'a'} ${r}, in one place.</p></div><span class="sp"></span><button class="btn p" data-act="walk" data-r="${r}"><i class="ti ti-route"></i>Walk me through it</button></div>
+  <div class="gsteps">${GUIDE[r].map(([ic,t,d],i)=>`<div class="card gstep"><span class="ico ${['c-teal','c-blue','c-violet','c-amber','c-green','c-rose','c-slate'][i%7]}"><i class="ti ti-${ic}"></i></span><div><b>${i+1}. ${t}</b><p class="small muted" style="margin:4px 0 0">${d}</p></div></div>`).join('')}</div>
+  ${['admin','manager'].includes(r)?`<details class="card"><summary><b>Going live: phases and what NOSA provides</b></summary><div style="margin-top:14px">${vNext().replace(/<h1>[^<]*<\/h1>/,'')}</div></details>`:`<div class="card nextcta"><h2>Need help?</h2><p class="small muted">Click Help at the top for a tour of any screen, or ask your supervisor in Team chat.</p></div>`}`;
+}
+
+const VFN={next:vNext,journey:vJourney,templates:vTemplates,users:vUsers,dashboard:vDashboard,desk:vDesk,dialer:vDialer,inbox:vInbox,leads:vMyLeads,recordings:vRec,ivr:vIvr,autos:vAutos,reports:vReports2,agents:vAgents,agent:vAgent,tchat:vTchat,commission:vComm,voip:vVoip,commset:vCommSet,guide:vGuide};
 function render(){
   const keep=document.activeElement&&document.activeElement.id;
   const notes=$('#notes');if(notes&&S.call)S.call.notes=notes.value;
@@ -1681,6 +2015,34 @@ document.addEventListener('click',e=>{
   else if(a==='hold'){S.call.hold=!S.call.hold;toast(S.call.hold?'Caller on hold, hearing music':'Caller back on the line');render()}
   else if(a==='out'){S.call.out=b.dataset.o;render()}
   else if(a==='save')save();
+  else if(a==='v'){S.view=b.dataset.v;render();window.scrollTo(0,0)}
+  else if(a==='lflag'){S.lflag=b.dataset.f;S.sel.cust=null;render()}
+  else if(a==='cust'){$('#modal').innerHTML='';if(S.view!=='leads'){S.view='leads';S.lflag='All'}S.sel.cust=+b.dataset.id;if(S.lflag!=='All'&&effFlag(C(+b.dataset.id))!==S.lflag)S.lflag='All';S.ctab='activity';S.sel.rec=null;render();window.scrollTo(0,0)}
+  else if(a==='ctab'){S.ctab=b.dataset.t;render();if(['WhatsApp','Email','SMS'].includes(S.ctab)){const t=$('#cwtext');if(t)t.focus()}}
+  else if(a==='crec'||a==='arec'){S.sel.rec=S.sel.rec===b.dataset.id?null:b.dataset.id;render()}
+  else if(a==='flagsave'){const c=C(+b.dataset.id);c.flag=$('#flagsel').value;c.flagNote=$('#flagnote').value.trim();tl(c.id,'note','Flagged '+c.flag+(c.flagNote?': '+c.flagNote:''));log('Thandi flagged '+c.name+' as '+c.flag+'.');toast('Flag saved: '+c.flag);render()}
+  else if(a==='sched')schedForm(+b.dataset.id);
+  else if(a==='schedsoon')setSched(+b.dataset.id,new Date(Date.now()+10*60e3),($('#sform [name=note]')||{}).value||'',true);
+  else if(a==='unsched'){C(+b.dataset.id).sched.done=true;toast('Scheduled call cleared');render()}
+  else if(a==='snooze'){const c=C(+b.dataset.id);c.sched.rem=false;c.sched.snz=Date.now()+5*60e3;$('#modal').innerHTML='';toast('Reminder in 5 minutes');render()}
+  else if(a==='remcall'){$('#modal').innerHTML='';S.view='leads';S.sel.cust=+b.dataset.id;outbound(+b.dataset.id,false)}
+  else if(a==='newquote')quoteForm(+b.dataset.id);
+  else if(a==='qapprove')qAct(b.dataset.id,'approve');else if(a==='qback')qAct(b.dataset.id,'back');else if(a==='qpaid')qAct(b.dataset.id,'paid');else if(a==='qcancel')qAct(b.dataset.id,'cancel');
+  else if(a==='qdemo'){const q=S.quotes.find(x=>x.id===b.dataset.id);S.role='supervisor';S.view='tchat';S.sel.ath=q.agent;S.mon=null;render();window.scrollTo(0,0);toast('Now viewing as '+SUP+' (supervisor). Approve the quote.')}
+  else if(a==='tchat'){S.view='tchat';S.sel.ath=+b.dataset.id;render();window.scrollTo(0,0)}
+  else if(a==='tcq'){const t=$('#tctext');if(t){t.value=b.dataset.x;t.focus()}}
+  else if(a==='agent'){done('agentpage');S.view='agent';S.sel.agent=+b.dataset.id;S.atab='overview';S.sel.acust=null;S.sel.rec=null;S.sel.ath2=null;render();window.scrollTo(0,0)}
+  else if(a==='atab'){S.atab=b.dataset.t;S.sel.rec=null;render()}
+  else if(a==='aflag'){S.aflag=b.dataset.f;render()}
+  else if(a==='acust'){S.sel.acust=S.sel.acust===+b.dataset.id?null:+b.dataset.id;S.ctab='activity';render()}
+  else if(a==='ath'){S.sel.ath2=+b.dataset.id;render()}
+  else if(a==='per'){S.per=b.dataset.p;render()}
+  else if(a==='rtab'){S.rtab=b.dataset.t;S.sel.rec=null;render()}
+  else if(a==='qf'){S.qf=b.dataset.f;render()}
+  else if(a==='rthread'){S.view='agent';S.sel.agent=+b.dataset.a;S.atab=b.dataset.ch;S.sel.ath2=+b.dataset.cid;render();window.scrollTo(0,0)}
+  else if(a==='pdf'){window.print()}
+  else if(a==='vtest'){S._vt=1;S.voip.state='Testing…';render();setTimeout(()=>{const ok=!!(S.voip.host&&S.voip.user);S.voip.state=ok?'Connected':'Failed';S.voip.lat=ri(18,45);toast(ok?'Registered with '+S.voip.provider+' ✓':'Could not register. Check the server and username.');render()},1400)}
+  else if(a==='paycomm'){const id=+b.dataset.id,m=commOf(id);if(m.bal>0){S.payouts.push({agent:id,amt:m.bal,t:new Date()});log('Commission of '+rand(m.bal)+' marked as paid to '+A(id).name+'.','ok');toast(rand(m.bal)+' marked as paid to '+A(id).name+'. Balance is now R 0,00')}render()}
   else if(a==='wab')waBtn(b.dataset.b);
   else if(a==='thread'){S.sel.thread=+b.dataset.i;render()}
   else if(a==='quick'){$('#rtext').value=b.dataset.x;$('#rtext').focus()}
@@ -1734,6 +2096,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
+  if(e.target.id==='qform'){makeQuote(+e.target.dataset.id,Object.fromEntries(new FormData(e.target)));return}
+  if(e.target.id==='sform'){const f=new FormData(e.target),[y,mo,d]=f.get('d').split('-').map(Number),[h,mi]=f.get('t').split(':').map(Number);setSched(+e.target.dataset.id,new Date(y,mo-1,d,h,mi),f.get('note')||'',!!f.get('pot'));return}
+  if(e.target.id==='cwreply'){const v=$('#cwtext').value.trim();if(!v)return;const cid=+e.target.dataset.id,ch=e.target.dataset.ch;let t=S.threads.find(x=>x.cid===cid&&x.ch===ch);if(!t){t={cid,ch,unread:0,msgs:[]};S.threads.push(t)}t.msgs.push({d:'out',x:v,t:new Date(),a:'Thandi Mokoena'});if(cid===0&&ch==='WhatsApp')S.wa.push({d:'out',x:v,a:'Thandi (NOSA)',t:new Date()});tl(cid,'wa',ch+' sent: '+v);if(C(cid).flag==='Potential'||C(cid).flag==='Active')C(cid).flag='Active';render();return}
+  if(e.target.id==='tcf'){const v=$('#tctext').value.trim();if(!v)return;const aid=+e.target.dataset.id,sup=!isAgent();(S.tchat[aid]=S.tchat[aid]||[]).push({from:sup?'sup':'agent',x:v,t:new Date()});if(sup)S.tread.me=(S.tread.me||0)+(aid===0?1:0);else S.tread[0]=(S.tread[0]||0)+1;render();return}
+  if(e.target.id==='voipf'){const f=Object.fromEntries(new FormData(e.target));Object.assign(S.voip,f,{rec:f.rec==='1'});S.voip.state='Connected';S.voip.lat=ri(18,45);log('Admin updated the VoIP connection ('+S.voip.provider+').');toast('Phone line saved. Calls now go through '+S.voip.provider+'.');render();return}
+  if(e.target.id==='commf'){const f=Object.fromEntries(new FormData(e.target));S.comm.basis=f.basis;if(f.basis==='percent')S.comm.rate=+f.val;else S.comm.fixed=+f.val;S.comm.when=f.when;toast('Commission rule saved');render();return}
   if(e.target.id==='wacompose'){const v=$('#watext').value.trim();if(!v)return;waIn(v);
     if(/^stop$/i.test(v)){optOut(0,'replied STOP');setTimeout(()=>{waOut('You will no longer get automated or marketing messages from NOSA. You can still message us any time. Reply START to opt back in.',null,true);render()},600);render();return}
     if(/^start$/i.test(v)){optIn(0);setTimeout(()=>{waOut('Welcome back! You will get updates from NOSA again. Reply STOP any time to opt out.',null,true);render()},600);render();return}
@@ -1759,11 +2127,17 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='dpnum'){dpMatch();return}
-  if(e.target.id==='gsearch'){S.lq=e.target.value;if(S.view!=='leads'){S.view='leads';S.filt='All'}render();return}
+  if(e.target.id==='gsearch'){S.lq=e.target.value;if(S.view!=='leads'){S.view='leads';S.lflag='All'}render();return}
+  if(e.target.id==='lq'||e.target.id==='aq'){const k=e.target.id==='lq'?'lq':'aq';S[k]=e.target.value;const pos=e.target.selectionStart;render();const el=$('#'+e.target.id);if(el){el.focus();el.setSelectionRange(pos,pos)}return}
+  if(e.target.id==='qn'||e.target.id==='qcourse'){qprev();return}
   const d=e.target.dataset;if(d.jn){S.journey.nodes[d.jn][d.f]=e.target.value;return}
   if(d.jb){S.journey.nodes[d.jb].btns[+d.i][0]=e.target.value;return}if(e.target.id==='rq'){S.q=e.target.value;const pos=e.target.selectionStart;render();const el=$('#rq');el.focus();el.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{
   if(e.target.id==='dmode'){S.dial.mode=e.target.value;render()}
+  if(e.target.id==='qcourse'){qprev()}
+  if(e.target.id==='ragsel'){S.rag=e.target.value;S.sel.rec=null;render()}
+  if(e.target.id==='vprov'){const h=document.querySelector('#voipf [name=host]');if(h&&VPRE[e.target.value]!=null)h.value=VPRE[e.target.value]}
+  if(e.target.id==='cbasis'){S.comm.basis=e.target.value;render()}
   if(e.target.id==='stagesel'){const c=C(S.sel.lead);c.stage=e.target.value;tl(c.id,'call','Stage changed to '+c.stage);render()}
   {const d=e.target.dataset;if(d.jt){S.journey.nodes[d.jt].btns[+d.i][1]=e.target.value;render();return}if(d.js!=null){S.journey.nodes[d.js].save=e.target.value;return}}
   if(e.target.id==='pstage'&&S.call){const ct=C(S.call.cid);ct.stage=e.target.value;tl(ct.id,'call','Stage changed to '+ct.stage+' during a call');render();return}
@@ -1787,7 +2161,7 @@ $('#b-rand').onclick=()=>inbound(ri(1,S.contacts.length-1));
 $('#b-wa').onclick=()=>{openPhone();waIn('Hi, I would like information about your courses.');if(!S.waStep)setTimeout(()=>{startJourney('Hi! Thanks for messaging NOSA. How can we help today?');render()},700);render()};
 $('#b-guide').onclick=()=>guide();
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='dpnum'){e.preventDefault();dpCall();return}if(e.key==='Enter'&&!e.shiftKey&&document.activeElement&&document.activeElement.id==='rtext'){e.preventDefault();$('#reply').requestSubmit();return}if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&can('leads')){e.preventDefault();$('#gsearch').focus()}});
-$('#b-reset').onclick=()=>{S=seed();toast('Demo reset');render()};
+$('#b-reset').onclick=()=>{S=seed();seedV14();toast('Demo reset');render()};
 
 /* ---------- ring sound ---------- */
 function themeBtn(){const d=document.documentElement.dataset.theme==='dark';$('#themebtn').innerHTML=`<i class="ti ti-${d?'sun':'moon'}"></i>`;$('#themebtn').title=d?'Switch to light mode':'Switch to dark mode'}
@@ -1813,7 +2187,7 @@ async function runDemo(){
   const STEPS=9;let i=0;const step=async(t,ms,fn)=>{if(RUN.stop)throw 0;cap(++i,STEPS,t);if(fn)fn();render();await sleep(ms);if(RUN.stop)throw 0};
   const wa=async(b,ms=1300)=>{if(RUN.stop)throw 0;waBtn(b);await sleep(ms)};
   try{
-    S=seed();S.role='agent';S.view='desk';render();window.scrollTo(0,0);
+    S=seed();seedV14();S.role='agent';S.view='desk';render();window.scrollTo(0,0);
     await step('A customer calls NOSA. The greeting plays, with the recording notice.',3200,()=>inbound(0));
     await step('They press 1 for course bookings. Smart routing picks Thandi, who spoke to them before.',3800,()=>ivrKey(1));
     await step('Thandi sees who is calling, and why it came to her, before she answers.',3200,()=>{S.call.prof=true});
@@ -1826,7 +2200,8 @@ async function runDemo(){
     await wa('Accept quote',1300);await wa('Pay now · '+rand(PRICE),1000);if(RUN.stop)throw 0;
     cap(i,STEPS,'They pay through a secure link. The lead becomes Booked (paid) and reminders are scheduled.');payNow();await sleep(3600);
     await step('The supervisor sees the whole team live, and can listen in to any call.',4500,()=>{S.role='supervisor';S.view='dashboard';document.body.classList.remove('phone-open')});
-    await step('The sale shows on the lead too: Booked and Paid, with the full history.',4000,()=>{S.view='leads';S.filt='All';S.sel.lead=0});
+    await step('Each agent has a page: calls, recordings, chats, quotes and commission in one place.',4500,()=>{S.view='agent';S.sel.agent=0;S.atab='overview'});
+    await step('Agents send quotes for approval in Team chat. The supervisor approves, and it goes to the customer.',4500,()=>{S.view='tchat';S.sel.ath=1});
     $('#runcap').innerHTML=`<span class="rt">That's the full journey. Now try it yourself.</span><button class="btn s p" data-act="runstop">Try it myself</button>`;
   }catch(e){}
   RUN=null;
@@ -1845,10 +2220,11 @@ setInterval(()=>{
   if(tick%7===0){const a=rnd(S.agents.slice(1));const nx={available:'on_call',on_call:'wrap',wrap:'available',break:'available'}[a.status]||'available';
     if(a.status==='on_call'){const ct=rnd(S.contacts.slice(1));const o=rnd([...OUTCOMES,'Info sent']);S.calls.unshift(mkCall(ct,a.id,rnd(['in','in','out']),ri(80,420),o,new Date(),ri(1,4)));log(a.name+' finished a call with '+ct.name+': '+o+'.',o.startsWith('Booked')?'ok':'')}
     a.status=nx;a.since=Date.now()}
-  if(S.view==='dashboard'||(c&&c.stage!=='ivr')||S.dial.next!=null||S.mon)light();
+  remCheck();
+  if(S.view==='dashboard'||(S.view==='agents'&&tick%3===0)||(S.view==='agent'&&S.atab==='overview'&&tick%3===0)||(c&&c.stage!=='ivr')||S.dial.next!=null||S.mon)light();
 },1000);
 
-render();gprog();
+seedV14();render();gprog();
 try{if(!localStorage.getItem('nosaSeen')){localStorage.setItem('nosaSeen','1');guide(true)}}catch(e){guide(true)}
 }
 </script>
