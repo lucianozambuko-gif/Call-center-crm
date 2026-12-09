@@ -147,7 +147,7 @@ mark{background:#ffe08a;color:#1a1817;border-radius:3px}
       <select id="rolesel"><option value="agent">Agent</option><option value="supervisor">Supervisor</option><option value="manager">Manager</option><option value="admin">Admin</option></select>
       <select id="mystatus" aria-label="My status"><option value="available">● Available</option><option value="break">○ On break</option></select>
     </div>
-    <p class="by">Built by Cloud Uko · v26 · 9 Dec 2026</p>
+    <p class="by">Built by Cloud Uko · v27 · 9 Dec 2026</p>
   </aside>
   <div class="navov" id="navov" aria-hidden="true"></div>
   <div class="col">
@@ -854,13 +854,13 @@ const stTag={available:['ok','Available'],on_call:['red','On a call'],wrap:['amb
 const stDot={available:'#16a34a',on_call:'#dc2626',wrap:'#ea580c',break:'#eab308',ringing:'#dc2626'};
 
 /* ---------- nav ---------- */
-const ICON={quotes:'file-invoice',guide:'book',agents:'users-group',agent:'user',tchat:'messages',commission:'coins',voip:'plug-connected',commset:'percentage',next:'rocket',dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
-const VIEWS=[['quotes','My quotes'],['agents','Agents'],['agent','Agent'],['tchat','Team chat'],['commission','My commission'],['voip','Phone line (VoIP)'],['commset','Commission'],['guide','User guide'],['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['next','What’s next'],['journey','WhatsApp journey'],['templates','Templates']];
+const ICON={wasettings:'brand-whatsapp',aiset:'sparkles',quotes:'file-invoice',guide:'book',agents:'users-group',agent:'user',tchat:'messages',commission:'coins',voip:'plug-connected',commset:'percentage',next:'rocket',dashboard:'layout-dashboard',desk:'headset',dialer:'phone-outgoing',inbox:'messages',leads:'users',recordings:'microphone',ivr:'sitemap',autos:'bolt',reports:'chart-bar',users:'user-shield',journey:'route',templates:'template'};
+const VIEWS=[['wasettings','WhatsApp settings'],['aiset','AI assistant'],['quotes','My quotes'],['agents','Agents'],['agent','Agent'],['tchat','Team chat'],['commission','My commission'],['voip','Phone line (VoIP)'],['commset','Commission'],['guide','User guide'],['dashboard','Live dashboard'],['desk','Agent desk'],['dialer','Auto-dialer'],['inbox','Inbox'],['leads','Leads'],['recordings','Recordings'],['ivr','IVR and routing'],['autos','Automations'],['reports','Reports'],['users','Users and roles'],['next','What’s next'],['journey','WhatsApp journey'],['templates','Templates']];
 const ROLES={
   agent:{who:'Thandi Mokoena',title:'Agent · English, isiZulu',views:['desk','leads','quotes','dialer','tchat','commission','guide'],home:'desk'},
   supervisor:{who:'Nandi Zwane',title:'Supervisor · agents, quotes, quality',views:['dashboard','agents','agent','tchat','reports','templates','guide'],home:'dashboard'},
   manager:{who:'Mr Pillay (sample)',title:'Contact centre manager · reports',views:['dashboard','agents','agent','reports','guide'],home:'dashboard'},
-  admin:{who:'NOSA admin',title:'System admin · setup',views:['dashboard','agents','agent','tchat','reports','voip','commset','journey','templates','autos','ivr','users','guide'],home:'dashboard'}};
+  admin:{who:'NOSA admin',title:'System admin · setup',views:['dashboard','agents','agent','tchat','reports','voip','wasettings','aiset','commset','journey','templates','autos','ivr','users','guide'],home:'dashboard'}};
 const can=v=>ROLES[S.role].views.includes(v);
 const isAgent=()=>S.role==='agent';
 const NAVG=[
@@ -872,7 +872,7 @@ const NAVG=[
  {k:'tchat',items:['tchat']},
  {k:'commission',items:['commission']},
  {k:'ins',items:['reports']},
- {k:'set',n:'Settings',i:'settings',items:['voip','commset','journey','templates','autos','ivr','users']},
+ {k:'set',n:'Settings',i:'settings',items:['voip','wasettings','aiset','commset','journey','templates','autos','ivr','users']},
  {k:'guide',items:['guide']}];
 const CHS=[['All','All chats','inbox'],['WhatsApp','WhatsApp','brand-whatsapp'],['SMS','SMS','message'],['Email','Email','mail']];
 const LBL={inbox:'Inbox',leads:'Leads',recordings:'Recordings',dialer:'Auto-dialer',journey:'WhatsApp journey',templates:'Templates',autos:'Automations',ivr:'IVR and routing',users:'Users and roles'};
@@ -1274,6 +1274,8 @@ function gshow(k){
 const cardOf=h=>()=>[...document.querySelectorAll('#view .card,#callbox .pop')].find(c=>{const x=c.querySelector('h2');return x&&x.textContent.startsWith(h)});
 const COMMON=[{sel:'#demobar',t:'Demo bar',x:'You play the customer from here.'},{sel:'.nav',t:'Menu',x:'Groups open when you need them.'},{sel:'.me',t:'Switch role',x:'See it as supervisor, manager or admin.'}];
 const TOURS={
+ aiset:[{sel:'[data-act=aiadd]',t:'Add AI',x:'Connect another AI provider.'},{sel:cardOf('What the AI does'),t:'Uses',x:'Pick which AI does each job.'}],
+ wasettings:[{sel:cardOf('Numbers'),t:'Numbers',x:'Connected WhatsApp numbers.'},{sel:'#waprof',t:'Profile',x:'What customers see.'}],
  leads:[{sel:'.fpill',t:'Flags',x:'Quick lists of your customers.'},{sel:'.cw-list',t:'Customers',x:'Most recently active first.'},{sel:'.cw-acts',t:'Actions',x:'Call, chat, email, schedule, quote.'},{sel:'.aisum',t:'Summary',x:'Your last conversation, in short.'},{sel:'.ctabs',t:'History',x:'Every channel for this customer.'}],
  agents:[{sel:'#aq',t:'Search',x:'Find an agent by name.'},{sel:'.slegend',t:'Status colours',x:'Green available, yellow on break, red busy.'},{sel:'.agrid',t:'Agents',x:'Click one to open their page.'}],
  agent:[{sel:'.ahead',t:'Agent',x:'Status, listen in and message.'},{sel:'.ahead .seg',t:'Period',x:'Today, week, month or year.'},{sel:'.ctabs',t:'Everything for this agent',x:'Calls, chats, emails, quotes, commission.'}],
@@ -1438,7 +1440,7 @@ const HELP={
  'Greeting':'Played to every caller, with the recording notice.','Menu':'Callers press a number to reach a team.','Templates':'WhatsApp messages Meta approved for sending any time.',
  'Preview':'What the customer will see.','Opt-outs':'Customers who replied STOP. Automations skip them.','What each role can do':'Permissions per role.',
  'Scheduled next':'Automatic messages and retries already queued.','Outcome':'Saved to the customer when the call ends.','Recent history':'Last contacts with this caller.','Summary by agent':'The same numbers as a table.'};
-const VIEWHELP={quotes:'All your quotes. View one to resend it or share it.',agents:'Every agent, with live status. Click one for their page.',agent:'Everything this agent did: calls, chats, quotes and commission.',tchat:'Private in-app chat between agents and supervisors.',commission:'Commission from paid bookings.',voip:'Connect NOSA\u2019s VoIP provider.',commset:'How much agents earn per paid booking.',guide:'What you can do in your role.',desk:'Calls ring here. Customer details show before you answer.',dialer:'Calls customers for you, one after another.',inbox:'All WhatsApp, SMS and email chats.',leads:'Everyone who contacted NOSA, and their stage.',recordings:'Every call, recorded and searchable.',dashboard:'The team, live. “More details” shows the rest.',reports:'Team performance today.',ivr:'What callers hear and where calls go.',autos:'Rules that run without anyone clicking.',users:'Who can see and change what.',journey:'The automated WhatsApp conversation.',templates:'Approved WhatsApp messages and opt-outs.'};
+const VIEWHELP={wasettings:'Connect NOSA\u2019s WhatsApp Business numbers and set the business profile.',aiset:'Choose which AI writes summaries, transcripts and WhatsApp replies.',quotes:'All your quotes. View one to resend it or share it.',agents:'Every agent, with live status. Click one for their page.',agent:'Everything this agent did: calls, chats, quotes and commission.',tchat:'Private in-app chat between agents and supervisors.',commission:'Commission from paid bookings.',voip:'Connect NOSA\u2019s VoIP provider.',commset:'How much agents earn per paid booking.',guide:'What you can do in your role.',desk:'Calls ring here. Customer details show before you answer.',dialer:'Calls customers for you, one after another.',inbox:'All WhatsApp, SMS and email chats.',leads:'Everyone who contacted NOSA, and their stage.',recordings:'Every call, recorded and searchable.',dashboard:'The team, live. “More details” shows the rest.',reports:'Team performance today.',ivr:'What callers hear and where calls go.',autos:'Rules that run without anyone clicking.',users:'Who can see and change what.',journey:'The automated WhatsApp conversation.',templates:'Approved WhatsApp messages and opt-outs.'};
 const H2I=[['Agents','users','c-blue'],['Live activity','activity','c-violet'],['Missed calls by hour','phone-x','c-rose'],['Queue performance','clock','c-amber'],
  ['My follow-ups','bell','c-amber'],['My recent calls','phone-check','c-teal'],['Queue','list-numbers','c-blue'],['Calls per agent','phone','c-blue'],['Conversion rate','trending-up','c-violet'],
  ['Average call length','hourglass','c-amber'],['Summary by agent','table','c-slate'],['Greeting','volume','c-teal'],['Menu','dialpad','c-blue'],['Routing rules','route','c-violet'],
@@ -1811,6 +1813,8 @@ function seedV14(){
   S.hist=[];for(let i=0;i<160;i++){const c=rnd(S.contacts.slice(1)),d=ri(1,330),t=new Date(now-d*86400e3-ri(0,8)*3600e3);const k=mkCall(c,ri(0,7),Math.random()<.65?'in':'out',ri(80,500),rnd(OUTCOMES),t,ri(1,4));S.hist.push(k)}
   S.voip={provider:'Afrihost',host:'sip.afrihost.co.za',port:'5060',transport:'UDP',user:'nosa-contact',pass:'demo-password',cli:'087 330 3790',rec:true,state:'Connected',lat:31};
   S.staff=[{id:'u1',name:'Nandi Zwane',role:'Supervisor',lang:['English','isiZulu'],skills:['All teams'],email:'nandi.zwane@nosa.co.za'},{id:'u2',name:'Mr Pillay (sample)',role:'Manager',lang:['English'],skills:['All teams'],email:'manager@nosa.co.za'},{id:'u3',name:'NOSA admin',role:'Admin',lang:['English'],skills:['All teams'],email:'admin@nosa.co.za'}];
+  S.ai={conns:[{id:'ai1',name:'Claude (summaries and transcripts)',prov:'Anthropic Claude',model:'claude-sonnet-5-5',key:'demo-key',state:'Connected',on:true}],def:'ai1',use:{},mask:true,review:true,cap:1500};
+  S.waset={nums:[{id:'w1',num:'074 092 6666',name:'NOSA (demo)',prov:'Bird',state:'Connected',q:'High',use:'Customer chats',token:'demo'}],def:'w1',prof:{about:'NOSA: occupational health and safety training and audits. Book a course here.',email:'info@nosa.co.za',web:'https://www.nosa.co.za',addr:'NOSA Centurion, Gauteng'},welcome:true,after:true,missed:true,optw:'STOP, UNSUBSCRIBE',hand:'2 failed answers'};
   S.per='today';S.ctab='activity';S.atab='overview';S.rtab='performance';S.rag='all';S.lflag='All';S.lq='';S.sel.agent=null;S.sel.cust=null;S.sel.ath=null;
 }
 
@@ -2135,12 +2139,71 @@ function vCommSet(){
    <div class="card scroll"><h2>Balances</h2><table class="stack"><thead><tr><th>Agent</th><th class="n">Owed</th><th></th></tr></thead><tbody>${S.agents.map(a=>{const m=commOf(a.id);return `<tr><td>${esc(a.name)}</td><td class="n">${rand(m.bal)}</td><td>${ed&&m.bal>0?`<button class="btn s" data-act="paycomm" data-id="${a.id}">Mark paid</button>`:''}</td></tr>`}).join('')}</tbody></table><p class="small muted">Marking as paid sets the balance back to zero and keeps a record.</p></div></div>`;
 }
 
+
+/* ---------- settings: AI assistant ---------- */
+const AIPROV={'Anthropic Claude':['claude-sonnet-5-5','claude-haiku-5-5','claude-opus-5-5'],'OpenAI':['gpt-5','gpt-5-mini'],'Google Gemini':['gemini-2.5-pro','gemini-2.5-flash'],'Azure OpenAI':['(your deployment name)'],'Local / self-hosted (Ollama)':['llama3.1','qwen2.5'],'Other (OpenAI-compatible endpoint)':['(model name)']};
+const AIUSE=[['summ','Last-conversation summaries','sparkles'],['trans','Call transcription','microphone'],['wa','WhatsApp replies outside the menu','brand-whatsapp'],['qa','Suggested quality scores','star'],['tr','Translate chats (isiZulu, Afrikaans…)','language'],['quote','Draft quotes and emails','file-invoice']];
+function vAiSet(){
+  const ed=S.role==='admin',a=S.ai;
+  return `<div class="row"><div><h1>AI assistant</h1><p class="sub">Connect one or more AI providers and choose what each is used for. Customer data is only sent to the connections you switch on.</p></div><span class="sp"></span>${ed?'<button class="btn p" data-act="aiadd"><i class="ti ti-plus"></i>Add AI connection</button>':''}</div>
+  <div class="card scroll"><h2>Connections</h2><table class="stack"><thead><tr><th>Name</th><th>Provider</th><th>Model</th><th>Status</th><th>Used for</th><th></th></tr></thead><tbody>${a.conns.map(c=>`<tr style="${c.on?'':'opacity:.6'}"><td><b>${esc(c.name)}</b>${a.def===c.id?' <span class="tag c-teal">Default</span>':''}</td><td>${esc(c.prov)}</td><td><code>${esc(c.model)}</code></td><td>${c.state==='Connected'?'<span class="tag c-green">Connected</span>':c.state==='Testing…'?'<span class="tag c-amber">Testing…</span>':'<span class="tag c-rose">'+esc(c.state)+'</span>'}</td><td class="small">${AIUSE.filter(u=>(a.use[u[0]]||a.def)===c.id).map(u=>u[1]).join(', ')||'<span class="muted">Nothing yet</span>'}</td><td style="white-space:nowrap">${ed?`<button class="btn s" data-act="aitest" data-id="${c.id}">Test</button> <button class="btn s" data-act="aiedit" data-id="${c.id}">Edit</button> ${a.def!==c.id?`<button class="btn s g" data-act="aidef" data-id="${c.id}">Make default</button>`:''}`:''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="grid split wide"><div class="card"><h2>What the AI does</h2>${AIUSE.map(([k,n,ic])=>`<div class="li"><span class="ico c-violet"><i class="ti ti-${ic}"></i></span><div class="tx"><b>${n}</b></div><div class="rt"><select class="in" data-aiuse="${k}" ${ed?'':'disabled'} aria-label="${n}"><option value="">Off</option>${a.conns.filter(c=>c.on).map(c=>`<option value="${c.id}" ${(a.use[k]??a.def)===c.id&&a.use[k]!==''?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div></div>`).join('')}</div>
+   <div class="card"><h2>Privacy and limits</h2><div class="li"><div class="tx"><b>Mask ID and card numbers</b><span>Removed before anything is sent to the AI.</span></div><button class="toggle ${a.mask?'on':''}" data-act="aitog" data-k="mask" ${ed?'':'disabled'} aria-label="Mask numbers"></button></div>
+    <div class="li"><div class="tx"><b>Agent checks AI replies first</b><span>WhatsApp replies written by AI wait for an agent to approve.</span></div><button class="toggle ${a.review?'on':''}" data-act="aitog" data-k="review" ${ed?'':'disabled'} aria-label="Agent checks AI replies"></button></div>
+    <div class="li"><div class="tx"><b>Monthly spend limit</b><span>AI features pause when reached.</span></div><div class="rt"><input class="in" id="aicap" type="number" min="0" step="100" value="${a.cap}" style="width:110px" ${ed?'':'disabled'}> <span class="small">R/month</span></div></div>
+    <p class="small muted">Demo: no data leaves the browser and tests are simulated. API keys are stored encrypted in the live system.</p></div></div>`;
+}
+function aiForm(id){
+  const c=id?S.ai.conns.find(x=>x.id===id):{name:'',prov:'Anthropic Claude',model:AIPROV['Anthropic Claude'][0],key:'',url:'',on:true};
+  $('#modal').innerHTML=`<div class="ov"><form class="dlg" id="aif" data-id="${id||''}" style="max-width:520px"><div class="row"><h2 style="margin:0">${id?'Edit '+esc(c.name):'Add AI connection'}</h2><span class="sp"></span><button type="button" class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <div class="grid g2" style="margin-top:12px"><label class="field" style="grid-column:1/-1">Name<input name="name" value="${esc(c.name)}" placeholder="e.g. Claude for summaries" required></label>
+   <label class="field">Provider<select name="prov" id="aiprov">${Object.keys(AIPROV).map(p=>`<option ${p===c.prov?'selected':''}>${p}</option>`).join('')}</select></label>
+   <label class="field">Model<input name="model" id="aimodel" list="aimodels" value="${esc(c.model)}" required><datalist id="aimodels">${AIPROV[c.prov].map(m=>`<option value="${m}">`).join('')}</datalist></label>
+   <label class="field" style="grid-column:1/-1">API key<input name="key" type="password" value="${esc(c.key||'')}" placeholder="Paste the key from the provider" autocomplete="new-password"></label>
+   <label class="field" style="grid-column:1/-1">Endpoint URL (only for Azure, self-hosted or other)<input name="url" value="${esc(c.url||'')}" placeholder="https://…"></label></div>
+   <label class="row small" style="gap:6px;margin-top:8px"><input type="checkbox" name="on" ${c.on?'checked':''}> Switched on</label>
+   <div class="row" style="margin-top:14px">${id&&S.ai.conns.length>1?`<button type="button" class="btn s r" data-act="aidel" data-id="${id}">Remove</button>`:''}<span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p">${id?'Save':'Add and test'}</button></div></form></div>`;
+}
+function aiTest(id){const c=S.ai.conns.find(x=>x.id===id);c.state='Testing…';render();setTimeout(()=>{c.state=c.key||c.prov.startsWith('Local')?'Connected':'Missing API key';toast(c.state==='Connected'?c.name+' is working ✓':c.name+': add an API key');render()},1200)}
+
+/* ---------- settings: WhatsApp ---------- */
+const WAPROV=['Meta WhatsApp Cloud API (direct)','Bird','Twilio','360dialog','Clickatell'];
+function vWaSet(){
+  const ed=S.role==='admin',w=S.waset,dis=ed?'':'disabled';
+  return `<div class="row"><div><h1>WhatsApp settings</h1><p class="sub">NOSA's WhatsApp Business numbers, business profile and automatic replies. Changing provider later does not lose chats.</p></div><span class="sp"></span>${ed?'<button class="btn p" data-act="waadd"><i class="ti ti-plus"></i>Add number</button>':''}</div>
+  <div class="card scroll"><h2>Numbers</h2><table class="stack"><thead><tr><th>Number</th><th>Display name</th><th>Connected through</th><th>Status</th><th>Quality</th><th>Used for</th><th></th></tr></thead><tbody>${w.nums.map(n=>`<tr><td><b>${esc(n.num)}</b>${w.def===n.id?' <span class="tag c-teal">Main</span>':''}</td><td>${esc(n.name)}</td><td>${esc(n.prov)}</td><td>${n.state==='Connected'?'<span class="tag c-green">Connected</span>':n.state==='Verifying…'?'<span class="tag c-amber">Verifying…</span>':'<span class="tag c-rose">'+esc(n.state)+'</span>'}</td><td>${n.state==='Connected'?`<span class="tag ${n.q==='High'?'c-green':'c-amber'}">${n.q}</span>`:'–'}</td><td class="small">${esc(n.use)}</td><td style="white-space:nowrap">${ed?`<button class="btn s" data-act="watest" data-id="${n.id}">Send test</button> <button class="btn s" data-act="waedit" data-id="${n.id}">Edit</button>`:''}</td></tr>`).join('')}</tbody></table>
+   <p class="small muted">Webhook URL for your provider: <code>https://nosa-contact-centre.vercel.app/api/whatsapp/webhook</code> (demo).</p></div>
+  <div class="grid split wide"><form class="card" id="waprof"><h2>Business profile</h2><p class="small muted" style="margin-top:-6px">What customers see when they tap NOSA's name in WhatsApp.</p><div class="grid g2">
+   <label class="field" style="grid-column:1/-1">About<input name="about" value="${esc(w.prof.about)}" maxlength="139" ${dis}></label>
+   <label class="field">Email<input name="email" value="${esc(w.prof.email)}" ${dis}></label><label class="field">Website<input name="web" value="${esc(w.prof.web)}" ${dis}></label>
+   <label class="field" style="grid-column:1/-1">Address<input name="addr" value="${esc(w.prof.addr)}" ${dis}></label></div>
+   ${ed?'<div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn p">Save profile</button></div>':''}</form>
+   <div class="card"><h2>Automatic replies</h2>
+    <div class="li"><div class="tx"><b>Welcome menu</b><span>New chats get the WhatsApp journey menu.</span></div><button class="toggle ${w.welcome?'on':''}" data-act="watog" data-k="welcome" ${dis} aria-label="Welcome menu"></button></div>
+    <div class="li"><div class="tx"><b>After-hours reply</b><span>${esc(S.ivr.hours)}. Outside these hours customers are told when we’ll reply.</span></div><button class="toggle ${w.after?'on':''}" data-act="watog" data-k="after" ${dis} aria-label="After-hours reply"></button></div>
+    <div class="li"><div class="tx"><b>Missed-call WhatsApp</b><span>Sent when a call is missed (Automations).</span></div><button class="toggle ${w.missed?'on':''}" data-act="watog" data-k="missed" ${dis} aria-label="Missed-call WhatsApp"></button></div>
+    <div class="li"><div class="tx"><b>Opt-out words</b><span>Customers who send these get no more automated messages.</span></div><div class="rt"><input class="in" id="waopt" value="${esc(w.optw)}" style="width:170px" ${dis}></div></div>
+    <div class="li"><div class="tx"><b>Hand to an agent after</b><span>If the customer asks for a person or the bot can’t help.</span></div><div class="rt"><select class="in" id="wahand" ${dis}>${['1 failed answer','2 failed answers','Only when asked'].map(x=>`<option ${x===w.hand?'selected':''}>${x}</option>`).join('')}</select></div></div>
+    <p class="small muted">Message templates and opt-outs: Settings › Templates. The menu itself: Settings › WhatsApp journey.</p></div></div>`;
+}
+function waForm(id){
+  const n=id?S.waset.nums.find(x=>x.id===id):{num:'',name:'NOSA',prov:WAPROV[0],waba:'',pid:'',token:'',use:'Customer chats'};
+  $('#modal').innerHTML=`<div class="ov"><form class="dlg" id="waf" data-id="${id||''}" style="max-width:540px"><div class="row"><h2 style="margin:0">${id?'Edit '+esc(n.num):'Add WhatsApp number'}</h2><span class="sp"></span><button type="button" class="btn s g" data-act="closem" aria-label="Close"><i class="ti ti-x"></i></button></div>
+   <p class="small muted" style="margin:4px 0 12px">The number must be on a WhatsApp Business account verified by Meta. Customer chats stay in the CRM if you change provider.</p>
+   <div class="grid g2"><label class="field">Phone number<input name="num" value="${esc(n.num)}" placeholder="087 330 3790" required></label><label class="field">Display name<input name="name" value="${esc(n.name)}" required></label>
+   <label class="field" style="grid-column:1/-1">Connected through<select name="prov">${WAPROV.map(p=>`<option ${p===n.prov?'selected':''}>${p}</option>`).join('')}</select></label>
+   <label class="field">WhatsApp Business account ID<input name="waba" value="${esc(n.waba||'')}" placeholder="from Meta Business Manager"></label><label class="field">Phone number ID<input name="pid" value="${esc(n.pid||'')}"></label>
+   <label class="field" style="grid-column:1/-1">Access token or API key<input name="token" type="password" value="${esc(n.token||'')}" autocomplete="new-password"></label>
+   <label class="field" style="grid-column:1/-1">Use this number for<select name="use">${['Customer chats','Marketing broadcasts','Reminders and notifications','Students (current)'].map(x=>`<option ${x===n.use?'selected':''}>${x}</option>`).join('')}</select></label></div>
+   <div class="row" style="margin-top:14px">${id&&S.waset.nums.length>1?`<button type="button" class="btn s r" data-act="wadel" data-id="${id}">Remove</button>`:''}<span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p">${id?'Save':'Connect number'}</button></div></form></div>`;
+}
+
 /* ---------- user guide per role ---------- */
 const GUIDE={
  agent:[['headset','Take calls','Set yourself Available. When a call rings, the customer details pop up. Click Answer.'],['users','My leads','Your customers, most recent first. Open one to call, chat, email or see past calls.'],['flag','Flag customers','Mark them Potential, Pending, Cancelled or Invalid with a short note.'],['calendar-time','Schedule calls','Agree a time with the customer. You get a reminder 10 minutes before.'],['file-invoice','Quotes','Generate a quote. Your supervisor approves it, then it goes to the customer. My quotes lets you resend it or share it in Team chat.'],['arrows-exchange','Transfer a client','Hand a customer to another agent, with a reason. Everything moves with them.'],['coins','Commission','See what you earned from paid bookings.'],['messages','Team chat','Ask your supervisor for help or approvals.']],
  supervisor:[['layout-dashboard','Live dashboard','Who is available, on a call or on break.'],['users','Agents','Open an agent to see their calls, recordings, chats, emails and quotes.'],['headphones','Listen in','Listen, whisper or join a live call.'],['file-invoice','Approve quotes','Agents’ quotes wait for you in Team chat.'],['star','Score calls','Open a recording on the agent page and tick the checklist.'],['arrows-exchange','Transfer clients','Move a customer to another agent from the agent page or the Leads report.'],['phone-incoming','Overflow calls','If no agent is free, calls ring you. Answer from any screen.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
  manager:[['layout-dashboard','Live dashboard','The whole team at a glance.'],['users','Agents','Each agent’s numbers and customers.'],['arrows-exchange','Transfer clients','Rebalance customers between agents.'],['phone-incoming','Overflow calls','If no agent is free, calls ring you. Answer from any screen.'],['chart-bar','Reports','Overall (team) or one agent\u2019s report. Download as PDF.']],
- admin:[['plug-connected','Phone line','Enter the VoIP details from your provider.'],['coins','Commission','Set the rate. It is calculated automatically.'],['users','Agents','See every agent and pay commission.'],['route','WhatsApp journey','Change what customers get on WhatsApp.'],['user-shield','Users and roles','Add agents and set who can do what.']]};
+ admin:[['plug-connected','Phone line','Enter the VoIP details from your provider.'],['brand-whatsapp','WhatsApp','Connect NOSA\u2019s WhatsApp numbers, profile and auto-replies.'],['sparkles','AI assistant','Add AI connections and choose what they do.'],['coins','Commission','Set the rate. It is calculated automatically.'],['users','Agents','See every agent and pay commission.'],['route','WhatsApp journey','Change what customers get on WhatsApp.'],['user-shield','Users and roles','Add agents and set who can do what.']]};
 function vGuide(){
   const r=S.role,w=WALKS[r];
   return `<div class="row"><div><h1>User guide: ${r[0].toUpperCase()+r.slice(1)}</h1><p class="sub">Everything you can do as ${r==='admin'?'an':'a'} ${r}, in one place.</p></div><span class="sp"></span><button class="btn p" data-act="walk" data-r="${r}"><i class="ti ti-route"></i>Walk me through it</button></div>
@@ -2148,7 +2211,7 @@ function vGuide(){
   ${['admin','manager'].includes(r)?`<details class="card"><summary><b>Going live: phases and what NOSA provides</b></summary><div style="margin-top:14px">${vNext().replace(/<h1>[^<]*<\/h1>/,'')}</div></details>`:`<div class="card nextcta"><h2>Need help?</h2><p class="small muted">Click Help at the top for a tour of any screen, or ask your supervisor in Team chat.</p></div>`}`;
 }
 
-const VFN={quotes:vMyQuotes,next:vNext,journey:vJourney,templates:vTemplates,users:vUsers,dashboard:vDashboard,desk:vDesk,dialer:vDialer,inbox:vInbox,leads:vMyLeads,recordings:vRec,ivr:vIvr,autos:vAutos,reports:vReports2,agents:vAgents,agent:vAgent,tchat:vTchat,commission:vComm,voip:vVoip,commset:vCommSet,guide:vGuide};
+const VFN={wasettings:vWaSet,aiset:vAiSet,quotes:vMyQuotes,next:vNext,journey:vJourney,templates:vTemplates,users:vUsers,dashboard:vDashboard,desk:vDesk,dialer:vDialer,inbox:vInbox,leads:vMyLeads,recordings:vRec,ivr:vIvr,autos:vAutos,reports:vReports2,agents:vAgents,agent:vAgent,tchat:vTchat,commission:vComm,voip:vVoip,commset:vCommSet,guide:vGuide};
 function render(){
   const keep=document.activeElement&&document.activeElement.id;
   const notes=$('#notes');if(notes&&S.call)S.call.notes=notes.value;
@@ -2217,6 +2280,14 @@ document.addEventListener('click',e=>{
   else if(a==='qshare')qShare(b.dataset.id);
   else if(a==='qopen'){$('#modal').innerHTML='';if(isAgent()&&C(+b.dataset.id).owner===0){S.view='leads';S.lflag='All';S.sel.cust=+b.dataset.id;S.keepCust=S.sel.cust}else{S.view='agent';S.sel.agent=C(+b.dataset.id).owner;S.atab='customers';S.sel.acust=+b.dataset.id}render();window.scrollTo(0,0)}
   else if(a==='mqf'){S.mqf=b.dataset.f;render()}
+  else if(a==='aiadd')aiForm(null);else if(a==='aiedit')aiForm(b.dataset.id);else if(a==='aitest')aiTest(b.dataset.id);
+  else if(a==='aidef'){S.ai.def=b.dataset.id;toast('Default AI changed');render()}
+  else if(a==='aidel'){S.ai.conns=S.ai.conns.filter(c=>c.id!==b.dataset.id);if(S.ai.def===b.dataset.id)S.ai.def=S.ai.conns[0].id;Object.keys(S.ai.use).forEach(k=>{if(S.ai.use[k]===b.dataset.id)delete S.ai.use[k]});$('#modal').innerHTML='';toast('Connection removed');render()}
+  else if(a==='aitog'){S.ai[b.dataset.k]=!S.ai[b.dataset.k];render()}
+  else if(a==='waadd')waForm(null);else if(a==='waedit')waForm(b.dataset.id);
+  else if(a==='wadel'){S.waset.nums=S.waset.nums.filter(n=>n.id!==b.dataset.id);$('#modal').innerHTML='';toast('Number removed');render()}
+  else if(a==='watest'){const n=S.waset.nums.find(x=>x.id===b.dataset.id);toast(n.state==='Connected'?'Test WhatsApp sent from '+n.num+' (demo)':'Finish connecting '+n.num+' first')}
+  else if(a==='watog'){S.waset[b.dataset.k]=!S.waset[b.dataset.k];if(b.dataset.k==='missed'){const m=S.autos.find(x=>x.id==='missed');if(m)m.on=S.waset.missed}render()}
   else if(a==='cmf'){S.cmf=b.dataset.f;render()}
   else if(a==='rscope'){S.rscope=b.dataset.s;S.rtab=S.rscope==='agent'?'summary':'performance';S.sel.rec=null;render()}
   else if(a==='xferc')xferClientForm(+b.dataset.id);
@@ -2282,6 +2353,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
+  if(e.target.id==='aif'){const f=Object.fromEntries(new FormData(e.target)),id=e.target.dataset.id;const d={name:f.name.trim(),prov:f.prov,model:f.model.trim(),key:f.key,url:f.url,on:!!f.on};if(id){Object.assign(S.ai.conns.find(c=>c.id===id),d);$('#modal').innerHTML='';toast('Saved');render()}else{const nid='ai'+Date.now();S.ai.conns.push({id:nid,...d,state:'Testing…'});$('#modal').innerHTML='';render();aiTest(nid)}return}
+  if(e.target.id==='waf'){const f=Object.fromEntries(new FormData(e.target)),id=e.target.dataset.id;if(id){Object.assign(S.waset.nums.find(n=>n.id===id),f);$('#modal').innerHTML='';toast('Saved');render()}else{const n={id:'w'+Date.now(),...f,state:'Verifying…',q:'High'};S.waset.nums.push(n);$('#modal').innerHTML='';render();setTimeout(()=>{n.state=n.token?'Connected':'Needs access token';toast(n.state==='Connected'?n.num+' connected ✓ (demo)':n.num+': add the access token');render()},1500)}return}
+  if(e.target.id==='waprof'){Object.assign(S.waset.prof,Object.fromEntries(new FormData(e.target)));toast('Business profile saved');render();return}
   if(e.target.id==='userf'){const f=new FormData(e.target);if(!f.get('role'))f.set('role','Agent');saveUser(e.target.dataset.k||null,f);return}
   if(e.target.id==='xcf'){const f=new FormData(e.target);xferClient(+e.target.dataset.id,+f.get('to'),(f.get('why')||'').trim());return}
   if(e.target.id==='qform'){makeQuote(+e.target.dataset.id,Object.fromEntries(new FormData(e.target)));return}
@@ -2323,6 +2397,11 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   if(e.target.id==='dmode'){S.dial.mode=e.target.value;render()}
   if(e.target.id==='qcourse'){qprev()}
+  if(e.target.dataset&&e.target.dataset.aiuse){S.ai.use[e.target.dataset.aiuse]=e.target.value;toast('Saved');render();return}
+  if(e.target.id==='aiprov'){const l=AIPROV[e.target.value];$('#aimodel').value=l[0];$('#aimodels').innerHTML=l.map(m=>`<option value="${m}">`).join('')}
+  if(e.target.id==='aicap'){S.ai.cap=+e.target.value;toast('Spend limit saved')}
+  if(e.target.id==='waopt'){S.waset.optw=e.target.value;toast('Opt-out words saved')}
+  if(e.target.id==='wahand'){S.waset.hand=e.target.value;toast('Saved')}
   if(e.target.id==='urole'){const all=e.target.value!=='Agent';document.querySelectorAll('#userf [name=skills]').forEach((x,i)=>x.checked=all||i===0)}
   if(e.target.id==='ragsel'){S.ragent=+e.target.value;S.sel.rec=null;render()}
   if(e.target.id==='vprov'){const h=document.querySelector('#voipf [name=host]');if(h&&VPRE[e.target.value]!=null)h.value=VPRE[e.target.value]}
