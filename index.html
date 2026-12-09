@@ -1720,7 +1720,7 @@ function seedV14(){
   let qn=1040;const mkQ=(cid,agent,n,status,days,fmt)=>{const c=C(cid),price=GENERIC_PRICE;return {id:'Q-'+(qn++),cid,agent,course:c.course,fmt:fmt||'Classroom',n,price,total:n*price,status,t:new Date(now-days*86400e3),paidAt:status==='Paid'?new Date(now-(days-1)*86400e3):null}};
   S.quotes=[mkQ(5,2,1,'Paid',6),mkQ(0,0,1,'Paid',12),mkQ(1,0,1,'Sent',1),mkQ(7,0,2,'Paid',20,'E-learning'),mkQ(4,3,12,'Sent',2),mkQ(9,4,4,'Paid',9),mkQ(15,7,8,'Sent',3),mkQ(2,1,15,'Pending approval',0.02),mkQ(12,3,5,'Paid',15),mkQ(11,2,1,'Cancelled',8),mkQ(6,5,6,'Paid',4)];
   S.comm={basis:'percent',rate:10,fixed:300,when:'Quote paid'};
-  S.payouts=[{agent:0,amt:450,t:new Date(now-5*86400e3)},{agent:3,amt:1200,t:new Date(now-5*86400e3)}];
+  S.payouts=[{agent:0,amt:100,t:new Date(now-5*86400e3)},{agent:3,amt:200,t:new Date(now-5*86400e3)}];
   const pq=S.quotes.find(q=>q.status==='Pending approval');
   S.tchat={0:[{from:'sup',x:'Morning Thandi. Great call with Kabelo yesterday. Remember to offer e-learning when the customer works shifts.',t:new Date(now-3*3600e3)},{from:'agent',x:'Thanks Nandi, will do!',t:new Date(now-2.9*3600e3)}],
     1:[{from:'agent',x:'Please approve the group quote for Steyn Mining Services (15 delegates).',t:pq.t,qid:pq.id}],
@@ -1794,7 +1794,7 @@ function quoteForm(cid){
    <label class="field">Format<select name="fmt"><option>Classroom</option><option>Webinar</option><option>E-learning</option><option>On site (group)</option></select></label>
    <label class="field">Delegates<input name="n" id="qn" type="number" min="1" max="200" value="1"></label></div>
    <div class="qprev" id="qprev"></div>
-   <div class="row" style="margin-top:14px"><span class="small muted">Generic demo price, not NOSA's price list.</span><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p"><i class="ti ti-send"></i>Send for approval</button></div></form></div>`;
+   <div class="row" style="margin-top:14px"><span class="small muted">Generic demo price.</span><span class="sp"></span><button type="button" class="btn" data-act="closem">Cancel</button><button class="btn p"><i class="ti ti-send"></i>Send for approval</button></div></form></div>`;
   qprev();
 }
 function qprev(){const el=$('#qprev');if(!el)return;const p=GENERIC_PRICE,n=Math.max(1,+$('#qn').value||1);el.innerHTML=`<div class="row"><span>${n} × ${rand(p)}</span><span class="sp"></span><b>${rand(n*p)}</b></div><div class="small muted">Incl. VAT · valid 30 days · your commission if paid: ${rand(S.comm.basis==='percent'?n*p*S.comm.rate/100:S.comm.fixed)}</div>`}
